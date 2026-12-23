@@ -56,7 +56,7 @@ SquircleSurface {
                 text: "Standby media"
                 color: LibraryStyle.text
                 font.family: LibraryStyle.fontFamily
-                font.pixelSize: 12
+                font.pixelSize: LibraryStyle.typeMetadata
                 Layout.fillWidth: true
             }
 
@@ -100,7 +100,7 @@ SquircleSurface {
                 text: panel.controller.defaultImageSource.toString().length
                       ? "Saved media is missing" : "Church logo, welcome image or looping video"
                 color: "#969696"
-                font.pixelSize: 11
+                font.pixelSize: LibraryStyle.typeMetadata
                 horizontalAlignment: Text.AlignHCenter
                 wrapMode: Text.Wrap
             }
@@ -109,7 +109,7 @@ SquircleSurface {
         Text {
             text: panel.controller.defaultImageName || "Show between service items"
             color: LibraryStyle.muted
-            font.pixelSize: 10
+            font.pixelSize: LibraryStyle.typeMetadata
             elide: Text.ElideMiddle
             Layout.fillWidth: true
         }
@@ -145,22 +145,6 @@ SquircleSurface {
             }
         }
 
-        StudioButton {
-            objectName: "showDefaultImageButton"
-            text: panel.controller.defaultImageShowing ? (panel.controller.liveCount
-                                                          ? "Resume presentation" :
-                                                            "Hide standby media") :
-                                                         "Show standby media"
-            iconName: panel.controller.defaultImageShowing ? "play" : "image"
-            checked: panel.controller.defaultImageShowing
-            accented: !panel.controller.defaultImageShowing
-            enabled: panel.controller.defaultImageAvailable || panel.controller.defaultImageShowing
-            Layout.fillWidth: true
-
-            onClicked: panel.feedback = panel.controller.showDefaultImage(
-                           !panel.controller.defaultImageShowing) ? "" : panel.controller.status
-        }
-
         Text {
             visible: panel.feedback.length > 0 || panel.controller.defaultImageShowing
                      || panel.controller.importingStandbyMedia
@@ -168,7 +152,7 @@ SquircleSurface {
                                      ? panel.controller.status :
                                        "Changes apply the next time you show standby media. Videos loop silently.")
             color: panel.feedback ? (LibraryStyle.dark ? "#D4B993" : "#7D572A") : LibraryStyle.muted
-            font.pixelSize: 10
+            font.pixelSize: LibraryStyle.typeMetadata
             wrapMode: Text.Wrap
             Layout.fillWidth: true
         }

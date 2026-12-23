@@ -26,7 +26,7 @@ ColumnLayout {
             Text {
                 text: "Programs"
                 font.family: LibraryStyle.fontFamily
-                font.pixelSize: 23
+                font.pixelSize: LibraryStyle.typePage
                 font.weight: Font.Medium
                 color: LibraryStyle.text
             }
@@ -34,7 +34,7 @@ ColumnLayout {
             Text {
                 text: "Everything for your next service, in one place."
                 font.family: LibraryStyle.fontFamily
-                font.pixelSize: 12
+                font.pixelSize: LibraryStyle.typeMetadata
                 color: LibraryStyle.muted
             }
         }
@@ -90,7 +90,7 @@ ColumnLayout {
             text: browser.records.length + (browser.records.length === 1 ? " program" : " programs")
             color: LibraryStyle.muted
             font.family: LibraryStyle.fontFamily
-            font.pixelSize: 12
+            font.pixelSize: LibraryStyle.typeMetadata
         }
     }
 
@@ -135,7 +135,7 @@ ColumnLayout {
                 text: search.text.trim() ? "No matching programs" : "Your first service starts here"
                 color: LibraryStyle.text
                 font.family: LibraryStyle.fontFamily
-                font.pixelSize: 19
+                font.pixelSize: LibraryStyle.typeBody
             }
 
             Text {
@@ -146,7 +146,7 @@ ColumnLayout {
                                            "Create a program, then add songs, scripture, media and slides."
                 color: LibraryStyle.muted
                 font.family: LibraryStyle.fontFamily
-                font.pixelSize: 12
+                font.pixelSize: LibraryStyle.typeMetadata
             }
         }
     }

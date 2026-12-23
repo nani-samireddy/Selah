@@ -14,6 +14,8 @@ ApplicationWindow {
     required property var updater
     required property var modelInstaller
     required property var assistant
+    required property var scriptureSession
+    required property var scriptureListener
     required property var quickAdd
     required property var fonts
     required property var doc
@@ -39,6 +41,7 @@ ApplicationWindow {
                                          || programPanel.dialogOpen || programs.bundleBusy
                                          || aiDialog.opened || presentWorkspace.quickAddOpen
                                          || updateDialog.opened
+                                         || workspaceNavigation.listeningSettingsOpen
     property string programEditingItem: ""
     required property var outputs
     required property var presentations
@@ -70,8 +73,14 @@ ApplicationWindow {
                                                    !ndiPanel.opened && !remotePanel.opened
     readonly property bool presentationRunning: outputs.audienceEnabled || outputs.stageEnabled
                                                 || ndi.busy
+    property string presentationTemplateAction: ""
 
     signal canvasSettingsRequested
+
+    function importLibraryMedia() {
+        libraryImportOnly = true;
+        mediaDialog.open();
+    }
 
     function closeEditorPreview() {
         outputWindow.close();
@@ -313,6 +322,18 @@ ApplicationWindow {
         app.notify("Presentation stopped");
     }
 
+    function startPresenting() {
+        if (!outputs.hasAudienceContent)
+            return;
+        outputs.playing = true;
+        const display = outputs.displays.find(screen => screen.id === outputs.audienceDisplay &&
+                                                        !screen.operator);
+        if (!display || !outputs.route("audience", display.id))
+            outputs.preview("audience");
+        app.notify(outputs.audienceBlack ? "Presentation started · Audience is blacked out" :
+                                           "Presentation started");
+    }
+
     function showOutputs(section = "displays") {
         switchWorkspace("present");
         Qt.callLater(() => presentWorkspace.openOutputControls(section));
@@ -369,9 +390,18 @@ ApplicationWindow {
         Qt.callLater(() => programPanel.showBundleExportDialog());
     }
 
+    function choosePresentationTemplate(action) {
+        if (activeTextEditor)
+            activeTextEditor.finish();
+        presentationTemplateAction = action;
+        templatePanel.programTarget = null;
+        templatePanel.presentationPicker = true;
+        templatePanel.replacingSlide = action === "replace";
+        templatePanel.open();
+    }
+
     function newPresentation() {
-        savePresentationDialog.createBlank = true;
-        savePresentationDialog.open();
+        choosePresentationTemplate("create");
     }
 
     function saveActiveWorkspace() {
@@ -446,6 +476,8 @@ ApplicationWindow {
         host: app
     }
     header: WorkspaceNavigation {
+        id: workspaceNavigation
+
         host: app
     }
     footer: Rectangle {
@@ -463,34 +495,21 @@ ApplicationWindow {
             anchors.leftMargin: 20
             anchors.rightMargin: 20
 
-            Text {
-                text: app.activeWorkspace === "design" ? (app.templateMode
-                                                          ? "Template design · Reusable layout" :
-                                                            "Design · Draft changes stay off live output") :
-                                                         app.activeWorkspace === "programs" ? (
-                                                                                                  app.programEditorOpen
-                                                                                                  ? "Prepare your service · Select content, arrange, then present" :
-                                                                                                    "Your programs · Choose a service to prepare") :
-                                                                                              app.activeWorkspace
-                                                                                              === "libraries"
-                                                                                              ? "Your content · Available offline on this computer" :
-                                                                                                "Present · Controls affect the live output"
-                color: app.onAir ? app.liveAccent : LibraryStyle.tone("#777777")
-                font.pixelSize: 10
+            Item {
                 Layout.fillWidth: true
             }
 
+            OutputStatusIndicator {
+                host: app
+                Layout.alignment: Qt.AlignVCenter
+            }
+
             Text {
-                text: app.outputs.defaultImageShowing ? "STANDBY MEDIA  ·  " + app.outputs.status :
-                                                        app.outputs.liveIndex >= 0 ? (app.onAir
-                                                                                      ? "LIVE  /  " :
-                                                                                        "READY  /  ")
-                                                                                     + app.outputs.liveTitle
-                                                                                     + "  ·  "
-                                                                                     + app.outputs.status :
-                                                                                     "Outputs stopped"
+                text: app.outputs.defaultImageShowing ? "Standby media · " + app.outputs.status :
+                                                        app.outputs.liveIndex >= 0
+                                                        ? app.outputs.status : "Outputs stopped"
                 color: app.onAir ? app.liveAccent : LibraryStyle.tone("#929292")
-                font.pixelSize: 10
+                font.pixelSize: LibraryStyle.typeMetadata
             }
         }
     }
@@ -500,6 +519,7 @@ ApplicationWindow {
         app.switchWorkspace(app.recovery.available ? "present" : app.startupWorkspace);
     }
     onClosing: {
+        app.scriptureListener.stop();
         if (app.activeTextEditor)
             app.activeTextEditor.finish();
         programPanel.flushItem();
@@ -715,8 +735,7 @@ ApplicationWindow {
 
         onEditRequested: definition => app.editCustomPresentation(definition)
         onCreateRequested: {
-            savePresentationDialog.createBlank = true;
-            savePresentationDialog.open();
+            app.newPresentation();
         }
     }
 
@@ -731,10 +750,26 @@ ApplicationWindow {
         id: templatePanel
 
         objectName: "templatePanel"
-        workspaceMode: app.activeWorkspace === "libraries" && app.librarySection === "templates"
+        workspaceMode: !presentationPicker && app.activeWorkspace === "libraries"
+                       && app.librarySection === "templates"
         parent: workspaceMode ? librarySurface : Overlay.overlay
         library: app.templates
 
+        onPresentationChosen: definition => {
+            const slide = definition.slide || {
+                name: "Blank slide",
+                background: "#171717",
+                ambientOpacity: 0,
+                elements: []
+            };
+            if (app.presentationTemplateAction === "create") {
+                savePresentationDialog.initialSlide = slide;
+                savePresentationDialog.createBlank = true;
+                savePresentationDialog.open();
+            } else {
+                app.doc.insertTemplateSlide(slide, app.presentationTemplateAction === "replace");
+            }
+        }
         onEditRequested: definition => app.editTemplate(definition)
         onUseRequested: definition => app.editCustomPresentation({
                                                                      id: "",
@@ -904,7 +939,7 @@ ApplicationWindow {
                 anchors.verticalCenter: parent.verticalCenter
                 text: "OUTPUT PREVIEW"
                 color: "#999999"
-                font.pixelSize: 10
+                font.pixelSize: LibraryStyle.typeMetadata
                 font.letterSpacing: 1
             }
 

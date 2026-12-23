@@ -6,6 +6,7 @@ layout(std140, binding = 0) uniform buf {
     float qt_Opacity;
     float progress;
     int effect;
+    int foregroundOnly;
 } ubuf;
 layout(binding = 1) uniform sampler2D outgoing;
 layout(binding = 2) uniform sampler2D incoming;
@@ -71,7 +72,10 @@ void main() {
         float scaleNew = zoomIn ? 0.3 + p * 0.7 : 2.0 - p;
         vec4 transformedOld = bounded(outgoing, (uv - 0.5) / scaleOld + 0.5);
         vec4 transformedNew = bounded(incoming, (uv - 0.5) / scaleNew + 0.5);
-        result = zoomIn ? over(transformedNew * p, transformedOld) :
+        // Text overlays need an actual exit as well as an entrance. Opaque
+        // slide zooms retain their existing compositing/coverage behavior.
+        result = ubuf.foregroundOnly == 1 ? over(transformedNew * p, transformedOld * (1.0 - p)) :
+                 zoomIn ? over(transformedNew * p, transformedOld) :
                           over(transformedOld * (1.0 - p), transformedNew);
     } else if (effect == 17) {
         // Overscan the rotating rectangles so opaque slides never expose empty corners.

@@ -111,7 +111,7 @@ Popup {
             LibraryTextArea {
                 readOnly: true
                 text: panel.catalog.licenseText(panel.selectedFamily)
-                font.pixelSize: 12
+                font.pixelSize: LibraryStyle.typeMetadata
                 textFormat: TextEdit.PlainText
             }
         }
@@ -128,13 +128,12 @@ Popup {
                 Text {
                     text: "Choose a font"
                     font.family: LibraryStyle.fontFamily
-                    font.pixelSize: 22
+                    font.pixelSize: LibraryStyle.typeDialog
                     color: LibraryStyle.text
                 }
 
                 LibraryCaption {
-                    text: panel.catalog.count.toLocaleString()
-                          + " Google Fonts families · Downloads stay available offline"
+                    text: panel.catalog.count.toLocaleString() + " Google Fonts families"
                 }
             }
 
@@ -194,7 +193,7 @@ Popup {
                 Layout.preferredWidth: 180
                 model: [
                     {
-                        label: "All languages",
+                        label: "All scripts",
                         value: "all"
                     },
                     {
@@ -234,7 +233,7 @@ Popup {
                         value: "oriya"
                     },
                     {
-                        label: "Latin / English",
+                        label: "Latin",
                         value: "latin"
                     }
                 ]
@@ -284,7 +283,7 @@ Popup {
                         Text {
                             text: familyRow.modelData.family
                             font.family: LibraryStyle.fontFamily
-                            font.pixelSize: 13
+                            font.pixelSize: LibraryStyle.typeControl
                             color: LibraryStyle.text
                             width: parent.width
                             elide: Text.ElideRight
@@ -316,7 +315,7 @@ Popup {
                     text: panel.selectedFamily
                     color: LibraryStyle.text
                     font.family: LibraryStyle.fontFamily
-                    font.pixelSize: 20
+                    font.pixelSize: LibraryStyle.typeDialog
                     wrapMode: Text.Wrap
                     Layout.fillWidth: true
                 }
@@ -371,16 +370,16 @@ Popup {
                 LibraryCaption {
                     Layout.fillWidth: true
                     wrapMode: Text.Wrap
-                    text: panel.ready ? "Preview uses the selected family with language fallbacks." :
-                                        panel.previewReady ? (rawPreview.missingCharacters
-                                                              ? "This font does not include some of the selected characters." :
-                                                                rawPreview.truncated
-                                                                ? "Preview shortened for display." :
-                                                                  panel.catalog.previewStatus) :
-                                                             panel.catalog.previewFamily
-                                                             === panel.selectedFamily
-                                                             ? panel.catalog.previewStatus :
-                                                               "Loading preview…"
+                    visible: !panel.ready
+                    text: panel.ready ? "" : panel.previewReady ? (rawPreview.missingCharacters
+                                                                   ? "This font does not include some of the selected characters." :
+                                                                     rawPreview.truncated
+                                                                     ? "Preview shortened for display." :
+                                                                       panel.catalog.previewStatus) :
+                                                                  panel.catalog.previewFamily
+                                                                  === panel.selectedFamily
+                                                                  ? panel.catalog.previewStatus :
+                                                                    "Loading preview…"
                 }
 
                 LibraryButton {
@@ -406,7 +405,7 @@ Popup {
             text: panel.catalog.status
             color: LibraryStyle.muted
             font.family: LibraryStyle.fontFamily
-            font.pixelSize: 12
+            font.pixelSize: LibraryStyle.typeMetadata
             wrapMode: Text.Wrap
             Layout.fillWidth: true
         }

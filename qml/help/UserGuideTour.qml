@@ -156,7 +156,7 @@ Item {
             Text {
                 text: tour.step.title
                 font.family: LibraryStyle.fontFamily
-                font.pixelSize: 18
+                font.pixelSize: LibraryStyle.typePanel
                 font.weight: Font.Medium
                 color: LibraryStyle.text
                 wrapMode: Text.Wrap
@@ -166,7 +166,7 @@ Item {
             Text {
                 text: tour.step.body
                 font.family: LibraryStyle.fontFamily
-                font.pixelSize: 13
+                font.pixelSize: LibraryStyle.typeControl
                 color: LibraryStyle.text
                 wrapMode: Text.Wrap
                 Layout.fillWidth: true

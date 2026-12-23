@@ -54,7 +54,7 @@ Popup {
                     text: viewer.asset.name || "Media preview"
                     color: LibraryStyle.text
                     font.family: LibraryStyle.fontFamily
-                    font.pixelSize: 18
+                    font.pixelSize: LibraryStyle.typePanel
                     elide: Text.ElideMiddle
                     Layout.fillWidth: true
                 }
@@ -67,7 +67,7 @@ Popup {
                                                                           + " · Original image" :
                                                                           "Loading original…"
                     color: LibraryStyle.muted
-                    font.pixelSize: 11
+                    font.pixelSize: LibraryStyle.typeMetadata
                 }
             }
 
@@ -151,7 +151,7 @@ Popup {
                 Text {
                     text: viewer.asset.name || "Audio"
                     color: LibraryStyle.text
-                    font.pixelSize: 20
+                    font.pixelSize: LibraryStyle.typeDialog
                     anchors.horizontalCenter: parent.horizontalCenter
                 }
             }
@@ -171,7 +171,7 @@ Popup {
                 visible: viewer.playable ? player.error !== MediaPlayer.NoError : original.status
                                            === Image.Error
                 color: "#EAA5A5"
-                font.pixelSize: 12
+                font.pixelSize: LibraryStyle.typeMetadata
             }
         }
 
@@ -204,7 +204,7 @@ Popup {
                           ).padStart(2, "0") + " / " + Math.floor(player.duration / 60000) + ":"
                       + Math.floor(player.duration / 1000 % 60).toString().padStart(2, "0")
                 color: LibraryStyle.muted
-                font.pixelSize: 12
+                font.pixelSize: LibraryStyle.typeMetadata
             }
 
             LibraryButton {

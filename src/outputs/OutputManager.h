@@ -73,15 +73,55 @@ class OutputManager final : public QObject {
     Q_PROPERTY(QString audienceBackground READ audienceBackground NOTIFY liveChanged)
     Q_PROPERTY(double audienceAmbientOpacity READ audienceAmbientOpacity NOTIFY liveChanged)
     Q_PROPERTY(QString audienceTitle READ audienceTitle NOTIFY liveChanged)
+    Q_PROPERTY(bool compositionEnabled READ compositionEnabled WRITE setCompositionEnabled NOTIFY
+            liveChanged)
+    Q_PROPERTY(QVariantMap compositionBackground READ compositionBackground NOTIFY liveChanged)
+    Q_PROPERTY(QString compositionMotion READ compositionMotion WRITE setCompositionMotion NOTIFY
+            stateChanged)
+    Q_PROPERTY(int compositionDuration READ compositionDuration WRITE setCompositionDuration NOTIFY
+            stateChanged)
+    Q_PROPERTY(QString compositionTextPreset READ compositionTextPreset WRITE
+            setCompositionTextPreset NOTIFY stateChanged)
+    Q_PROPERTY(QVariantMap compositionTextStyle READ compositionTextStyle NOTIFY stateChanged)
+    Q_PROPERTY(QVariantList compositionTextPresets READ compositionTextPresets NOTIFY stateChanged)
 public:
     explicit OutputManager(QObject *parent = nullptr);
     QVariantList displays() const;
     QVariantList liveOrder() const;
 
+    bool compositionEnabled() const { return m_compositionEnabled; }
+
+    void setCompositionEnabled(bool enabled);
+
+    QVariantMap compositionBackground() const { return m_compositionBackground; }
+
+    QString compositionMotion() const { return m_compositionMotion; }
+
+    void setCompositionMotion(const QString &motion);
+
+    int compositionDuration() const { return m_compositionDuration; }
+
+    void setCompositionDuration(int duration);
+
+    QString compositionTextPreset() const { return m_compositionTextPreset; }
+
+    void setCompositionTextPreset(const QString &preset);
+    QVariantMap compositionTextStyle() const;
+    QVariantList compositionTextPresets() const;
+    Q_INVOKABLE QString saveTextPreset(
+        const QString &name, const QVariantMap &style, const QString &id = QString());
+    Q_INVOKABLE bool deleteTextPreset(const QString &id);
+    static QVariantMap validatedTextStyle(const QVariantMap &style);
+    void loadTextPresets();
+    Q_INVOKABLE bool setCompositionBackground(const QVariantMap &asset);
+    Q_INVOKABLE void useSlideBackground();
+
     int transitionEffect() const { return m_transitionEffect; }
 
     QVariantMap audienceFill() const {
-        return defaultImageShowing() ? QVariantMap {} : liveSlide().value("backgroundFill").toMap();
+        return defaultImageShowing() ? QVariantMap {}
+            : m_compositionEnabled   ? m_compositionBackground.value("backgroundFill").toMap()
+                                     : liveSlide().value("backgroundFill").toMap();
     }
 
     QVariantMap nextFill() const { return liveSlide(1).value("backgroundFill").toMap(); }
@@ -213,7 +253,10 @@ public:
 
     bool defaultImageShowing() const { return !m_defaultImageLive.isEmpty(); }
 
-    bool hasAudienceContent() const { return defaultImageShowing() || liveCount() > 0; }
+    bool hasAudienceContent() const {
+        return defaultImageShowing() || liveCount() > 0
+            || (m_compositionEnabled && !m_compositionBackground.isEmpty());
+    }
 
     QVariantList audienceElements() const;
     QString audienceBackground() const;
@@ -279,6 +322,13 @@ private:
     QHash<QString, quint64> m_routeTokens;
     QSet<QString> m_fullscreenRoles;
     QVariantMap m_cueTransition, m_cueOverlay;
+    bool m_compositionEnabled = false;
+    QVariantMap m_compositionBackground;
+    QString m_compositionMotion = "fade";
+    QString m_compositionTextPreset = "original";
+    QVariantList m_customTextPresets;
+    QVariantMap m_activeTextStyle;
+    int m_compositionDuration = 450;
     QVariantList m_liveSlides;
     int m_index = -1, m_remaining = 0;
     int m_resumeIndex = -1;

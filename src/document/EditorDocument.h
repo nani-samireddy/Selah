@@ -65,6 +65,7 @@ public:
     Q_INVOKABLE void undo();
     Q_INVOKABLE void redo();
     Q_INVOKABLE void addSlide();
+    Q_INVOKABLE bool insertTemplateSlide(const QVariantMap &slide, bool replaceCurrent = false);
     Q_INVOKABLE bool addSongSlides(
         const QVariantMap &song, int maxLines = 3, const QVariantMap &definition = {});
     Q_INVOKABLE bool addScriptureSlides(

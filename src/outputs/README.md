@@ -33,3 +33,24 @@ programs or restored as active output on relaunch.
 Unit checks cover insertion boundaries/order, resume, exact scripture, draft
 splitting and explicit library saving. `--quick-add-smoke <folder>` checks the QML
 preview/present/resume/queue flow and captures the compact editor strip.
+
+## Live composition
+
+`OutputComposition.cpp` owns a session-only pinned background and lyric-motion
+settings. `Present → Live composition` provides separate cue banks for the
+loaded program's text slides and the managed media catalog. Taking a lyric cue
+only navigates the immutable live snapshot. It does not write to ProgramStore,
+a template or the editor. Image/video background cues are silent and looping;
+reselecting the current source preserves its layer identity.
+
+`AudienceRenderer` renders the pinned background outside the alternating lyric
+textures. The existing shared transition clock animates only the foreground in
+this mode. Clear text animates the lyrics away; blackout, standby and stop retain
+their immediate behavior. Stage notes and chords continue to follow the underlying
+program slide. Optional composition fields in the recovery snapshot preserve the
+background/motion without enabling outputs or media after recovery. Ordinary slide
+mode and legacy recovery files keep their existing semantics.
+
+Run `--composition-smoke <local-video> <capture-folder>` for a real GPU/video
+check of decoder identity, advancing frames during lyric cues, clear text,
+rapid navigation, blackout and stop, plus captures of the cue-bank UI.

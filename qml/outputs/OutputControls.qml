@@ -104,14 +104,14 @@ ColumnLayout {
                         Text {
                             text: "NDI output"
                             color: LibraryStyle.text
-                            font.pixelSize: 14
+                            font.pixelSize: LibraryStyle.typeBody
                             font.weight: Font.Medium
                         }
 
                         Text {
                             text: "Video over the local network"
                             color: LibraryStyle.muted
-                            font.pixelSize: 11
+                            font.pixelSize: LibraryStyle.typeMetadata
                         }
                     }
 
@@ -142,14 +142,14 @@ ColumnLayout {
                         Text {
                             text: "Remote control"
                             color: LibraryStyle.text
-                            font.pixelSize: 14
+                            font.pixelSize: LibraryStyle.typeBody
                             font.weight: Font.Medium
                         }
 
                         Text {
                             text: "Control from a phone or tablet"
                             color: LibraryStyle.muted
-                            font.pixelSize: 11
+                            font.pixelSize: LibraryStyle.typeMetadata
                         }
                     }
 
@@ -176,7 +176,7 @@ ColumnLayout {
     Text {
         text: controls.controller.status
         color: LibraryStyle.muted
-        font.pixelSize: 11
+        font.pixelSize: LibraryStyle.typeMetadata
         Layout.fillWidth: true
         wrapMode: Text.Wrap
     }

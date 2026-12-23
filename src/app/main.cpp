@@ -8,11 +8,13 @@
 #include "MediaLibrary.h"
 #include "ModelInstaller.h"
 #include "NdiController.h"
+#include "NdiPreviewProvider.h"
 #include "OutputManager.h"
 #include "PresentationLibrary.h"
 #include "ProgramStore.h"
 #include "QuickAddController.h"
 #include "RemoteController.h"
+#include "ScriptureListener.h"
 #include "ServiceCues.h"
 #include "TemplatePresets.h"
 #include "TemplateStore.h"
@@ -114,6 +116,11 @@ int main(int argc, char *argv[]) {
     QObject::connect(
         &app, &QGuiApplication::aboutToQuit, &recovery, &LiveSessionStore::finishCleanly);
     QuickAddController quickAdd(&content, &presentations, &library, &outputs);
+    QuickAddController scriptureSession(
+        &content, &presentations, &library, &outputs, nullptr, false);
+    QuickAddController spokenScripture(
+        &content, &presentations, &library, &outputs, nullptr, false);
+    ScriptureListener scriptureListener(&content, &spokenScripture);
     QTemporaryDir browserDirectory;
     ProgramStore programs(&outputs, nullptr,
         app.arguments().contains("--program-browser-smoke") ? browserDirectory.path() : QString());
@@ -123,7 +130,8 @@ int main(int argc, char *argv[]) {
     // These controllers live on the C++ stack, including when wrapped by diagnostics.
     for (QObject *controller : QList<QObject *> { &document, &library, &content, &outputs,
              &programs, &ndi, &templates, &presentations, &remote, &fonts, &assistant, &quickAdd,
-             &modelInstaller, &updater, &recovery, &serviceCues, &backup }) {
+             &scriptureSession, &spokenScripture, &scriptureListener, &modelInstaller, &updater,
+             &recovery, &serviceCues, &backup }) {
         QQmlEngine::setObjectOwnership(controller, QQmlEngine::CppOwnership);
     }
     QObject::connect(
@@ -134,6 +142,7 @@ int main(int argc, char *argv[]) {
         }
     }
     QQmlApplicationEngine engine;
+    engine.addImageProvider("ndi-preview", new NdiPreviewProvider(&ndi));
     QString startupWorkspace = "programs";
 #if CHURCHDECK_ENABLE_DIAGNOSTICS
     // Existing visual fixtures start at the canvas; normal launches start with service preparation.
@@ -146,6 +155,8 @@ int main(int argc, char *argv[]) {
     // Required QML properties make the composition root's dependencies explicit.
     engine.setInitialProperties({ { "assistant", QVariant::fromValue<QObject *>(&assistant) },
         { "quickAdd", QVariant::fromValue<QObject *>(&quickAdd) },
+        { "scriptureSession", QVariant::fromValue<QObject *>(&scriptureSession) },
+        { "scriptureListener", QVariant::fromValue<QObject *>(&scriptureListener) },
         { "recovery", QVariant::fromValue<QObject *>(&recovery) },
         { "backup", QVariant::fromValue<QObject *>(&backup) },
         { "serviceCues", QVariant::fromValue<QObject *>(&serviceCues) },

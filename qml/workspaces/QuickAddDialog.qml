@@ -63,7 +63,7 @@ Dialog {
                     value: "bible"
                 },
                 {
-                    text: "Quick Song",
+                    text: "Quick song",
                     value: "quickSong"
                 },
                 {
@@ -275,7 +275,7 @@ Dialog {
                 Text {
                     text: dialog.controller.title || "Preview"
                     color: LibraryStyle.text
-                    font.pixelSize: 15
+                    font.pixelSize: LibraryStyle.typeBody
                     elide: Text.ElideRight
                     Layout.fillWidth: true
                 }
@@ -309,7 +309,7 @@ Dialog {
                         visible: dialog.controller.slides.length === 0
                         text: "Select content to preview"
                         color: "#AAAAAA"
-                        font.pixelSize: 12
+                        font.pixelSize: LibraryStyle.typeMetadata
                     }
                 }
 

@@ -22,13 +22,23 @@ int runDefaultImageChecks();
 int runAiAssistantChecks();
 int runUpdateChecks();
 int runBookMatcherChecks();
+int runSpeechChecks();
 int runQuickAddChecks();
 int runTextLayoutChecks();
 int runTransitionChecks();
+int runCompositionChecks();
 int runDualScriptureChecks();
 int runBibleXmlChecks(const QString &realFile = QString());
 
 int runModelChecks() {
+    if (auto result = runSpeechChecks()) {
+        qCritical() << "Spoken Scripture failed:" << result;
+        return 1000 + result;
+    }
+    if (auto result = runCompositionChecks()) {
+        qCritical() << "Live composition failed:" << result;
+        return 950 + result;
+    }
     if (auto result = runProgramSectionChecks()) {
         qCritical() << "Program sections failed:" << result;
         return 900 + result;

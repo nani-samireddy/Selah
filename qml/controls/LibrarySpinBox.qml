@@ -27,7 +27,7 @@ SpinBox {
     rightPadding: 28
     font.family: LibraryStyle.fontFamily
     font.weight: Font.Normal
-    font.pixelSize: 12
+    font.pixelSize: LibraryStyle.typeControl
 
     validator: IntValidator {
         bottom: Math.min(control.from, control.to)

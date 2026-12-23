@@ -19,7 +19,7 @@ ColumnLayout {
 
         Text {
             text: "SERVICE ORDER"
-            font.pixelSize: 10
+            font.pixelSize: LibraryStyle.typeMetadata
             font.letterSpacing: 1
             color: LibraryStyle.tone("#888888")
             Layout.fillWidth: true
@@ -165,7 +165,7 @@ ColumnLayout {
                             horizontalAlignment: Text.AlignHCenter
                             text: (orderItem.index + 1).toString().padStart(2, "0")
                             color: orderItem.isLive ? "#ABD3BC" : LibraryStyle.tone("#777777")
-                            font.pixelSize: 10
+                            font.pixelSize: LibraryStyle.typeMetadata
                         }
 
                         MouseArea {
@@ -203,7 +203,7 @@ ColumnLayout {
                             width: parent.width
                             text: orderItem.modelData.title
                             color: LibraryStyle.tone("#DDDDDD")
-                            font.pixelSize: 13
+                            font.pixelSize: LibraryStyle.typeControl
                             elide: Text.ElideRight
                         }
 
@@ -214,7 +214,7 @@ ColumnLayout {
                                       orderItem.modelData.slides.length === 1 ? " slide" :
                                                                                 " slides")
                             color: orderItem.isLive ? "#ABD3BC" : LibraryStyle.tone("#888888")
-                            font.pixelSize: 10
+                            font.pixelSize: LibraryStyle.typeMetadata
                             elide: Text.ElideRight
                         }
                     }
@@ -229,7 +229,7 @@ ColumnLayout {
                     y: 5
                     text: orderItem.sectionName
                     color: LibraryStyle.muted
-                    font.pixelSize: 11
+                    font.pixelSize: LibraryStyle.typeMetadata
                     font.weight: Font.Medium
                     width: parent.width - 16
                     elide: Text.ElideRight
@@ -245,7 +245,7 @@ ColumnLayout {
                         "Create your first program\nto prepare a complete service."
                 color: LibraryStyle.tone("#888888")
                 horizontalAlignment: Text.AlignHCenter
-                font.pixelSize: 12
+                font.pixelSize: LibraryStyle.typeMetadata
                 wrapMode: Text.Wrap
             }
         }

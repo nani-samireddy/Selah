@@ -47,7 +47,7 @@ cmake --build --preset release
 
 This build excludes model-test bodies and smoke commands. Verify this configuration after changing build boundaries. For self-contained macOS packages, use `python3 scripts/package-macos.py`. The helper audits dependencies, verifies ad-hoc signatures, checks DMG integrity and records checksums. Developer ID notarization and Windows deployment remain separate release work.
 
-To render every bundled Meadow/Garden template and check actual QML text bounds and media errors:
+To render every bundled template and check actual QML text bounds and media errors:
 
 ```sh
 build/Selah.app/Contents/MacOS/Selah --fresh --template-presets-smoke "$PWD/captures/template-presets"

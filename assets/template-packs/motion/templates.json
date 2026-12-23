@@ -1,0 +1,180 @@
+{
+  "pack": "motion",
+  "version": 1,
+  "templates": [],
+  "media": [
+    {
+      "file": "crosslight-01-gentle.mp4",
+      "name": "Crosslight · 01 Gentle",
+      "kind": "video",
+      "family": "crosslight",
+      "intensity": 1,
+      "tags": [
+        "Worship",
+        "Motion",
+        "Dark",
+        "Crosslight",
+        "Gentle"
+      ]
+    },
+    {
+      "file": "crosslight-02-flowing.mp4",
+      "name": "Crosslight · 02 Flowing",
+      "kind": "video",
+      "family": "crosslight",
+      "intensity": 2,
+      "tags": [
+        "Worship",
+        "Motion",
+        "Dark",
+        "Crosslight",
+        "Flowing"
+      ]
+    },
+    {
+      "file": "crosslight-03-full.mp4",
+      "name": "Crosslight · 03 Full",
+      "kind": "video",
+      "family": "crosslight",
+      "intensity": 3,
+      "tags": [
+        "Worship",
+        "Motion",
+        "Dark",
+        "Crosslight",
+        "Full"
+      ]
+    },
+    {
+      "file": "heavenward-01-gentle.mp4",
+      "name": "Heavenward · 01 Gentle",
+      "kind": "video",
+      "family": "heavenward",
+      "intensity": 1,
+      "tags": [
+        "Worship",
+        "Motion",
+        "Dark",
+        "Heavenward",
+        "Gentle"
+      ]
+    },
+    {
+      "file": "heavenward-02-flowing.mp4",
+      "name": "Heavenward · 02 Flowing",
+      "kind": "video",
+      "family": "heavenward",
+      "intensity": 2,
+      "tags": [
+        "Worship",
+        "Motion",
+        "Dark",
+        "Heavenward",
+        "Flowing"
+      ]
+    },
+    {
+      "file": "heavenward-03-full.mp4",
+      "name": "Heavenward · 03 Full",
+      "kind": "video",
+      "family": "heavenward",
+      "intensity": 3,
+      "tags": [
+        "Worship",
+        "Motion",
+        "Dark",
+        "Heavenward",
+        "Full"
+      ]
+    },
+    {
+      "file": "gathering-storm-01-gentle.mp4",
+      "name": "Gathering Storm · 01 Gentle",
+      "kind": "video",
+      "family": "gathering-storm",
+      "intensity": 1,
+      "tags": [
+        "Worship",
+        "Motion",
+        "Dark",
+        "Gathering Storm",
+        "Gentle"
+      ]
+    },
+    {
+      "file": "gathering-storm-02-flowing.mp4",
+      "name": "Gathering Storm · 02 Flowing",
+      "kind": "video",
+      "family": "gathering-storm",
+      "intensity": 2,
+      "tags": [
+        "Worship",
+        "Motion",
+        "Dark",
+        "Gathering Storm",
+        "Flowing"
+      ]
+    },
+    {
+      "file": "gathering-storm-03-full.mp4",
+      "name": "Gathering Storm · 03 Full",
+      "kind": "video",
+      "family": "gathering-storm",
+      "intensity": 3,
+      "tags": [
+        "Worship",
+        "Motion",
+        "Dark",
+        "Gathering Storm",
+        "Full"
+      ]
+    },
+    {
+      "file": "stone-light-01-gentle.mp4",
+      "name": "Stone & Light · 01 Gentle",
+      "kind": "video",
+      "family": "stone-light",
+      "intensity": 1,
+      "tags": [
+        "Worship",
+        "Motion",
+        "Dark",
+        "Stone & Light",
+        "Gentle"
+      ]
+    },
+    {
+      "file": "stone-light-02-flowing.mp4",
+      "name": "Stone & Light · 02 Flowing",
+      "kind": "video",
+      "family": "stone-light",
+      "intensity": 2,
+      "tags": [
+        "Worship",
+        "Motion",
+        "Dark",
+        "Stone & Light",
+        "Flowing"
+      ]
+    },
+    {
+      "file": "stone-light-03-full.mp4",
+      "name": "Stone & Light · 03 Full",
+      "kind": "video",
+      "family": "stone-light",
+      "intensity": 3,
+      "tags": [
+        "Worship",
+        "Motion",
+        "Dark",
+        "Stone & Light",
+        "Full"
+      ]
+    }
+  ],
+  "duration": 20,
+  "fps": 24,
+  "width": 1920,
+  "height": 1080,
+  "description": "Original silent loops, grouped by family and increasing intensity"
+}

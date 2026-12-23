@@ -60,7 +60,7 @@ Item {
             enabled: !slideStrip.host.templateMode
 
             onClicked: if (!slideStrip.host.templateMode)
-                           slideStrip.host.doc.addSlide()
+                           slideStrip.host.choosePresentationTemplate("add")
         }
     }
 
@@ -151,7 +151,7 @@ Item {
                               + thumbnail.modelData.name
                         color: slideStrip.host.doc.currentSlide === thumbnail.index
                                ? LibraryStyle.tone("#D6D6D6") : LibraryStyle.tone("#777777")
-                        font.pixelSize: 10
+                        font.pixelSize: LibraryStyle.typeMetadata
                     }
 
                     MouseArea {

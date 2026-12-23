@@ -20,6 +20,7 @@ public:
     Q_INVOKABLE QString saveTemplate(const QString &name, const QString &kind,
         const QVariantMap &slide, const QString &id = QString());
     Q_INVOKABLE QString createTemplate(const QString &name, const QString &kind);
+    Q_INVOKABLE QString duplicateTemplate(const QString &id);
     Q_INVOKABLE QVariantMap preview(const QString &id) const;
     Q_INVOKABLE bool importTemplate(const QUrl &url);
     Q_INVOKABLE bool exportTemplate(const QString &id, const QUrl &url);

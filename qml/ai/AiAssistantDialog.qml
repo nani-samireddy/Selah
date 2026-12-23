@@ -55,7 +55,7 @@ Dialog {
                 Text {
                     text: "Find content with Luma"
                     font.family: LibraryStyle.fontFamily
-                    font.pixelSize: 21
+                    font.pixelSize: LibraryStyle.typePage
                     color: LibraryStyle.text
                 }
 
@@ -330,7 +330,7 @@ Dialog {
                                                                                     "")
                         color: LibraryStyle.text
                         font.family: LibraryStyle.fontFamily
-                        font.pixelSize: 13
+                        font.pixelSize: LibraryStyle.typeControl
                         wrapMode: Text.Wrap
                     }
                 }
@@ -386,7 +386,7 @@ Dialog {
                         textFormat: Text.PlainText
                         color: LibraryStyle.text
                         font.family: LibraryStyle.fontFamily
-                        font.pixelSize: 14
+                        font.pixelSize: LibraryStyle.typeBody
                         wrapMode: Text.Wrap
                         Layout.fillWidth: true
                     }

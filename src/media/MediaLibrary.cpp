@@ -6,6 +6,8 @@
 #include <QFileInfo>
 #include <QFutureWatcher>
 #include <QImageReader>
+#include <QJsonArray>
+#include <QJsonDocument>
 #include <QMimeDatabase>
 #include <QSqlError>
 #include <QSqlQuery>
@@ -30,6 +32,14 @@ MediaLibrary::MediaLibrary(QObject *parent)
                     "NULL,kind TEXT NOT NULL,added INTEGER NOT NULL DEFAULT (unixepoch()))")) {
         m_error = query.lastError().text();
     }
+    bool hasTags = false;
+    query.exec("PRAGMA table_info(media)");
+    while (query.next()) {
+        hasTags = hasTags || query.value(1).toString() == "tags";
+    }
+    if (!hasTags && !query.exec("ALTER TABLE media ADD COLUMN tags TEXT")) {
+        m_error = query.lastError().text();
+    }
     m_player.setVideoSink(&m_sink);
     m_timeout.setSingleShot(true);
     m_timeout.setInterval(6000);
@@ -52,7 +62,9 @@ MediaLibrary::MediaLibrary(QObject *parent)
     refresh();
     m_bulk = true;
     for (const auto &asset : m_assets) {
-        registerAsset(asset.toMap());
+        auto existing = asset.toMap();
+        existing.remove("tags");
+        registerAsset(existing);
     }
     m_bulk = false;
     // Recover imports created before the catalog existed, including unused files.
@@ -125,6 +137,18 @@ void MediaLibrary::registerAsset(const QVariantMap &element) {
         emit changed();
         return;
     }
+    // Seed bundled metadata once. An explicit empty list is a saved user choice.
+    if (element.contains("tags")) {
+        QSqlQuery seed(m_db);
+        seed.prepare("UPDATE media SET tags=? WHERE source=? AND tags IS NULL");
+        seed.addBindValue(
+            QString::fromUtf8(QJsonDocument(QJsonArray::fromStringList(parseTags(element["tags"])))
+                    .toJson(QJsonDocument::Compact)));
+        seed.addBindValue(source);
+        if (!seed.exec()) {
+            m_error = seed.lastError().text();
+        }
+    }
     const auto thumb = thumbnailPath(source);
     if (kind != "audio" && !QFileInfo::exists(thumb)
         && QFileInfo::exists(QUrl(source).toLocalFile())) {
@@ -148,7 +172,8 @@ void MediaLibrary::refresh() {
     }
     QVariantList result;
     QSqlQuery q(m_db);
-    if (!q.exec("SELECT source,name,kind FROM media ORDER BY added DESC,name COLLATE NOCASE")) {
+    if (!q.exec(
+            "SELECT source,name,kind,tags FROM media ORDER BY added DESC,name COLLATE NOCASE")) {
         m_error = q.lastError().text();
         emit changed();
         return;
@@ -159,11 +184,59 @@ void MediaLibrary::refresh() {
         const auto thumb = thumbnailPath(source);
         result.append(QVariantMap { { "source", source }, { "name", q.value(1) },
             { "kind", q.value(2) }, { "available", file.isFile() }, { "bytes", file.size() },
+            { "tags",
+                QJsonDocument::fromJson(q.value(3).toString().toUtf8()).array().toVariantList() },
             { "thumbnail",
                 QFileInfo::exists(thumb) ? QUrl::fromLocalFile(thumb).toString() : QString() } });
     }
     m_assets = result;
     emit changed();
+}
+
+QStringList MediaLibrary::parseTags(const QVariant &value) const {
+    const auto incoming = value.metaType().id() == QMetaType::QString ? value.toString().split(',')
+                                                                      : value.toStringList();
+    QStringList result;
+    for (const auto &part : incoming) {
+        const auto tag = part.simplified().left(60);
+        if (!tag.isEmpty() && !result.contains(tag, Qt::CaseInsensitive)) {
+            result.append(tag);
+        }
+        if (result.size() == 30) {
+            break;
+        }
+    }
+    return result;
+}
+
+QStringList MediaLibrary::tags() const {
+    QStringList result;
+    for (const auto &asset : m_assets) {
+        for (const auto &tag : parseTags(asset.toMap()["tags"])) {
+            if (!result.contains(tag, Qt::CaseInsensitive)) {
+                result.append(tag);
+            }
+        }
+    }
+    result.sort(Qt::CaseInsensitive);
+    return result;
+}
+
+bool MediaLibrary::setTags(const QString &source, const QVariant &value) {
+    QSqlQuery query(m_db);
+    query.prepare("UPDATE media SET tags=? WHERE source=?");
+    query.addBindValue(QString::fromUtf8(QJsonDocument(QJsonArray::fromStringList(parseTags(value)))
+            .toJson(QJsonDocument::Compact)));
+    query.addBindValue(source);
+    if (!query.exec() || query.numRowsAffected() != 1) {
+        m_error = query.lastError().text().isEmpty() ? "Media item was not found"
+                                                     : query.lastError().text();
+        emit changed();
+        return false;
+    }
+    m_error.clear();
+    refresh();
+    return true;
 }
 
 void MediaLibrary::nextThumbnail() {

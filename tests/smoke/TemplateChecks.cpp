@@ -93,8 +93,8 @@ void runTemplateChecks(TemplateStore &templates, ProgramStore &programs, EditorD
     panel.setProperty("selectedId", id);
     panel.property("open").callWithInstance(panel);
     panel.setProperty("searchQuery", "Worship · bilingual narrow");
-    QTimer::singleShot(
-        650, qApp, [&, window, folder, panel, id, alternateId, before, editingModeBefore]() mutable {
+    QTimer::singleShot(650, qApp,
+        [&, window, folder, panel, id, alternateId, before, editingModeBefore]() mutable {
             auto card = VisualLookup::find(window->contentItem(), "templateCard_" + id);
             if (!card) {
                 qApp->exit(159);
@@ -122,7 +122,8 @@ void runTemplateChecks(TemplateStore &templates, ProgramStore &programs, EditorD
                 const auto preview = panel.property("result").toVariant().toMap();
                 const auto first = preview["slides"].toList().value(0).toMap();
                 if (first["layoutTemplateId"] != candidate
-                    || first["background"] != templates.layout(candidate)["slide"].toMap()["background"]
+                    || first["background"]
+                        != templates.layout(candidate)["slide"].toMap()["background"]
                     || outputs.liveElements() != before
                     || !programs.selectedItem()["layoutTemplate"].toMap().isEmpty()) {
                     qCritical() << "Template picker preview does not match selection:" << candidate;
@@ -221,7 +222,7 @@ void runTemplateChecks(TemplateStore &templates, ProgramStore &programs, EditorD
                     }
                     programs.present(0);
                     outputs.preview("audience");
-                    QTimer::singleShot(250, qApp, [&, folder] {
+                    QTimer::singleShot(250, qApp, [&, folder, window] {
                         for (auto output : QGuiApplication::topLevelWindows()) {
                             if (output->title().contains("Audience output")) {
                                 qobject_cast<QQuickWindow *>(output)->grabWindow().save(
@@ -229,6 +230,23 @@ void runTemplateChecks(TemplateStore &templates, ProgramStore &programs, EditorD
                             }
                         }
                         outputs.stop("audience");
+                        const auto sourceId = window->property("editingTemplateId").toString();
+                        const auto count = templates.layouts().size();
+                        const auto programItem = programs.selectedItem();
+                        auto picker
+                            = engine.newQObject(window->findChild<QObject *>("templatePanel"));
+                        picker.property("duplicateAndEdit")
+                            .callWithInstance(picker, { QJSValue(sourceId) });
+                        const auto copyId = window->property("editingTemplateId").toString();
+                        if (copyId.isEmpty() || copyId == sourceId
+                            || templates.layouts().size() != count + 1
+                            || templates.layout(copyId)["revision"] != 1
+                            || programs.selectedItem() != programItem) {
+                            qCritical()
+                                << "Duplicating a template must open an independent editor draft";
+                            qApp->exit(161);
+                            return;
+                        }
                         programs.save();
                         qInfo()
                             << "Template smoke passed: real-content preview, custom editor "

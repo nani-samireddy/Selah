@@ -332,8 +332,52 @@ int TemplateStore::selfTest() {
             "Recover prepared legacy passages without dropping text")) {
         return 18;
     }
-    qInfo() << "Template checks passed: persistence/revisions, type and fit validation, "
-               "layout-driven bilingual/scripture pagination, static layers, source attribution, "
-               "program snapshots and undo.";
+    {
+        QTemporaryDir copiesDirectory;
+        TemplateStore copies(nullptr, copiesDirectory.path());
+        for (const auto &kind : { "presentation", "song", "bilingual", "scripture" }) {
+            const auto sourceId = copies.createTemplate("Starting point", kind);
+            const auto source = copies.layout(sourceId);
+            const auto copyId = copies.duplicateTemplate(sourceId);
+            const auto copy = copies.layout(copyId);
+            if (!check(!copyId.isEmpty() && copyId != sourceId && copy["revision"] == 1
+                        && copy["kind"] == kind && copies.layout(sourceId) == source,
+                    "Independent duplicate identity and original preservation")) {
+                return 19;
+            }
+            const auto originals = source["slide"].toMap()["elements"].toList();
+            const auto layers = copy["slide"].toMap()["elements"].toList();
+            for (int i = 0; i < originals.size(); ++i) {
+                auto expected = originals[i].toMap();
+                auto actual = layers[i].toMap();
+                if (!check(expected.take("uid") != actual.take("uid") && expected == actual,
+                        "Duplicate preserves styles and bindings with fresh layer IDs")) {
+                    return 20;
+                }
+            }
+            auto changed = copy["slide"].toMap();
+            changed["background"] = "#123456";
+            copies.saveTemplate(copy["name"].toString(), kind, changed, copyId);
+            if (!check(copies.layout(sourceId) == source && copies.layout(copyId)["revision"] == 2,
+                    "Editing a duplicate leaves its source untouched")) {
+                return 21;
+            }
+            const auto secondId = copies.duplicateTemplate(sourceId);
+            if (!check(copies.layout(secondId)["name"] != copy["name"],
+                    "Repeated duplicates receive distinct names")) {
+                return 22;
+            }
+        }
+        const auto count = copies.layouts().size();
+        if (!check(
+                copies.duplicateTemplate("missing").isEmpty() && copies.layouts().size() == count,
+                "Missing source does not create a template")) {
+            return 23;
+        }
+    }
+    qInfo()
+        << "Template checks passed: duplication, persistence/revisions, type and fit validation, "
+           "layout-driven bilingual/scripture pagination, static layers, source attribution, "
+           "program snapshots and undo.";
     return 0;
 }

@@ -5,11 +5,12 @@ Button {
     id: control
 
     property string labelFontFamily: LibraryStyle.fontFamily
-    property int labelFontSize: 13
+    property int labelFontSize: LibraryStyle.typeControl
     property bool selected: false
     property bool accented: false
     property bool destructive: false
     property bool quiet: false
+    property bool highContrast: false
     property string hint: ""
     property string iconName: ""
     property bool feedbackEnabled: true
@@ -39,6 +40,8 @@ Button {
             return "#FFFFFF";
         if (accented)
             return LibraryStyle.tone("#171717");
+        if (highContrast)
+            return LibraryStyle.text;
         return active ? LibraryStyle.tone("#F1F1F1") : LibraryStyle.tone("#CBCBCB");
     }
 
@@ -74,14 +77,7 @@ Button {
                 width: 14
                 height: 14
                 name: control.iconName
-                tone: control.destructive && control.enabled ? control.labelColor :
-                                                               control.accented ? LibraryStyle.tone(
-                                                                                      "#171717") :
-                                                                                  control.enabled
-                                                                                  ? LibraryStyle.tone(
-                                                                                        "#B8B8B8") :
-                                                                                    LibraryStyle.tone(
-                                                                                        "#606060")
+                tone: control.labelColor
                 anchors.verticalCenter: parent.verticalCenter
             }
 

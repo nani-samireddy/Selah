@@ -381,7 +381,7 @@ Popup {
             text: "Missing media: " + panel.store.warnings.join(", ")
             color: "#E1AD80"
             Layout.fillWidth: true
-            font.pixelSize: 11
+            font.pixelSize: LibraryStyle.typeMetadata
             elide: Text.ElideRight
         }
     }

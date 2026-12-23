@@ -154,7 +154,7 @@ ColumnLayout {
             visible: duration.visible
             text: "ms"
             color: LibraryStyle.muted
-            font.pixelSize: 10
+            font.pixelSize: LibraryStyle.typeMetadata
         }
     }
 }

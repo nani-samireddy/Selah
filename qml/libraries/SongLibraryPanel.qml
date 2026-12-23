@@ -353,15 +353,9 @@ Popup {
                     font.family: LibraryStyle.fontFamily
                     text: "Songs"
                     color: LibraryStyle.tone("#EEEEEE")
-                    font.pixelSize: 22
+                    font.pixelSize: panel.workspaceMode ? LibraryStyle.typePage :
+                                                          LibraryStyle.typeDialog
                     font.weight: Font.Medium
-                }
-
-                Text {
-                    font.family: LibraryStyle.fontFamily
-                    text: "Your lyrics. Every language. Ready for worship."
-                    color: LibraryStyle.tone("#929292")
-                    font.pixelSize: 12
                 }
             }
 
@@ -401,7 +395,7 @@ Popup {
 
                     leadingIcon: "search"
                     Layout.fillWidth: true
-                    placeholderText: "Search title, lyrics or tags…"
+                    placeholderText: "Search songs, lyrics or tags…"
 
                     onTextChanged: panel.refresh()
                 }
@@ -416,7 +410,7 @@ Popup {
 
                 LibraryButton {
                     objectName: "quickSongAction"
-                    text: "Quick Song"
+                    text: "Quick song"
                     iconName: "type"
                     Layout.fillWidth: true
 
@@ -480,7 +474,7 @@ Popup {
                                 width: parent.width
                                 text: songItem.modelData.title
                                 color: LibraryStyle.tone("#DDDDDD")
-                                font.pixelSize: 13
+                                font.pixelSize: LibraryStyle.typeControl
                                 elide: Text.ElideRight
                             }
 
@@ -491,7 +485,7 @@ Popup {
                                     songItem.modelData.secondaryLanguage].filter(Boolean).join(
                                     " · ")
                                 color: LibraryStyle.tone("#888888")
-                                font.pixelSize: 11
+                                font.pixelSize: LibraryStyle.typeMetadata
                                 elide: Text.ElideRight
                             }
 
@@ -502,7 +496,7 @@ Popup {
                                 visible: text.length > 0
                                 color: LibraryStyle.muted
                                 font.family: LibraryStyle.fontFamily
-                                font.pixelSize: 10
+                                font.pixelSize: LibraryStyle.typeMetadata
                                 elide: Text.ElideRight
                             }
                         }
@@ -518,7 +512,7 @@ Popup {
                         text: search.text || panel.selectedTag ? "No matching songs" :
                                                                  "Create your first song\nor import your lyrics."
                         color: LibraryStyle.tone("#888888")
-                        font.pixelSize: 12
+                        font.pixelSize: LibraryStyle.typeMetadata
                         horizontalAlignment: Text.AlignHCenter
                         wrapMode: Text.Wrap
                     }
@@ -526,9 +520,9 @@ Popup {
 
                 Text {
                     font.family: LibraryStyle.fontFamily
-                    text: panel.results.length + " songs · On this computer"
+                    text: panel.results.length + " songs"
                     color: LibraryStyle.tone("#777777")
-                    font.pixelSize: 10
+                    font.pixelSize: LibraryStyle.typeMetadata
                 }
             }
 
@@ -576,7 +570,7 @@ Popup {
                                     Layout.fillWidth: true
                                     placeholderText: "Song title"
                                     Accessible.name: "Song title"
-                                    font.pixelSize: 14
+                                    font.pixelSize: LibraryStyle.typeBody
 
                                     onTextEdited: panel.changed()
                                 }
@@ -765,10 +759,12 @@ Popup {
                     }
 
                     Text {
+                        visible: !panel.sections.some(section => (section.primary || "").trim(
+                                     ).length > 0)
                         text: "All sections are shown above. Leave a blank line to start a new slide."
                         color: LibraryStyle.muted
                         font.family: LibraryStyle.fontFamily
-                        font.pixelSize: 11
+                        font.pixelSize: LibraryStyle.typeMetadata
                         wrapMode: Text.Wrap
                         Layout.fillWidth: true
                     }
@@ -818,13 +814,6 @@ Popup {
         }
 
         RowLayout {
-            Text {
-                font.family: LibraryStyle.fontFamily
-                text: "Layout"
-                color: LibraryStyle.tone("#999999")
-                font.pixelSize: 11
-            }
-
             TemplateSelector {
                 id: templateChoice
 
@@ -847,7 +836,7 @@ Popup {
                 Layout.fillWidth: true
                 text: panel.message
                 color: LibraryStyle.tone("#AAAAAA")
-                font.pixelSize: 11
+                font.pixelSize: LibraryStyle.typeMetadata
                 wrapMode: Text.Wrap
             }
 
@@ -862,7 +851,7 @@ Popup {
                 font.family: LibraryStyle.fontFamily
                 text: "Lines / slide"
                 color: LibraryStyle.tone("#999999")
-                font.pixelSize: 11
+                font.pixelSize: LibraryStyle.typeMetadata
             }
 
             LibrarySpinBox {

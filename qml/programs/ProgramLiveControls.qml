@@ -23,7 +23,7 @@ ScrollView {
         Text {
             text: liveControls.programView.store.live ? "LIVE PROGRAM" : "LIVE OUTPUT"
             color: liveControls.programView.store.live ? "#ABD3BC" : LibraryStyle.tone("#888888")
-            font.pixelSize: 10
+            font.pixelSize: LibraryStyle.typeMetadata
             font.letterSpacing: 1
         }
 
@@ -41,7 +41,7 @@ ScrollView {
                 Text {
                     text: liveCard.index === 0 ? "Current" : "Next"
                     color: LibraryStyle.tone("#999999")
-                    font.pixelSize: 11
+                    font.pixelSize: LibraryStyle.typeMetadata
                 }
 
                 Rectangle {
@@ -89,7 +89,7 @@ ScrollView {
                     text: (liveCard.index === 0 ? liveControls.programView.controller.audienceTitle :
                                                   liveControls.programView.controller.nextTitle)
                           || "No slide"
-                    font.pixelSize: 11
+                    font.pixelSize: LibraryStyle.typeMetadata
                     color: LibraryStyle.tone("#AAAAAA")
                     elide: Text.ElideRight
                 }
@@ -103,7 +103,7 @@ ScrollView {
                                                             + 1) + " / "
                                                         + liveControls.programView.controller.liveCount :
                                                         "Take a program slide live to start."
-            font.pixelSize: 11
+            font.pixelSize: LibraryStyle.typeMetadata
             color: LibraryStyle.tone("#999999")
             wrapMode: Text.Wrap
         }
@@ -134,7 +134,7 @@ ScrollView {
         Text {
             text: "← Previous   ·   → / Space Next\nHome / End   ·   First / last slide"
             color: LibraryStyle.tone("#777777")
-            font.pixelSize: 10
+            font.pixelSize: LibraryStyle.typeMetadata
             lineHeight: 1.5
         }
 
@@ -204,7 +204,7 @@ ScrollView {
             Layout.fillWidth: true
             text: "Library and draft edits stay off the live service until taken live again."
             color: LibraryStyle.tone("#888888")
-            font.pixelSize: 11
+            font.pixelSize: LibraryStyle.typeMetadata
             wrapMode: Text.Wrap
         }
     }

@@ -63,13 +63,6 @@ ItemDelegate {
                 tone: LibraryStyle.muted
             }
 
-            Text {
-                text: "Service program"
-                font.family: LibraryStyle.fontFamily
-                font.pixelSize: 10
-                color: LibraryStyle.muted
-            }
-
             Item {
                 Layout.fillWidth: true
             }
@@ -87,7 +80,7 @@ ItemDelegate {
                     anchors.centerIn: parent
                     text: "Last opened"
                     font.family: LibraryStyle.fontFamily
-                    font.pixelSize: 9
+                    font.pixelSize: LibraryStyle.typeMetadata
                     color: LibraryStyle.text
                 }
             }
@@ -114,7 +107,7 @@ ItemDelegate {
                         text: card.dated ? Qt.formatDate(card.serviceDate, "MMM").toLocaleUpperCase(
                                                ) : "DATE"
                         font.family: LibraryStyle.fontFamily
-                        font.pixelSize: 9
+                        font.pixelSize: LibraryStyle.typeMetadata
                         font.letterSpacing: 0.8
                         color: LibraryStyle.muted
                     }
@@ -123,7 +116,7 @@ ItemDelegate {
                         anchors.horizontalCenter: parent.horizontalCenter
                         text: card.dated ? Qt.formatDate(card.serviceDate, "dd") : "—"
                         font.family: LibraryStyle.fontFamily
-                        font.pixelSize: 22
+                        font.pixelSize: LibraryStyle.typeDialog
                         font.weight: Font.Medium
                         color: LibraryStyle.text
                     }
@@ -138,7 +131,7 @@ ItemDelegate {
                     Layout.fillWidth: true
                     text: card.record.title
                     font.family: LibraryStyle.fontFamily
-                    font.pixelSize: 15
+                    font.pixelSize: LibraryStyle.typeBody
                     font.weight: Font.Medium
                     color: LibraryStyle.text
                     wrapMode: Text.Wrap
@@ -151,7 +144,7 @@ ItemDelegate {
                     text: card.dated ? Qt.formatDate(card.serviceDate, "dddd · yyyy") :
                                        "No service date"
                     font.family: LibraryStyle.fontFamily
-                    font.pixelSize: 10
+                    font.pixelSize: LibraryStyle.typeMetadata
                     color: LibraryStyle.muted
                     elide: Text.ElideRight
                 }
@@ -168,9 +161,10 @@ ItemDelegate {
             Layout.fillWidth: true
 
             Text {
+                opacity: card.engaged ? 1 : 0
                 text: "Open program"
                 font.family: LibraryStyle.fontFamily
-                font.pixelSize: 11
+                font.pixelSize: LibraryStyle.typeMetadata
                 color: card.engaged ? LibraryStyle.text : LibraryStyle.muted
             }
 

@@ -11,6 +11,7 @@ ScrollView {
     property string accessiblePrefix: ""
 
     signal chosen(int number)
+    signal doubleChosen(int number)
 
     contentWidth: availableWidth
     clip: true
@@ -32,12 +33,13 @@ ScrollView {
                 Layout.preferredWidth: 1
                 implicitHeight: 32
                 implicitWidth: 28
-                labelFontSize: 12
+                labelFontSize: LibraryStyle.typeMetadata
                 text: modelData
                 hint: grid.accessiblePrefix + " " + modelData
                 selected: grid.selectedNumber === modelData
 
                 onClicked: grid.chosen(modelData)
+                onDoubleClicked: grid.doubleChosen(modelData)
             }
         }
     }

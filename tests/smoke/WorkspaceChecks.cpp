@@ -461,17 +461,19 @@ void runWorkspaceChecks(ContentLibrary &content, EditorDocument &document, Outpu
                         feedback, "setSounds", Q_ARG(QVariant, QVariant(false)));
                 }
                 auto order = window->findChild<QObject *>("liveServiceOrder");
-                check(order && order->property("count").toInt() == programs.items().size(),
-                    "Present groups the immutable live slides by service item");
+                check(order && order->property("cueCount").toInt() == outputs.liveCount(),
+                    "Present cue bank includes every immutable live slide");
                 auto child = findVisual(window->contentItem(), "liveServiceSlide_0");
-                const auto firstId = outputs.liveOrder().first().toMap()["itemId"].toString();
-                auto toggle = findVisual(window->contentItem(), "liveServiceToggle_" + firstId);
-                check(child && toggle, "Current item opens with indented child slides");
-                if (toggle) {
-                    QMetaObject::invokeMethod(toggle, "clicked");
-                    check(!findVisual(window->contentItem(), "liveServiceSlide_0"),
-                        "Collapsing a service item hides its slides");
-                    QMetaObject::invokeMethod(toggle, "clicked");
+                auto filter = findVisual(window->contentItem(), "compositionCueFilter");
+                check(child && filter, "Slides shares the preview bank and service-item filter");
+                if (filter) {
+                    filter->setProperty("currentIndex", 1);
+                    QMetaObject::invokeMethod(filter, "activated", Q_ARG(int, 1));
+                    check(order && order->property("cueCount").toInt() > 0
+                            && outputs.snapshotId() == state->snapshot,
+                        "Filtering service items preserves the running session");
+                    filter->setProperty("currentIndex", 0);
+                    QMetaObject::invokeMethod(filter, "activated", Q_ARG(int, 0));
                 }
                 capture("present");
                 switchTo("programs");
@@ -486,7 +488,7 @@ void runWorkspaceChecks(ContentLibrary &content, EditorDocument &document, Outpu
             } else if (state->phase == 8) {
                 auto order = window->findChild<QObject *>("liveServiceOrder");
                 check(order && order->property("currentIndex").toInt() >= 0,
-                    "Present keeps the current service group selected during navigation");
+                    "Present keeps the current slide selected during navigation");
                 switchTo("design");
                 document.setSelected(0);
                 QQmlComponent numericFixture(&engine);
@@ -677,6 +679,14 @@ void runWorkspaceChecks(ContentLibrary &content, EditorDocument &document, Outpu
                 if (auto panel = window->findChild<QObject *>("customSlidesPanel")) {
                     QMetaObject::invokeMethod(panel, "createRequested");
                 }
+                auto picker = window->findChild<QObject *>("templatePanel");
+                check(picker && picker->property("presentationPicker").toBool(),
+                    "New presentation offers slide templates before naming");
+                if (picker) {
+                    QMetaObject::invokeMethod(
+                        picker, "presentationChosen", Q_ARG(QVariant, QVariant(QVariantMap())));
+                    QMetaObject::invokeMethod(picker, "close");
+                }
             } else if (state->phase == 16) {
                 auto dialog = window->findChild<QObject *>("savePresentationDialog");
                 auto name = window->findChild<QObject *>("customPresentationName");
@@ -709,6 +719,39 @@ void runWorkspaceChecks(ContentLibrary &content, EditorDocument &document, Outpu
                             && outputs.snapshotId() == state->snapshot,
                         "Save presentation updates the current library entry without changing live "
                         "output");
+                    auto catalog = window->property("templates").value<QObject *>();
+                    QVariantMap chosen;
+                    for (const auto &value : catalog->property("layouts").toList()) {
+                        if (value.toMap()["kind"] == "presentation") {
+                            chosen = value.toMap();
+                            break;
+                        }
+                    }
+                    check(!chosen.isEmpty(), "Presentation templates are available");
+                    for (const auto &action : { QString("add"), QString("replace") }) {
+                        const auto before = document.slides();
+                        QMetaObject::invokeMethod(window, "choosePresentationTemplate",
+                            Q_ARG(QVariant, QVariant(action)));
+                        auto picker = window->findChild<QObject *>("templatePanel");
+                        check(picker && picker->property("presentationPicker").toBool(),
+                            "Slide actions open the presentation template picker");
+                        if (picker && !chosen.isEmpty()) {
+                            QMetaObject::invokeMethod(
+                                picker, "presentationChosen", Q_ARG(QVariant, QVariant(chosen)));
+                            QMetaObject::invokeMethod(picker, "close");
+                            check(document.slides().size()
+                                        == before.size() + (action == "add" ? 1 : 0)
+                                    && document.background()
+                                        == chosen["slide"].toMap()["background"]
+                                    && window->property("editingPresentationId").toString()
+                                        == state->customId
+                                    && outputs.snapshotId() == state->snapshot,
+                                "Template selection changes only the editor slide draft");
+                            document.undo();
+                            check(document.slides() == before,
+                                "Slide template changes can be undone");
+                        }
+                    }
                 }
             } else if (state->phase == 18) {
                 state->quickDraftBefore = document.slides();

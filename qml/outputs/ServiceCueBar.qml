@@ -56,7 +56,7 @@ ColumnLayout {
         text: bar.controller.status
         visible: text.length > 0
         color: LibraryStyle.muted
-        font.pixelSize: 11
+        font.pixelSize: LibraryStyle.typeMetadata
         wrapMode: Text.Wrap
         Layout.fillWidth: true
     }

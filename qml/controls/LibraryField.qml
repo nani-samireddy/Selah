@@ -6,6 +6,7 @@ TextField {
 
     property string leadingIcon: ""
 
+    Accessible.name: placeholderText
     renderType: Text.QtRendering
     implicitHeight: LibraryStyle.controlHeight
     implicitWidth: 140
@@ -15,7 +16,7 @@ TextField {
     selectedTextColor: LibraryStyle.tone("#FFFFFF")
     font.family: LibraryStyle.fontFamily
     font.weight: Font.Normal
-    font.pixelSize: 12
+    font.pixelSize: LibraryStyle.typeControl
     selectByMouse: true
     hoverEnabled: true
     leftPadding: leadingIcon.length ? 30 : 10

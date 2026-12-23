@@ -5,6 +5,7 @@ target_link_libraries(selah-ai-test-runtime PRIVATE Qt6::Core)
 add_library(church-deck-test-cases STATIC
     unit/ModelChecks.cpp unit/ModelChecks.h
     unit/BookMatcherTests.cpp
+    unit/SpeechTests.cpp
     unit/ServiceToolsTests.cpp unit/BackupTests.cpp unit/ServiceCueTests.cpp
     unit/UpdateTests.cpp
     unit/AiAssistantTests.cpp
@@ -16,6 +17,7 @@ add_library(church-deck-test-cases STATIC
     unit/MediaLibraryTests.cpp unit/AudioLibraryTests.cpp
     unit/TransitionTests.cpp
     unit/OutputManagerTests.cpp
+    unit/CompositionTests.cpp
     unit/DefaultImageTests.cpp
     unit/NdiWorkerTests.cpp
     unit/SlideFactoryTests.cpp
@@ -78,6 +80,7 @@ if(CHURCHDECK_ENABLE_DIAGNOSTICS)
         smoke/TemplatePresetChecks.cpp smoke/TemplatePresetChecks.h
         smoke/PresentChecks.cpp smoke/PresentChecks.h
         smoke/TransitionChecks.cpp smoke/TransitionChecks.h
+        smoke/CompositionChecks.cpp smoke/CompositionChecks.h
         smoke/FontPreviewChecks.cpp smoke/FontPreviewChecks.h
         smoke/ResizeChecks.cpp smoke/ResizeChecks.h
         smoke/BackgroundChecks.cpp smoke/BackgroundChecks.h

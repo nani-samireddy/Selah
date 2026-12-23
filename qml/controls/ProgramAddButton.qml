@@ -77,7 +77,7 @@ Rectangle {
                 text: "Add to program: " + control.targetTitle
                 color: LibraryStyle.text
                 font.family: LibraryStyle.fontFamily
-                font.pixelSize: 12
+                font.pixelSize: LibraryStyle.typeMetadata
                 verticalAlignment: Text.AlignVCenter
                 elide: Text.ElideRight
                 textFormat: Text.PlainText
@@ -176,7 +176,7 @@ Rectangle {
                             textFormat: Text.PlainText
                             color: LibraryStyle.text
                             font.family: LibraryStyle.fontFamily
-                            font.pixelSize: 12
+                            font.pixelSize: LibraryStyle.typeMetadata
                             elide: Text.ElideRight
                         }
 
@@ -186,7 +186,7 @@ Rectangle {
                             text: destination.modelData.date || "No date"
                             color: LibraryStyle.muted
                             font.family: LibraryStyle.fontFamily
-                            font.pixelSize: 10
+                            font.pixelSize: LibraryStyle.typeMetadata
                             elide: Text.ElideRight
                         }
                     }
@@ -210,7 +210,7 @@ Rectangle {
                 visible: control.alternatives.length === 0
                 text: "No other programs"
                 color: LibraryStyle.muted
-                font.pixelSize: 12
+                font.pixelSize: LibraryStyle.typeMetadata
             }
         }
 

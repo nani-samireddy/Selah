@@ -31,10 +31,10 @@ Dialog {
 
         RowLayout {
             Text {
-                text: "Holy Bible XML repository"
+                text: "Available Bibles"
                 color: LibraryStyle.text
                 font.family: LibraryStyle.fontFamily
-                font.pixelSize: 15
+                font.pixelSize: LibraryStyle.typeBody
                 Layout.fillWidth: true
             }
 
@@ -50,7 +50,7 @@ Dialog {
         Text {
             text: "Choose a translation to download and keep in your offline library."
             color: LibraryStyle.muted
-            font.pixelSize: 11
+            font.pixelSize: LibraryStyle.typeMetadata
             wrapMode: Text.Wrap
             Layout.fillWidth: true
         }
@@ -59,7 +59,7 @@ Dialog {
             id: search
 
             objectName: "repositoryBibleSearch"
-            placeholderText: "Search languages or translations…"
+            placeholderText: "Search Bibles or languages…"
             Layout.fillWidth: true
         }
 
@@ -100,7 +100,7 @@ Dialog {
                     Text {
                         text: row.modelData.title
                         color: LibraryStyle.text
-                        font.pixelSize: 12
+                        font.pixelSize: LibraryStyle.typeMetadata
                         elide: Text.ElideRight
                         Layout.fillWidth: true
                     }
@@ -109,7 +109,7 @@ Dialog {
                         text: row.modelData.language + " · " + (row.modelData.bytes / 1048576).toFixed(
                                   1) + " MB"
                         color: LibraryStyle.muted
-                        font.pixelSize: 10
+                        font.pixelSize: LibraryStyle.typeMetadata
                     }
                 }
 
@@ -124,7 +124,7 @@ Dialog {
                 visible: dialog.records.length === 0
                 text: "No matching translations"
                 color: LibraryStyle.muted
-                font.pixelSize: 12
+                font.pixelSize: LibraryStyle.typeMetadata
             }
         }
 
@@ -143,7 +143,7 @@ Dialog {
             text: dialog.library.busy || dialog.library.status !== "Library ready" ? dialog.library.status :
                                                                                      "Source attribution is retained with each imported translation."
             color: LibraryStyle.muted
-            font.pixelSize: 11
+            font.pixelSize: LibraryStyle.typeMetadata
             wrapMode: Text.Wrap
             Layout.fillWidth: true
         }

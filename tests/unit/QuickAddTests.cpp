@@ -1,4 +1,5 @@
 #include "ContentLibrary.h"
+#include "DocumentElements.h"
 #include "MediaLibrary.h"
 #include "OutputManager.h"
 #include "PresentationLibrary.h"
@@ -139,6 +140,80 @@ int runQuickAddChecks() {
     if (!quick.previewScripture({ verses.last() }, {}) || !quick.advanceScripture(1)
         || outputs.liveIndex() != splitStart + 1) {
         return 19;
+    }
+    // The exact preview page, including a deduplicated passage, is the take target.
+    if (!quick.previewScripture({ longVerse }, {}, 1) || !quick.presentScripture(1)
+        || outputs.liveTitle() != quick.slides()[1].toMap()["name"].toString()) {
+        return 20;
+    }
+    const auto beforeInvalid = outputs.sessionSnapshot();
+    if (quick.presentScripture(quick.slides().size())
+        || outputs.sessionSnapshot() != beforeInvalid) {
+        return 21;
+    }
+
+    auto recovery = outputs.sessionSnapshot();
+    QVariantList reading;
+    const auto key = outputs.liveSlides()[outputs.liveIndex()].toMap()["scriptureKey"];
+    for (const auto &value : outputs.liveSlides()) {
+        if (value.toMap()["scriptureKey"] == key) {
+            reading.append(value);
+        }
+    }
+    recovery["slides"] = reading;
+    recovery["index"] = 0;
+    recovery["resumeIndex"] = -1;
+    OutputManager recovered;
+    QuickAddController recoveredReading(
+        &content, &presentations, &media, &recovered, nullptr, false);
+    if (!recovered.restoreSession(recovery) || recoveredReading.readingLocation()["book"] != "JHN"
+        || !recoveredReading.advanceScripture(1) || recovered.audienceEnabled()
+        || recovered.playing()) {
+        return 22;
+    }
+    // Older snapshots use the persisted reference as a compatibility fallback.
+    for (auto &value : reading) {
+        auto page = value.toMap();
+        page.remove("sourceLocation");
+        value = page;
+    }
+    recovery["slides"] = reading;
+    if (!recovered.restoreSession(recovery)
+        || recoveredReading.readingLocation()["book"] != "JHN") {
+        return 23;
+    }
+
+    QuickAddController independent(&content, &presentations, &media, &outputs, nullptr, false);
+    if (!independent.previewScripture(verses, {})) {
+        return 24;
+    }
+    const auto stagedReading = independent.slides();
+    quick.clearPreview();
+    quick.previewDraft(false);
+    if (independent.slides() != stagedReading) {
+        return 25;
+    }
+
+    auto layout = TemplateDefinition::starter("scripture");
+    auto page = layout["slide"].toMap();
+    auto layers = page["elements"].toList();
+    auto logo = DocumentElements::text("Church logo", "", 50, 50, 120, 80, 36, "Arial");
+    logo["kind"] = "image";
+    logo["source"] = QUrl::fromLocalFile(imagePath).toString();
+    logo["fit"] = "contain";
+    layers.append(logo);
+    page["elements"] = layers;
+    layout["slide"] = page;
+    if (!independent.previewScripture(verses, layout) || !independent.presentScripture(0, true)) {
+        return 26;
+    }
+    bool logoVisible = false;
+    for (const auto &layer : outputs.audienceElements()) {
+        logoVisible |= layer.toMap()["name"] == "Church logo"
+            && layer.toMap()["compositionRole"] == "decoration";
+    }
+    if (!logoVisible) {
+        return 27;
     }
     return 0;
 }

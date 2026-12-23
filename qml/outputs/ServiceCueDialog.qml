@@ -61,7 +61,7 @@ Popup {
             Text {
                 text: "Service cues"
                 color: LibraryStyle.text
-                font.pixelSize: 22
+                font.pixelSize: LibraryStyle.typeDialog
                 Layout.fillWidth: true
             }
 
@@ -183,7 +183,7 @@ Popup {
             color: LibraryStyle.muted
             wrapMode: Text.Wrap
             Layout.fillWidth: true
-            font.pixelSize: 12
+            font.pixelSize: LibraryStyle.typeMetadata
         }
 
         RowLayout {

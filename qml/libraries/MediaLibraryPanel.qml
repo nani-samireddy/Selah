@@ -16,8 +16,9 @@ Popup {
     property var filteredAssets: {
         let query = search.text.toLowerCase();
         return library.assets.filter(asset => {
-            return (kindFilter === "all" || asset.kind === kindFilter) && asset.name.toLowerCase(
-                        ).includes(query);
+            return (kindFilter === "all" || asset.kind === kindFilter) && tagFilter.matches(asset)
+                    && (asset.name + " " + (asset.tags || []).join(" ")).toLowerCase().includes(
+                        query);
         });
     }
 
@@ -70,6 +71,12 @@ Popup {
         id: mediaPreview
     }
 
+    MediaTagsDialog {
+        id: mediaTags
+
+        library: panel.library
+    }
+
     ColumnLayout {
         anchors.fill: parent
         spacing: 16
@@ -84,15 +91,9 @@ Popup {
                     font.family: LibraryStyle.fontFamily
                     text: "Media library"
                     color: LibraryStyle.tone("#ECECEC")
-                    font.pixelSize: 22
+                    font.pixelSize: panel.workspaceMode ? LibraryStyle.typePage :
+                                                          LibraryStyle.typeDialog
                     font.weight: Font.Medium
-                }
-
-                Text {
-                    font.family: LibraryStyle.fontFamily
-                    text: "Import once. Reuse across presentations."
-                    color: LibraryStyle.tone("#929292")
-                    font.pixelSize: 12
                 }
             }
 
@@ -125,7 +126,15 @@ Popup {
 
                 leadingIcon: "search"
                 Layout.fillWidth: true
-                placeholderText: "Search media…"
+                placeholderText: "Search media or tags…"
+            }
+
+            MediaTagFilter {
+                id: tagFilter
+
+                objectName: "mediaTagFilter"
+                library: panel.library
+                Layout.preferredWidth: 150
             }
 
             LibraryTabs {
@@ -160,7 +169,7 @@ Popup {
             color: panel.message ? LibraryStyle.muted : "#EAA5A5"
             wrapMode: Text.Wrap
             Layout.fillWidth: true
-            font.pixelSize: 12
+            font.pixelSize: LibraryStyle.typeMetadata
         }
 
         Item {
@@ -258,7 +267,7 @@ Popup {
                                                                                          === "audio"
                                                                                          ? "Audio" :
                                                                                            "Image"
-                                        font.pixelSize: 10
+                                        font.pixelSize: LibraryStyle.typeMetadata
                                         color: LibraryStyle.tone("#DDDDDD")
                                     }
                                 }
@@ -268,7 +277,7 @@ Popup {
                                 font.family: LibraryStyle.fontFamily
                                 text: asset.modelData.name
                                 color: LibraryStyle.tone("#D8D8D8")
-                                font.pixelSize: 12
+                                font.pixelSize: LibraryStyle.typeMetadata
                                 elide: Text.ElideMiddle
                                 Layout.fillWidth: true
                             }
@@ -280,8 +289,19 @@ Popup {
                                     font.family: LibraryStyle.fontFamily
                                     text: (asset.modelData.bytes / 1048576).toFixed(1) + " MB"
                                     color: LibraryStyle.tone("#777777")
-                                    font.pixelSize: 10
+                                    font.pixelSize: LibraryStyle.typeMetadata
                                     Layout.fillWidth: true
+                                }
+
+                                LibraryButton {
+                                    text: (asset.modelData.tags || []).length ? "Edit tags" :
+                                                                                "Add tags"
+                                    implicitHeight: 28
+
+                                    onClicked: {
+                                        mediaTags.asset = asset.modelData;
+                                        mediaTags.open();
+                                    }
                                 }
 
                                 LibraryButton {
@@ -291,6 +311,26 @@ Popup {
                                     enabled: asset.modelData.available
 
                                     onClicked: panel.addAsset(asset.modelData)
+                                }
+                            }
+
+                            Flow {
+                                Layout.fillWidth: true
+                                spacing: 4
+
+                                Repeater {
+                                    model: asset.modelData.tags || []
+
+                                    LibraryButton {
+                                        required property string modelData
+
+                                        text: modelData
+                                        implicitHeight: 24
+                                        quiet: true
+                                        hint: "Show media tagged " + modelData
+
+                                        onClicked: tagFilter.selection = "tag:" + modelData
+                                    }
                                 }
                             }
 
@@ -322,9 +362,9 @@ Popup {
 
         Text {
             font.family: LibraryStyle.fontFamily
-            text: panel.library.assets.length + " assets · Stored on this computer"
+            text: panel.library.assets.length + " assets"
             color: LibraryStyle.tone("#777777")
-            font.pixelSize: 10
+            font.pixelSize: LibraryStyle.typeMetadata
         }
     }
 }

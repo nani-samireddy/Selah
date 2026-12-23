@@ -56,6 +56,17 @@ SquircleSurface {
         }
     }
 
+    function findSlide(item, index) {
+        if (item.objectName === "liveServiceSlide_" + index)
+            return item;
+        for (const child of item.children || []) {
+            const result = findSlide(child, index);
+            if (result)
+                return result;
+        }
+        return null;
+    }
+
     function scrollToCurrent() {
         const groupIndex = groups.findIndex(group => group.slides.some(slide => slide.index
                                                                                 === controller.liveIndex));
@@ -65,13 +76,7 @@ SquircleSurface {
         const row = order.itemAtIndex(groupIndex);
         if (!row)
             return;
-        let child = null;
-        for (const item of row.children) {
-            if (item.objectName === "liveServiceSlide_" + controller.liveIndex) {
-                child = item;
-                break;
-            }
-        }
+        const child = findSlide(row, controller.liveIndex);
         const top = child ? child.mapToItem(order.contentItem, 0, 0).y : row.y;
         const bottom = top + (child ? child.height : row.height);
         if (top < order.contentY)
@@ -90,22 +95,32 @@ SquircleSurface {
 
     ColumnLayout {
         anchors.fill: parent
-        anchors.margins: 12
-        spacing: 12
+        anchors.margins: 10
+        spacing: 8
 
         RowLayout {
             Text {
                 text: "Service order"
                 color: LibraryStyle.text
-                font.pixelSize: 13
+                font.pixelSize: LibraryStyle.typeControl
                 Layout.fillWidth: true
             }
 
             Text {
                 text: rail.groups.length + (rail.groups.length === 1 ? " item" : " items")
                 color: LibraryStyle.muted
-                font.pixelSize: 11
+                font.pixelSize: LibraryStyle.typeMetadata
             }
+        }
+
+        CueViewToggle {
+            id: serviceView
+
+            category: "Present/ServiceCueView"
+            namePrefix: "service"
+            defaultMode: "list"
+
+            onViewModeChanged: Qt.callLater(rail.scrollToCurrent)
         }
 
         ListView {
@@ -115,7 +130,7 @@ SquircleSurface {
             Layout.fillWidth: true
             Layout.fillHeight: true
             clip: true
-            spacing: 8
+            spacing: 4
             model: rail.groups
             currentIndex: rail.groups.findIndex(group => group.slides.some(slide => slide.index
                                                                                     === rail.controller.liveIndex))
@@ -137,13 +152,13 @@ SquircleSurface {
 
                 objectName: "liveServiceGroup_" + modelData.id
                 width: order.width - 6
-                spacing: 2
+                spacing: 0
 
                 Text {
                     visible: groupRow.startsSection
                     text: groupRow.modelData.section
                     color: LibraryStyle.muted
-                    font.pixelSize: 11
+                    font.pixelSize: LibraryStyle.typeMetadata
                     font.weight: Font.Medium
                     width: parent.width
                     elide: Text.ElideRight
@@ -156,8 +171,8 @@ SquircleSurface {
 
                     objectName: "liveServiceToggle_" + groupRow.modelData.id
                     width: groupRow.width
-                    height: Math.max(44, groupTitle.implicitHeight + 22)
-                    padding: 8
+                    height: Math.max(36, groupTitle.implicitHeight + 14)
+                    padding: 6
                     focusPolicy: Qt.StrongFocus
                     Accessible.role: Accessible.Button
                     Accessible.checkable: true
@@ -187,7 +202,7 @@ SquircleSurface {
                             text: groupRow.modelData.title
                             font.weight: Font.Medium
                             color: LibraryStyle.text
-                            font.pixelSize: 12
+                            font.pixelSize: LibraryStyle.typeMetadata
                             elide: Text.ElideRight
                             Layout.fillWidth: true
                         }
@@ -211,7 +226,7 @@ SquircleSurface {
                                               groupRow.modelData.quickAddition
                                               ? " · Quick addition" : "")
                             color: groupRow.containsLive ? rail.currentAccent : LibraryStyle.muted
-                            font.pixelSize: 10
+                            font.pixelSize: LibraryStyle.typeMetadata
 
                             HoverHandler {
                                 id: countHover
@@ -227,79 +242,43 @@ SquircleSurface {
                     }
                 }
 
-                Repeater {
-                    model: groupRow.opened ? groupRow.modelData.slides : []
+                Grid {
+                    id: slideTiles
 
-                    ItemDelegate {
-                        id: child
+                    width: groupRow.width - 12
+                    x: 12
+                    columns: serviceView.viewMode === "grid" ? 2 : 1
+                    spacing: 4
 
-                        required property var modelData
-                        required property int index
-                        readonly property bool current: modelData.index
-                                                        === rail.controller.liveIndex
+                    Repeater {
+                        model: groupRow.opened ? groupRow.modelData.slides : []
 
-                        objectName: "liveServiceSlide_" + modelData.index
-                        width: groupRow.width - 12
-                        x: 12
-                        height: Math.max(34, slideCopy.implicitHeight + 12)
-                        leftPadding: 12
-                        rightPadding: 8
-                        topPadding: 6
-                        bottomPadding: 6
-                        focusPolicy: Qt.StrongFocus
-                        Accessible.role: Accessible.Button
-                        Accessible.selected: current
-                        ToolTip.visible: hovered
-                        ToolTip.text: modelData.title
-                        ToolTip.delay: 600
-                        Accessible.name: "Present slide " + (modelData.index + 1) + ": "
-                                         + modelData.title
+                        CompositionCue {
+                            id: child
 
-                        background: Rectangle {
-                            radius: 5
-                            color: child.current ? rail.currentFill : child.hovered
-                                                   ? LibraryStyle.field : "transparent"
-                            border.color: child.visualFocus ? LibraryStyle.focus : "transparent"
+                            required property var modelData
+                            required property int index
 
-                            Rectangle {
-                                width: 3
-                                height: parent.height - 14
-                                radius: 1.5
-                                x: 0
-                                anchors.verticalCenter: parent.verticalCenter
-                                color: rail.currentAccent
-                                visible: child.current
+                            objectName: "liveServiceSlide_" + modelData.index
+                            width: (slideTiles.width - (slideTiles.columns - 1)
+                                    * slideTiles.spacing) / slideTiles.columns
+                            height: listMode ? 84 : width * 9 / 16 + 42
+                            listMode: serviceView.viewMode === "list"
+                            compactList: true
+                            title: String(index + 1).padStart(2, "0") + " · " + rail.slideLabel(modelData,
+                                                                                                groupRow.modelData)
+                            slide: modelData.slide || ({})
+                            current: modelData.index === rail.controller.liveIndex
+                            previewActive: {
+                                const scroll = order.contentY;
+                                const top = child.mapToItem(order.contentItem, 0, 0).y;
+                                return top + child.height >= scroll && top <= scroll + order.height;
                             }
+                            Accessible.name: "Present slide " + (modelData.index + 1) + ": "
+                                             + modelData.title
 
-                            Rectangle {
-                                width: 1
-                                height: parent.height + 2
-                                x: -7
-                                color: LibraryStyle.divider
-                            }
+                            onClicked: rail.chosen(modelData.index)
                         }
-                        contentItem: RowLayout {
-                            Text {
-                                text: String(child.index + 1).padStart(2, "0")
-                                color: child.current ? rail.currentAccent : LibraryStyle.muted
-                                font.pixelSize: 10
-                                horizontalAlignment: Text.AlignRight
-                                Layout.preferredWidth: 18
-                            }
-
-                            Text {
-                                id: slideCopy
-
-                                text: rail.slideLabel(child.modelData, groupRow.modelData)
-                                color: LibraryStyle.text
-                                font.pixelSize: 11
-                                elide: Text.ElideRight
-                                Layout.fillWidth: true
-                            }
-                        }
-
-                        Accessible.onPressAction: rail.chosen(modelData.index)
-                        onClicked: rail.chosen(modelData.index)
                     }
                 }
             }
@@ -313,7 +292,7 @@ SquircleSurface {
                 text: "No program is loaded.\nChoose a program to begin."
                 color: LibraryStyle.muted
                 horizontalAlignment: Text.AlignHCenter
-                font.pixelSize: 12
+                font.pixelSize: LibraryStyle.typeMetadata
                 wrapMode: Text.Wrap
             }
         }

@@ -1,0 +1,45 @@
+{
+  "description": "Original procedural motion artwork, authored for Selah. No third-party content files are included.",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "reviewed": "2026-12-04",
+  "references": [
+    {
+      "url": "https://sundayscreens.com/worship-backgrounds/calvary",
+      "idea": "A coordinated progression from haze to a defined backlit cross"
+    },
+    {
+      "url": "https://sundayscreens.com/worship-backgrounds/openheaven",
+      "idea": "Cloud depth, circulation and increasing light intensity"
+    },
+    {
+      "url": "https://sundayscreens.com/worship-backgrounds/rollingthunder",
+      "idea": "Rolling cloud banks with progressively stronger internal illumination"
+    },
+    {
+      "url": "https://sundayscreens.com/worship-backgrounds/thecross",
+      "idea": "Sculptural cross geometry and changing surface illumination"
+    }
+  ],
+  "authoring": {
+    "shader": "scripts/worship-motion/scene.metal",
+    "renderer": "scripts/worship-motion/render.swift",
+    "build": "scripts/worship-motion/render.py",
+    "assets": "Original mathematical cross geometry, noise fields and moving light. No source imagery or footage.",
+    "determinism": "Frame time only, using periodic functions over 20 seconds."
+  },
+  "format": {
+    "codec": "H.264",
+    "pixelFormat": "yuv420p",
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "seconds": 20,
+    "audio": false
+  },
+  "intensities": [
+    "01 Gentle",
+    "02 Flowing",
+    "03 Full"
+  ]
+}

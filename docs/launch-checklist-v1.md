@@ -45,6 +45,11 @@ Use the [accessibility acceptance checklist](accessibility-checklist.md) and cop
 - [ ] Validate Luma with English, Telugu, code-switching and ambiguous/spelling-heavy
       commands against saved content; keep operator review before every action.
 - [ ] Validate Luma installation and inference on a clean Windows x64 machine.
+- [ ] Rehearse Listen for Scripture with real Telugu, English and mixed speech on
+      macOS and Windows. Record end-to-end latency under output/media load, false
+      suggestions during silence/music, arbitrary labelled reference order, audio
+      permissions, mixer selection/disconnect, Stop and restart. Keep optional/off
+      by default; do not advertise instant recognition without measured evidence.
 - [ ] Validate the implemented manual stable-release check/download flow against an actual
       published release on both platforms. Automatic installation still requires the
       signed native adapters in the [update plan](release-updates.md).

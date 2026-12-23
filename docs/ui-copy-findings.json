@@ -1,0 +1,868 @@
+[
+  {
+    "id": "R01",
+    "area": "Application shell",
+    "action": "Remove",
+    "priority": "First pass",
+    "copy": "Workspace footer instructions: “Prepare your service…”, “Your content…”, “Present · Controls affect the live output”",
+    "reason": "A permanent second explanation of the current workspace adds noise across every screen.",
+    "recommendation": "Remove the instructional left footer. Keep output state, errors, recovery and temporary save/import feedback.",
+    "evidence": [
+      {
+        "file": "qml/app/Main.qml",
+        "line": 500,
+        "text": "Prepare your service · Select content, arrange, then present"
+      }
+    ],
+    "context": "Current UI; visibility depends on the screen/state noted in the source.",
+    "decision": "Proposed — not applied"
+  },
+  {
+    "id": "R02",
+    "area": "Design editor",
+    "action": "Consolidate",
+    "priority": "First pass",
+    "copy": "Import / Export in Properties, plus File → Open / Export in the Design toolbar",
+    "reason": "Both sets call openPresentation/exportPresentation; presentation-wide file commands are unrelated to the selected layer.",
+    "recommendation": "Keep file commands in the Design File menu and application File menu. Remove them from Properties.",
+    "evidence": [
+      {
+        "file": "qml/editor/InspectorPanel.qml",
+        "line": 94,
+        "text": "text: \"Import\""
+      },
+      {
+        "file": "qml/workspaces/DesignWorkspaceBar.qml",
+        "line": 102,
+        "text": "text: \"Open presentation…\""
+      }
+    ],
+    "context": "Current UI; visibility depends on the screen/state noted in the source.",
+    "decision": "Proposed — not applied"
+  },
+  {
+    "id": "R03",
+    "area": "Design editor",
+    "action": "Remove",
+    "priority": "First pass",
+    "copy": "Properties footer: “Local project” and “Draft”",
+    "reason": "Static status repeats the Design toolbar and global draft explanation without saying whether anything is saved.",
+    "recommendation": "Remove these two static labels. Keep one accurate save/error indicator in the Design toolbar.",
+    "evidence": [
+      {
+        "file": "qml/editor/InspectorPanel.qml",
+        "line": 560,
+        "text": "text: \"Local project\""
+      },
+      {
+        "file": "qml/editor/InspectorPanel.qml",
+        "line": 567,
+        "text": "text: \"Draft\""
+      },
+      {
+        "file": "qml/workspaces/DesignWorkspaceBar.qml",
+        "line": 56,
+        "text": "bar.host.doc.status"
+      }
+    ],
+    "context": "Current UI; visibility depends on the screen/state noted in the source.",
+    "decision": "Proposed — not applied"
+  },
+  {
+    "id": "R04",
+    "area": "Libraries",
+    "action": "Shorten",
+    "priority": "First pass",
+    "copy": "“Your lyrics. Every language. Ready for worship.” / “Import once. Reuse across presentations.” / “Your saved presentations…” / “Reusable layouts…”",
+    "reason": "Page subtitles compete with another explanatory line in the Libraries workspace bar. They are onboarding/marketing copy rather than current state.",
+    "recommendation": "Keep page titles. Show an explanation only in empty states or help; remove the matching Libraries-bar slogans.",
+    "evidence": [
+      {
+        "file": "qml/libraries/SongLibraryPanel.qml",
+        "line": 362,
+        "text": "Your lyrics. Every language. Ready for worship."
+      },
+      {
+        "file": "qml/libraries/MediaLibraryPanel.qml",
+        "line": 100,
+        "text": "Import once. Reuse across presentations."
+      },
+      {
+        "file": "qml/libraries/CustomSlidesPanel.qml",
+        "line": 65,
+        "text": "Your saved presentations."
+      },
+      {
+        "file": "qml/workspaces/LibraryWorkspaceBar.qml",
+        "line": 97,
+        "text": "Saved presentations · Edit in Design"
+      }
+    ],
+    "context": "Current UI; visibility depends on the screen/state noted in the source.",
+    "decision": "Proposed — not applied"
+  },
+  {
+    "id": "R05",
+    "area": "Libraries",
+    "action": "Remove",
+    "priority": "First pass",
+    "copy": "“songs · On this computer” / “assets · Stored on this computer” / global “Available offline on this computer”",
+    "reason": "The same storage/offline reassurance appears in the library footer and application footer.",
+    "recommendation": "Keep the useful filtered count. Move offline/storage explanation to Help or an info tooltip.",
+    "evidence": [
+      {
+        "file": "qml/libraries/SongLibraryPanel.qml",
+        "line": 529,
+        "text": " songs · On this computer"
+      },
+      {
+        "file": "qml/libraries/MediaLibraryPanel.qml",
+        "line": 371,
+        "text": " assets · Stored on this computer"
+      },
+      {
+        "file": "qml/app/Main.qml",
+        "line": 504,
+        "text": "Your content · Available offline on this computer"
+      }
+    ],
+    "context": "Current UI; visibility depends on the screen/state noted in the source.",
+    "decision": "Proposed — not applied"
+  },
+  {
+    "id": "R06",
+    "area": "Templates",
+    "action": "Move to details",
+    "priority": "First pass",
+    "copy": "Template card: “kind · revision N”",
+    "reason": "Every card exposes a revision counter that rarely helps choose a design; the category filter already supplies much of the type context.",
+    "recommendation": "Remove revision from cards. Show a type badge only when All is selected; keep revision in details/export metadata.",
+    "evidence": [
+      {
+        "file": "qml/templates/TemplateLibraryPanel.qml",
+        "line": 431,
+        "text": "card.modelData.kind + \" · revision \""
+      }
+    ],
+    "context": "Current UI; visibility depends on the screen/state noted in the source.",
+    "decision": "Proposed — not applied"
+  },
+  {
+    "id": "R07",
+    "area": "Present / Scripture",
+    "action": "Consolidate",
+    "priority": "First pass",
+    "copy": "Scripture “Live: [verse] · Audience on/off” plus Main preview title and global output state",
+    "reason": "Repeats live title and output state inside an already dedicated Present screen.",
+    "recommendation": "Use the Main monitor for the current output. Keep one clearly labelled staged-verse preview and show local warnings only.",
+    "evidence": [
+      {
+        "file": "qml/libraries/BibleLibraryPanel.qml",
+        "line": 659,
+        "text": "\"Live: \""
+      },
+      {
+        "file": "qml/workspaces/LiveSlideCard.qml",
+        "line": 27,
+        "text": "card.controller.audienceTitle"
+      }
+    ],
+    "context": "Live/embedded Scripture only. Do not remove the distinction between staged content and current live output.",
+    "decision": "Proposed — not applied"
+  },
+  {
+    "id": "R08",
+    "area": "Present / Scripture",
+    "action": "Consolidate",
+    "priority": "First pass",
+    "copy": "Two “Resume program” buttons",
+    "reason": "The Scripture footer and global transport both call outputs.resumeProgram and can be visible together.",
+    "recommendation": "Keep Resume program in the global transport; remove the embedded Scripture duplicate.",
+    "evidence": [
+      {
+        "file": "qml/libraries/BibleLibraryPanel.qml",
+        "line": 968,
+        "text": "text: \"Resume program\""
+      },
+      {
+        "file": "qml/workspaces/PresentTransport.qml",
+        "line": 90,
+        "text": "text: \"Resume program\""
+      }
+    ],
+    "context": "Current UI; visibility depends on the screen/state noted in the source.",
+    "decision": "Proposed — not applied"
+  },
+  {
+    "id": "R09",
+    "area": "Present",
+    "action": "Consolidate",
+    "priority": "First pass",
+    "copy": "Current cue title in Main monitor, transport and bottom status bar",
+    "reason": "The same title is repeated in three nearby regions, while long song/verse titles consume control space.",
+    "recommendation": "Keep the title with Main. Use the transport for position/actions and the status bar for output state/errors.",
+    "evidence": [
+      {
+        "file": "qml/workspaces/LiveSlideCard.qml",
+        "line": 27,
+        "text": "card.controller.audienceTitle"
+      },
+      {
+        "file": "qml/workspaces/PresentTransport.qml",
+        "line": 76,
+        "text": "transport.controller.audienceTitle"
+      },
+      {
+        "file": "qml/app/Main.qml",
+        "line": 519,
+        "text": "app.outputs.liveTitle + \" · \""
+      }
+    ],
+    "context": "Current UI; visibility depends on the screen/state noted in the source.",
+    "decision": "Proposed — not applied"
+  },
+  {
+    "id": "R10",
+    "area": "Present",
+    "action": "Move to details",
+    "priority": "Next pass",
+    "copy": "Plain liveText repeated beneath the live preview",
+    "reason": "At tall sizes the full words appear once in the rendered Main preview and again as a plain-text transcript.",
+    "recommendation": "Offer a collapsible Transcript view instead of repeating it by default.",
+    "evidence": [
+      {
+        "file": "qml/workspaces/LiveCompositionPanel.qml",
+        "line": 233,
+        "text": "panel.controller.textCleared ? \"Text cleared\" : panel.controller.liveText"
+      }
+    ],
+    "context": "Only visible when panel.height > 760. Preserve a transcript option for readability/access needs.",
+    "decision": "Proposed — not applied"
+  },
+  {
+    "id": "R11",
+    "area": "Present",
+    "action": "Consolidate",
+    "priority": "First pass",
+    "copy": "NDI “Off” in the monitor header and “NDI sender off” in its empty canvas",
+    "reason": "Two statements communicate the same inactive state inside one small monitor.",
+    "recommendation": "Keep a single Off badge; use the canvas for a minimal empty-state icon or actionable Configure link.",
+    "evidence": [
+      {
+        "file": "qml/workspaces/OutputMonitorCard.qml",
+        "line": 85,
+        "text": "\"NDI sender off\""
+      },
+      {
+        "file": "qml/workspaces/OutputMonitorCard.qml",
+        "line": 27,
+        "text": "\"Off\") : monitor.host.outputs.stageBlack"
+      }
+    ],
+    "context": "Current UI; visibility depends on the screen/state noted in the source.",
+    "decision": "Proposed — not applied"
+  },
+  {
+    "id": "R12",
+    "area": "Present",
+    "action": "Rename",
+    "priority": "Next pass",
+    "copy": "Stage monitor says “Preview” while stage output is stopped",
+    "reason": "An internal monitor preview is different from an open external preview window; the label can imply the latter.",
+    "recommendation": "Use an explicit output-state label such as Off / Preview window / Fullscreen.",
+    "evidence": [
+      {
+        "file": "qml/workspaces/OutputMonitorCard.qml",
+        "line": 28,
+        "text": "monitor.running ? \"On\" : \"Preview\""
+      }
+    ],
+    "context": "Current UI; visibility depends on the screen/state noted in the source.",
+    "decision": "Proposed — not applied"
+  },
+  {
+    "id": "R13",
+    "area": "Layer styles",
+    "action": "Move to help",
+    "priority": "First pass",
+    "copy": "“Bound roles match across slides; other text layers match their order.”",
+    "reason": "Internal matching rules occupy permanent space in the style editor.",
+    "recommendation": "Shorten to “Arrange and style each text layer.” Put matching behaviour in a help tooltip.",
+    "evidence": [
+      {
+        "file": "qml/workspaces/TextPresetDialog.qml",
+        "line": 196,
+        "text": "Bound roles match across slides"
+      }
+    ],
+    "context": "Current UI; visibility depends on the screen/state noted in the source.",
+    "decision": "Proposed — not applied"
+  },
+  {
+    "id": "R14",
+    "area": "Layer styles",
+    "action": "Rename",
+    "priority": "Next pass",
+    "copy": "“Text box backing · alpha supported”",
+    "reason": "“Backing” and “alpha” are technical, and the input does not explain its eight-digit colour order.",
+    "recommendation": "Use “Text background” with a separate opacity control or a clearly labelled alpha channel in the picker.",
+    "evidence": [
+      {
+        "file": "qml/workspaces/TextPresetDialog.qml",
+        "line": 403,
+        "text": "Text box backing · alpha supported"
+      }
+    ],
+    "context": "Current UI; visibility depends on the screen/state noted in the source.",
+    "decision": "Proposed — not applied"
+  },
+  {
+    "id": "R15",
+    "area": "Layer styles",
+    "action": "Add context",
+    "priority": "Next pass",
+    "copy": "Font family and font size fields show values without persistent visible labels",
+    "reason": "The controls have accessibility names, but a sighted user sees only a family name and a number.",
+    "recommendation": "Use a compact in-field Font / Size prefix or floating role label, rather than another long preceding label. Retain accessibility names.",
+    "evidence": [
+      {
+        "file": "qml/workspaces/TextPresetDialog.qml",
+        "line": 303,
+        "text": "Accessible.name: \"Layer font family\""
+      },
+      {
+        "file": "qml/workspaces/TextPresetDialog.qml",
+        "line": 316,
+        "text": "Accessible.name: \"Layer font size\""
+      }
+    ],
+    "context": "Current UI; visibility depends on the screen/state noted in the source.",
+    "decision": "Proposed — not applied"
+  },
+  {
+    "id": "R16",
+    "area": "Libraries / Templates",
+    "action": "Rename",
+    "priority": "First pass",
+    "copy": "Layout / Template / All layouts / Edit layout / Apply layout",
+    "reason": "One reusable design concept has several names across library fields and the picker.",
+    "recommendation": "Use Template / All templates / Edit template / Apply template consistently. Keep Layer style as a distinct live text arrangement.",
+    "evidence": [
+      {
+        "file": "qml/libraries/SongLibraryPanel.qml",
+        "line": 823,
+        "text": "text: \"Layout\""
+      },
+      {
+        "file": "qml/libraries/BibleLibraryPanel.qml",
+        "line": 836,
+        "text": "text: \"Layout\""
+      },
+      {
+        "file": "qml/templates/TemplateLibraryPanel.qml",
+        "line": 283,
+        "text": "text: \"All layouts\""
+      },
+      {
+        "file": "qml/templates/TemplateLibraryPanel.qml",
+        "line": 649,
+        "text": "text: \"Apply layout\""
+      }
+    ],
+    "context": "Current UI; visibility depends on the screen/state noted in the source.",
+    "decision": "Proposed — not applied"
+  },
+  {
+    "id": "R17",
+    "area": "Libraries",
+    "action": "Consolidate",
+    "priority": "Next pass",
+    "copy": "Global “Add content to” destination plus per-item “Add to program: [name]”",
+    "reason": "The global control selects Program vs Design; the split button selects a particular program and immediately adds content. They are related but not equivalent.",
+    "recommendation": "Keep one global destination control that includes the actual program name; make item actions “Add”. Preserve an explicit alternative-destination menu, not two unexplained selectors.",
+    "evidence": [
+      {
+        "file": "qml/workspaces/LibraryWorkspaceBar.qml",
+        "line": 59,
+        "text": "text: \"Add content to\""
+      },
+      {
+        "file": "qml/controls/ProgramAddButton.qml",
+        "line": 77,
+        "text": "text: \"Add to program: \""
+      }
+    ],
+    "context": "Current UI; visibility depends on the screen/state noted in the source.",
+    "decision": "Proposed — not applied"
+  },
+  {
+    "id": "R18",
+    "area": "Design / Programs / Present",
+    "action": "Rename",
+    "priority": "First pass",
+    "copy": "Present slide / Present from here / Take slide live / Start presenting",
+    "reason": "These labels mix loading/taking content with enabling output; users cannot infer the consequence from the verb alone.",
+    "recommendation": "Name loading/navigation actions “Open in Present” or “Load from here”; reserve Start/Stop presenting for enabling/disabling outputs and Take live for changing an active live cue.",
+    "evidence": [
+      {
+        "file": "qml/workspaces/DesignWorkspaceBar.qml",
+        "line": 149,
+        "text": "\"Save template\" : \"Present slide\""
+      },
+      {
+        "file": "qml/programs/ProgramEditorHeader.qml",
+        "line": 133,
+        "text": "\"Present from here\" : \"Take slide live\""
+      },
+      {
+        "file": "qml/workspaces/PresentTransport.qml",
+        "line": 214,
+        "text": "\"Stop presenting\" : \"Start presenting\""
+      }
+    ],
+    "context": "Review action behaviour before changing labels: Design currently calls takeLive and switches workspace; it does not itself start audience output.",
+    "decision": "Proposed — not applied"
+  },
+  {
+    "id": "R19",
+    "area": "Songs",
+    "action": "Shorten",
+    "priority": "Next pass",
+    "copy": "“All sections are shown above. Leave a blank line to start a new slide.” plus per-section chord instructions",
+    "reason": "Always-on editing instructions repeat after the user has learned the workflow.",
+    "recommendation": "Show short hints in empty lyric fields and the first chords session; keep fuller instructions in Help.",
+    "evidence": [
+      {
+        "file": "qml/libraries/SongLibraryPanel.qml",
+        "line": 768,
+        "text": "All sections are shown above."
+      },
+      {
+        "file": "qml/libraries/SongSectionsEditor.qml",
+        "line": 143,
+        "text": "Add chords before words:"
+      }
+    ],
+    "context": "Current UI; visibility depends on the screen/state noted in the source.",
+    "decision": "Proposed — not applied"
+  },
+  {
+    "id": "R20",
+    "area": "Songs / Quick Add",
+    "action": "Rename",
+    "priority": "Next pass",
+    "copy": "Quick Song / Quick song / New song / Songs",
+    "reason": "Quick creation and full editing are different flows; inconsistent capitalization makes them look like unrelated features.",
+    "recommendation": "Use sentence case consistently and distinguish “Quick song” from “New song” with one concise initial hint.",
+    "evidence": [
+      {
+        "file": "qml/libraries/SongLibraryPanel.qml",
+        "line": 419,
+        "text": "text: \"Quick Song\""
+      },
+      {
+        "file": "qml/workspaces/QuickAddDialog.qml",
+        "line": 66,
+        "text": "text: \"Quick Song\""
+      },
+      {
+        "file": "qml/libraries/QuickSongDialog.qml",
+        "line": 28,
+        "text": "title: \"Quick Song\""
+      }
+    ],
+    "context": "Current UI; visibility depends on the screen/state noted in the source.",
+    "decision": "Proposed — not applied"
+  },
+  {
+    "id": "R21",
+    "area": "Programs",
+    "action": "Shorten",
+    "priority": "Next pass",
+    "copy": "“Service program” and “Open program” on every program card",
+    "reason": "The Programs screen and clickable card already establish the object and action.",
+    "recommendation": "Keep title/date and meaningful metadata; remove the generic Service program eyebrow and make Open program a hover/focus affordance.",
+    "evidence": [
+      {
+        "file": "qml/programs/ProgramCard.qml",
+        "line": 67,
+        "text": "text: \"Service program\""
+      },
+      {
+        "file": "qml/programs/ProgramCard.qml",
+        "line": 171,
+        "text": "text: \"Open program\""
+      }
+    ],
+    "context": "Current UI; visibility depends on the screen/state noted in the source.",
+    "decision": "Proposed — not applied"
+  },
+  {
+    "id": "R22",
+    "area": "Programs",
+    "action": "Shorten",
+    "priority": "Next pass",
+    "copy": "“Section for selected item”",
+    "reason": "Long permanent label above a selection-driven field.",
+    "recommendation": "Use “Select a section…” only before a choice; preserve “No section” as a real choice. Keep a compact in-field Section role and the accessibility name.",
+    "evidence": [
+      {
+        "file": "qml/programs/ProgramSections.qml",
+        "line": 111,
+        "text": "text: \"Section for selected item\""
+      }
+    ],
+    "context": "Current UI; visibility depends on the screen/state noted in the source.",
+    "decision": "Proposed — not applied"
+  },
+  {
+    "id": "R23",
+    "area": "Programs",
+    "action": "Move to help",
+    "priority": "Next pass",
+    "copy": "Speaker notes → “Not shown to the audience”",
+    "reason": "This explanatory sentence is useful initially but repetitive in every selected item.",
+    "recommendation": "Keep the Speaker notes heading and use a tooltip/initial empty-state hint for visibility behaviour.",
+    "evidence": [
+      {
+        "file": "qml/programs/ProgramItemSettings.qml",
+        "line": 211,
+        "text": "text: \"Not shown to the audience\""
+      }
+    ],
+    "context": "Current UI; visibility depends on the screen/state noted in the source.",
+    "decision": "Proposed — not applied"
+  },
+  {
+    "id": "R24",
+    "area": "Media",
+    "action": "Move to details",
+    "priority": "Next pass",
+    "copy": "MB size and Image/Video/Audio text on every card",
+    "reason": "File size has low value when choosing a background, and type is often established by the filter/preview.",
+    "recommendation": "Show size in media details; retain a compact type icon/badge when the All filter is active and preserve Missing warnings.",
+    "evidence": [
+      {
+        "file": "qml/libraries/MediaLibraryPanel.qml",
+        "line": 296,
+        "text": "asset.modelData.bytes / 1048576"
+      },
+      {
+        "file": "qml/libraries/MediaLibraryPanel.qml",
+        "line": 269,
+        "text": "text: !asset.modelData.available"
+      }
+    ],
+    "context": "Current UI; visibility depends on the screen/state noted in the source.",
+    "decision": "Proposed — not applied"
+  },
+  {
+    "id": "R25",
+    "area": "Bible import",
+    "action": "Rename",
+    "priority": "Next pass",
+    "copy": "“Holy Bible XML repository” and “Or paste a GitHub / raw XML link from this repository…”",
+    "reason": "The primary task is choosing a Bible, but implementation/provider terminology leads the dialog.",
+    "recommendation": "Use “Available Bibles” as the main label; put GitHub/XML link import under Advanced. Keep source attribution available.",
+    "evidence": [
+      {
+        "file": "qml/libraries/BibleImportDialog.qml",
+        "line": 34,
+        "text": "text: \"Holy Bible XML repository\""
+      },
+      {
+        "file": "qml/libraries/BibleImportDialog.qml",
+        "line": 135,
+        "text": "Or paste a GitHub / raw XML link"
+      }
+    ],
+    "context": "Current UI; visibility depends on the screen/state noted in the source.",
+    "decision": "Proposed — not applied"
+  },
+  {
+    "id": "R26",
+    "area": "Fonts",
+    "action": "Shorten",
+    "priority": "Next pass",
+    "copy": "“Downloads stay available offline”, per-row “Available offline”, preview fallback explanation, catalog status",
+    "reason": "The picker has useful font availability states mixed with permanent implementation explanation.",
+    "recommendation": "Keep each font’s availability and genuine preview/download warnings. Remove generic offline prose and language-fallback explanation from the default ready state.",
+    "evidence": [
+      {
+        "file": "qml/fonts/FontPicker.qml",
+        "line": 137,
+        "text": "Google Fonts families · Downloads stay available offline"
+      },
+      {
+        "file": "qml/fonts/FontPicker.qml",
+        "line": 374,
+        "text": "Preview uses the selected family with language fallbacks."
+      }
+    ],
+    "context": "Current UI; visibility depends on the screen/state noted in the source.",
+    "decision": "Proposed — not applied"
+  },
+  {
+    "id": "R27",
+    "area": "Fonts",
+    "action": "Rename",
+    "priority": "Next pass",
+    "copy": "“All languages”, “Devanagari”, “Latin / English” in one filter",
+    "reason": "The list mixes language names with writing-system/subset names, which describes the filter inconsistently.",
+    "recommendation": "Label the filter Script and use consistent subset names; keep language-specific availability warnings.",
+    "evidence": [
+      {
+        "file": "qml/fonts/FontPicker.qml",
+        "line": 197,
+        "text": "label: \"All languages\""
+      },
+      {
+        "file": "qml/fonts/FontPicker.qml",
+        "line": 237,
+        "text": "label: \"Latin / English\""
+      }
+    ],
+    "context": "Current UI; visibility depends on the screen/state noted in the source.",
+    "decision": "Proposed — not applied"
+  },
+  {
+    "id": "R28",
+    "area": "Luma",
+    "action": "Move to advanced",
+    "priority": "Next pass",
+    "copy": "Cactus runtime, Needle model, runtime/model paths and repair explanation",
+    "reason": "Setup is correctly conditional, but the initial optional-model setup combines a simple download path with developer-oriented local-file setup.",
+    "recommendation": "Keep one setup status and Download Luma action; keep local runtime/model files in a collapsed Advanced setup. Retain download source/verification details in setup help.",
+    "evidence": [
+      {
+        "file": "qml/ai/AiAssistantDialog.qml",
+        "line": 150,
+        "text": "Use local files…"
+      },
+      {
+        "file": "qml/ai/AiAssistantDialog.qml",
+        "line": 413,
+        "text": "Choose Cactus runtime"
+      },
+      {
+        "file": "qml/ai/AiAssistantDialog.qml",
+        "line": 102,
+        "text": "Local model ready. Download again"
+      }
+    ],
+    "context": "Much of this is already conditional/collapsible. Simplify that state; do not treat all setup labels as always visible.",
+    "decision": "Proposed — not applied"
+  },
+  {
+    "id": "R29",
+    "area": "NDI",
+    "action": "Move to advanced",
+    "priority": "First pass",
+    "copy": "Captured frames / Processed locally / Sent to NDI SDK / capture rate / queue drops / graphics backend",
+    "reason": "Diagnostics dominate the ordinary output configuration workflow.",
+    "recommendation": "Keep source name, resolution, frame rate, output mode, start/stop and one output status. Put performance/runtime diagnostics under Advanced / Diagnostics.",
+    "evidence": [
+      {
+        "file": "qml/outputs/NdiPanel.qml",
+        "line": 216,
+        "text": "text: \"Captured frames\""
+      },
+      {
+        "file": "qml/outputs/NdiPanel.qml",
+        "line": 277,
+        "text": "text: \"Graphics backend\""
+      },
+      {
+        "file": "qml/outputs/NdiPanel.qml",
+        "line": 153,
+        "text": "SDK support enabled in this build"
+      }
+    ],
+    "context": "Current UI; visibility depends on the screen/state noted in the source.",
+    "decision": "Proposed — not applied"
+  },
+  {
+    "id": "R30",
+    "area": "NDI",
+    "action": "Rename",
+    "priority": "Next pass",
+    "copy": "“NDI broadcast prototype” and technical capability prose",
+    "reason": "The title and capability explanation can be clearer, but the unsupported-audio warning is substantive.",
+    "recommendation": "Title the screen “NDI output”. State supported capabilities in plain language; retain the video-only/audio limitation until it is resolved.",
+    "evidence": [
+      {
+        "file": "qml/outputs/NdiPanel.qml",
+        "line": 55,
+        "text": "text: \"NDI broadcast prototype\""
+      },
+      {
+        "file": "qml/outputs/NdiPanel.qml",
+        "line": 294,
+        "text": "Video only in this prototype."
+      }
+    ],
+    "context": "Current UI; visibility depends on the screen/state noted in the source.",
+    "decision": "Proposed — not applied"
+  },
+  {
+    "id": "R31",
+    "area": "Remote control",
+    "action": "Consolidate",
+    "priority": "Next pass",
+    "copy": "Server address near network controls and again in both pairing cards",
+    "reason": "There are useful per-role pairing instructions, but the same address appears several times.",
+    "recommendation": "Show the address once in a Copy address control. Keep distinct controller/speaker pairing codes and QR codes.",
+    "evidence": [
+      {
+        "file": "qml/remote/RemotePanel.qml",
+        "line": 71,
+        "text": "text: panel.service.address"
+      },
+      {
+        "file": "qml/remote/RemotePanel.qml",
+        "line": 180,
+        "text": "Scan the QR code, or open this address"
+      }
+    ],
+    "context": "Current UI; visibility depends on the screen/state noted in the source.",
+    "decision": "Proposed — not applied"
+  },
+  {
+    "id": "R32",
+    "area": "Phone remote",
+    "action": "Rename",
+    "priority": "First pass",
+    "copy": "“Default image showing”",
+    "reason": "The desktop now supports image or video Standby media; the remote still uses the old narrower name.",
+    "recommendation": "Rename the remote status to “Standby media showing”.",
+    "evidence": [
+      {
+        "file": "remote/app.js",
+        "line": 58,
+        "text": "'Default image showing'"
+      }
+    ],
+    "context": "Current UI; visibility depends on the screen/state noted in the source.",
+    "decision": "Proposed — not applied"
+  },
+  {
+    "id": "R33",
+    "area": "Phone remote",
+    "action": "Consolidate",
+    "priority": "Next pass",
+    "copy": "“SPEAKER VIEW · READ ONLY” and bottom “Read-only speaker view · controls remain with the operator”",
+    "reason": "Repeats the same access-role explanation in two places.",
+    "recommendation": "Keep the role badge; show the longer explanation only before pairing or in Help.",
+    "evidence": [
+      {
+        "file": "remote/app.js",
+        "line": 56,
+        "text": "'SPEAKER VIEW · READ ONLY'"
+      },
+      {
+        "file": "remote/index.html",
+        "line": 11,
+        "text": "Read-only speaker view · controls remain with the operator"
+      }
+    ],
+    "context": "Current UI; visibility depends on the screen/state noted in the source.",
+    "decision": "Proposed — not applied"
+  },
+  {
+    "id": "R34",
+    "area": "Updates",
+    "action": "Consolidate",
+    "priority": "Next pass",
+    "copy": "Close icon plus “Later”, both close the same update dialog",
+    "reason": "Two dismissal actions with the same result add clutter, particularly when no download is active.",
+    "recommendation": "Keep the close control and one contextual primary action; retain Cancel while a download is active.",
+    "evidence": [
+      {
+        "file": "qml/updates/UpdateDialog.qml",
+        "line": 42,
+        "text": "hint: \"Close updates\""
+      },
+      {
+        "file": "qml/updates/UpdateDialog.qml",
+        "line": 124,
+        "text": "text: \"Later\""
+      }
+    ],
+    "context": "Current UI; visibility depends on the screen/state noted in the source.",
+    "decision": "Proposed — not applied"
+  },
+  {
+    "id": "R35",
+    "area": "Guides",
+    "action": "Shorten",
+    "priority": "Next pass",
+    "copy": "Learn Selah / Guides & walkthroughs / EXPLORE / Always available offline / Interactive walkthrough",
+    "reason": "Several headings and captions explain the guide container rather than the selected task.",
+    "recommendation": "Keep Learn Selah, searchable topics and Start/Replay. Reduce decorative/explanatory captions while preserving step count/progress.",
+    "evidence": [
+      {
+        "file": "qml/help/UserGuideDialog.qml",
+        "line": 94,
+        "text": "text: \"Guides & walkthroughs\""
+      },
+      {
+        "file": "qml/help/UserGuideDialog.qml",
+        "line": 145,
+        "text": "text: \"EXPLORE\""
+      },
+      {
+        "file": "qml/help/UserGuideDialog.qml",
+        "line": 228,
+        "text": "text: \"Always available offline\""
+      }
+    ],
+    "context": "Current UI; visibility depends on the screen/state noted in the source.",
+    "decision": "Proposed — not applied"
+  },
+  {
+    "id": "R36",
+    "area": "All forms",
+    "action": "In-field prompts",
+    "priority": "First pass",
+    "copy": "Use contextual placeholders instead of redundant labels before fields",
+    "reason": "Selection/search/name fields can describe their task within the field, reducing repeated labels.",
+    "recommendation": "Use task-specific empty-state prompts, preserve selected values, and retain Accessible.name. Keep compact in-field/persistent role labels where a value alone is ambiguous.",
+    "evidence": [
+      {
+        "file": "qml/controls/LibraryCombo.qml",
+        "line": 5,
+        "text": "ComboBox {"
+      },
+      {
+        "file": "qml/controls/LibraryField.qml",
+        "line": 4,
+        "text": "TextField {"
+      }
+    ],
+    "context": "Apply the field-by-field policy below; do not replace every label with a disappearing prompt.",
+    "decision": "Requested direction; per-field migration proposed"
+  },
+  {
+    "id": "R37",
+    "area": "All operator UI",
+    "action": "Type scale",
+    "priority": "First pass",
+    "copy": "Central semantic type tokens rather than isolated font.pixelSize values",
+    "reason": "315 size declarations use 25 distinct literal sizes across QML; authored output and stage text account for some intentional large values.",
+    "recommendation": "Add shared metadata/control/body/panel/dialog/page tokens at 12/13/14/16/20/24 logical pixels. Keep stage, font specimens and authored slides independent. Reflow controls rather than shrinking labels to fit.",
+    "evidence": [
+      {
+        "file": "qml/controls/LibraryStyle.qml",
+        "line": 17,
+        "text": "readonly property string fontFamily"
+      },
+      {
+        "file": "docs/ui-design.md",
+        "line": 24,
+        "text": "Interface type uses Arial"
+      }
+    ],
+    "context": "Proposed scale; no font sizes changed in this review. Verify at macOS default scaling and Windows 100/125/150/200%.",
+    "decision": "Requested direction; migration proposed"
+  }
+]

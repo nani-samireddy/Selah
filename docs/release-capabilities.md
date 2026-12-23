@@ -19,6 +19,12 @@ Bible language. A catalog of 1,048 editions is not a claim of 1,048-language AI 
 Do not advertise general multilingual fluency, automatic translation, generated
 lyrics, voice control or semantic search as shipped capabilities.
 
+An opt-in **Listen for Scripture** feature now uses a separate local Whisper
+model to suggest spoken references for operator review. Telugu/English transcript
+matching is implemented; actual speech accuracy and service latency on both
+platforms remain release gates. It does not provide voice control or automatic
+presentation. See [spoken Scripture](features/spoken-scripture.md).
+
 Windows x64 managed assets are available, but clean-Windows setup, actual model
 execution and latency during a service still need evidence. Do not mark those
 passed from Mac downloads or protocol-fixture tests. See the existing

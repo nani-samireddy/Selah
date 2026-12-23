@@ -7,18 +7,17 @@ Dialog {
 
     required property var host
     property bool createBlank: false
+    property var initialSlide: ({
+                                    name: "Slide 1",
+                                    background: "#171717",
+                                    ambientOpacity: 0,
+                                    elements: []
+                                })
 
     function save(asCopy = false) {
         if (host.activeTextEditor)
             host.activeTextEditor.finish();
-        const slides = createBlank ? [
-                                         {
-                                             name: "Slide 1",
-                                             background: "#171717",
-                                             ambientOpacity: 0,
-                                             elements: []
-                                         }
-                                     ] : host.doc.slides;
+        const slides = createBlank ? [initialSlide] : host.doc.slides;
         const id = host.presentations.save(nameField.text, slides, createBlank || asCopy ? "" :
                                                                                            host.editingPresentationId);
         if (!id)
@@ -64,7 +63,7 @@ Dialog {
             text: dialog.host.presentations.status
             wrapMode: Text.Wrap
             color: LibraryStyle.muted
-            font.pixelSize: 12
+            font.pixelSize: LibraryStyle.typeMetadata
         }
 
         RowLayout {

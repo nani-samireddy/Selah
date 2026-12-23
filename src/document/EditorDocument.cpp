@@ -126,7 +126,13 @@ void EditorDocument::updateElement(int i, const QVariantMap &patch) {
         el = TextFormatting::normalize(el);
     }
     for (auto it = patch.begin(); it != patch.end(); ++it) {
-        if (!el.contains(it.key()) || QStringList { "uid", "kind", "source" }.contains(it.key())) {
+        if ((!el.contains(it.key()) && it.key() != "compositionRole")
+            || QStringList { "uid", "kind", "source" }.contains(it.key())) {
+            continue;
+        }
+        if (it.key() == "compositionRole"
+            && !QStringList { "auto", "background", "decoration" }.contains(
+                it.value().toString())) {
             continue;
         }
         if (it.key() == "fit"
@@ -299,6 +305,44 @@ bool EditorDocument::appendGenerated(const QVariantList &slides, const QString &
         m_slides.append(page);
     }
     m_current = first;
+    m_selected = -1;
+    commit();
+    return true;
+}
+
+bool EditorDocument::insertTemplateSlide(const QVariantMap &source, bool replaceCurrent) {
+    if (!replaceCurrent && m_slides.size() >= 500) {
+        setStatus("This presentation would exceed 500 slides");
+        return false;
+    }
+    auto page = source;
+    auto layers = page["elements"].toList();
+    for (auto &value : layers) {
+        auto layer = value.toMap();
+        layer["uid"] = QUuid::createUuid().toString(QUuid::WithoutBraces);
+        value = layer;
+    }
+    page["elements"] = layers;
+    page["transitionDefault"] = defaultTransition();
+    if (replaceCurrent) {
+        const auto previous = m_slides[m_current].toMap();
+        page["notes"] = previous.value("notes", "");
+        page.remove("transition");
+        if (previous.contains("transition")) {
+            page["transition"] = previous["transition"];
+        }
+    }
+    if (validatedSlides({ page }).isEmpty()) {
+        setStatus("Choose a valid slide template");
+        return false;
+    }
+    checkpoint();
+    if (replaceCurrent) {
+        m_slides[m_current] = page;
+    } else {
+        m_slides.insert(m_current + 1, page);
+        ++m_current;
+    }
     m_selected = -1;
     commit();
     return true;

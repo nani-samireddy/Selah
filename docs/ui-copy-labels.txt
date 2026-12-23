@@ -1,0 +1,5381 @@
+SELAH — COMPLETE UI COPY / OPTION BINDINGS
+Source audit, 5 December 2026. These are declaration sites, not simultaneously visible labels.
+Includes visible copy, model option catalogs, placeholders, accessibility names, tooltips and guide metadata.
+
+
+Application menus — qml/menus/ApplicationMenuBar.qml
+Static path from Main
+[C0635] line 37 | Menu | Dialog / data title | title
+qsTr("&File")
+
+[C0636] line 41 | Action | Action / toggle label | text
+qsTr("New program…")
+
+[C0637] line 49 | Action | Action / toggle label | text
+qsTr("New presentation…")
+
+[C0638] line 56 | Action | Action / toggle label | text
+qsTr("Open presentation…")
+
+[C0639] line 68 | Action | Action / toggle label | text
+menus.programs ? qsTr("Save program") : menus.host.templateMode ? qsTr(
+                                                                                        "Save template…") :
+                                                                                    qsTr("Save presentation…")
+
+[C0640] line 80 | Action | Action / toggle label | text
+qsTr("Import program…")
+
+[C0641] line 88 | Action | Action / toggle label | text
+qsTr("Export program…")
+
+[C0642] line 97 | Action | Action / toggle label | text
+qsTr("Export portable program…")
+
+[C0643] line 104 | Action | Action / toggle label | text
+qsTr("Backup & restore…")
+
+[C0644] line 111 | Action | Action / toggle label | text
+qsTr("Export presentation…")
+
+[C0645] line 122 | Action | Action / toggle label | text
+Qt.platform.os === "osx" ? qsTr("Quit Selah") : qsTr("Exit")
+
+[C0646] line 133 | Menu | Dialog / data title | title
+qsTr("&Edit")
+
+[C0647] line 140 | Action | Action / toggle label | text
+qsTr("Undo")
+
+[C0648] line 155 | Action | Action / toggle label | text
+qsTr("Redo")
+
+[C0649] line 172 | Action | Action / toggle label | text
+qsTr("Cut")
+
+[C0650] line 181 | Action | Action / toggle label | text
+qsTr("Copy")
+
+[C0651] line 189 | Action | Action / toggle label | text
+qsTr("Paste")
+
+[C0652] line 197 | Action | Action / toggle label | text
+qsTr("Select all")
+
+[C0653] line 208 | Action | Action / toggle label | text
+qsTr("Duplicate layer")
+
+[C0654] line 217 | Action | Action / toggle label | text
+qsTr("Delete layer")
+
+[C0655] line 226 | Menu | Dialog / data title | title
+qsTr("&View")
+
+[C0656] line 229 | Action | Action / toggle label | text
+qsTr("Programs")
+
+[C0657] line 240 | Action | Action / toggle label | text
+qsTr("Libraries")
+
+[C0658] line 250 | Action | Action / toggle label | text
+qsTr("Design")
+
+[C0659] line 260 | Action | Action / toggle label | text
+qsTr("Present")
+
+[C0660] line 273 | Menu | Dialog / data title | title
+qsTr("Appearance")
+
+[C0661] line 276 | Action | Action / toggle label | text
+qsTr("Light")
+
+[C0662] line 285 | Action | Action / toggle label | text
+qsTr("Dark")
+
+[C0663] line 294 | Action | Action / toggle label | text
+qsTr("Follow system")
+
+[C0664] line 304 | Action | Action / toggle label | text
+menus.host.visibility === Window.FullScreen ? qsTr("Exit full screen") : qsTr(
+                                                                    "Enter full screen")
+
+[C0665] line 314 | Menu | Dialog / data title | title
+qsTr("&Presentation")
+
+[C0666] line 317 | Action | Action / toggle label | text
+qsTr("Output settings…")
+
+[C0667] line 323 | Action | Action / toggle label | text
+qsTr("Remote control…")
+
+[C0668] line 329 | Action | Action / toggle label | text
+qsTr("NDI output…")
+
+[C0669] line 338 | Action | Action / toggle label | text
+qsTr("Previous slide")
+
+[C0670] line 345 | Action | Action / toggle label | text
+qsTr("Next slide")
+
+[C0671] line 353 | Action | Action / toggle label | text
+qsTr("Audience blackout")
+
+[C0672] line 363 | Action | Action / toggle label | text
+qsTr("Stop presenting")
+
+[C0673] line 370 | Action | Action / toggle label | text
+qsTr("Show standby media")
+
+[C0674] line 381 | Menu | Dialog / data title | title
+qsTr("&Help")
+
+[C0675] line 385 | Action | Action / toggle label | text
+qsTr("Check for updates…")
+
+[C0676] line 391 | Action | Action / toggle label | text
+qsTr("Luma…")
+
+[C0677] line 398 | Action | Action / toggle label | text
+qsTr("Selah user guide")
+
+
+Application shell — qml/app/Main.qml
+Static path from Main
+[C0036] line 464 | ApplicationWindow | Dialog / data title | title
+"Selah — " + (app.programs.title || "Presentation")
+
+[C0037] line 495 | Text | Visible label / information | text
+app.activeWorkspace === "design" ? (app.templateMode
+                                                          ? "Template design · Reusable layout" :
+                                                            "Design · Draft changes stay off live output") :
+                                                         app.activeWorkspace === "programs" ? (
+                                                                                                  app.programEditorOpen
+                                                                                                  ? "Prepare your service · Select content, arrange, then present" :
+                                                                                                    "Your programs · Choose a service to prepare") :
+                                                                                              app.activeWorkspace
+                                                                                              === "libraries"
+                                                                                              ? "Your content · Available offline on this computer" :
+
+[C0038] line 517 | Text | Visible label / information | text
+app.outputs.defaultImageShowing ? "Standby media · " + app.outputs.status :
+                                                        app.outputs.liveIndex >= 0
+                                                        ? app.outputs.liveTitle + " · "
+                                                          + app.outputs.status : "Outputs stopped"
+
+[C0039] line 594 | Settings | Dialog / data title | title
+""
+
+[C0040] line 624 | FileDialog | Dialog / data title | title
+"Export Selah project"
+
+[C0041] line 626 | FileDialog | Options / dynamic catalog | nameFilters
+["Selah projects (*.churchdeck)"]
+
+[C0042] line 635 | FileDialog | Dialog / data title | title
+"Open Selah project"
+
+[C0043] line 636 | FileDialog | Options / dynamic catalog | nameFilters
+["Selah projects (*.churchdeck)"]
+
+[C0044] line 653 | FileDialog | Dialog / data title | title
+"Import image, video or audio"
+
+[C0045] line 654 | FileDialog | Options / dynamic catalog | nameFilters
+["Images, videos and audio (*.png *.jpg *.jpeg *.webp *.bmp *.gif *.svg *.mp4 *.mov *.m4v *.webm *.mkv *.mp3 *.wav *.m4a *.aac *.flac *.ogg *.aiff *.aif *.opus)",
+            "All files (*)"]
+
+[C0046] line 667 | ColorDialog | Dialog / data title | title
+"Text color"
+
+[C0047] line 676 | ColorDialog | Dialog / data title | title
+"Canvas background color"
+
+[C0048] line 677 | ColorDialog | Options / dynamic catalog | options
+ColorDialog.ShowAlphaChannel
+
+[C0049] line 785 | TemplateLibraryPanel | Dialog / data title | title
+definition.name,
+
+[C0050] line 933 | Window | Dialog / data title | title
+"Selah — Output preview"
+
+[C0051] line 949 | Text | Visible label / information | text
+"OUTPUT PREVIEW"
+
+[C0052] line 965 | StudioButton | Action / toggle label | text
+outputWindow.playing ? "Pause" : "Play"
+
+[C0053] line 971 | StudioButton | Action / toggle label | text
+outputWindow.audioEnabled ? "Audio on" : "Audio off"
+
+[C0054] line 978 | StudioButton | Action / toggle label | text
+"Close"
+
+
+Backup / restore — qml/backup/AppBackupDialog.qml
+Static path from Main
+[C0055] line 32 | Text | Visible label / information | text
+"Backup & restore"
+
+[C0056] line 39 | LibraryButton | Action / toggle label | text
+"Close"
+
+[C0057] line 47 | Text | Visible label / information | text
+"Keep a full copy of your songs, Bibles, programs, presentations, templates, media, downloaded fonts and preferences."
+
+[C0058] line 54 | LibraryButton | Action / toggle label | text
+"Export full backup…"
+
+[C0059] line 68 | Text | Visible label / information | text
+"Restore a full backup"
+
+[C0060] line 74 | Text | Visible label / information | text
+"Restoring replaces all app data on the next launch. A copy of your current data is kept for rollback. Audience, stage and NDI outputs start off."
+
+[C0061] line 81 | LibraryButton | Action / toggle label | text
+"Choose backup…"
+
+[C0062] line 88 | Text | Visible label / information | text
+dialog.chosenBackup.toString()
+
+[C0063] line 96 | LibraryButton | Action / toggle label | text
+"Prepare restore"
+
+[C0064] line 113 | Text | Visible label / information | text
+dialog.controller.status
+
+[C0065] line 122 | LibraryButton | Action / toggle label | text
+"Cancel"
+
+[C0066] line 129 | LibraryButton | Action / toggle label | text
+"Cancel restore"
+
+[C0067] line 140 | LibraryButton | Action / toggle label | text
+"Quit to restore"
+
+[C0068] line 152 | FileDialog | Dialog / data title | title
+"Export full Selah backup"
+
+[C0069] line 155 | FileDialog | Options / dynamic catalog | nameFilters
+["Selah full backups (*.selahbackup)"]
+
+[C0070] line 163 | FileDialog | Dialog / data title | title
+"Choose a full Selah backup"
+
+[C0071] line 164 | FileDialog | Options / dynamic catalog | nameFilters
+["Selah full backups (*.selahbackup)"]
+
+
+Design editor — qml/editor/CanvasBackgroundControls.qml
+Static path from Main
+[C0125] line 53 | LibraryCaption | Visible label / information | text
+"Background"
+
+[C0126] line 63 | LibraryCombo | Options / dynamic catalog | model
+[
+            {
+                name: "Solid color",
+                value: "color"
+            },
+            {
+                name: "Linear gradient",
+                value: "linear"
+            },
+            {
+                name: "Radial gradient",
+                value: "radial"
+            },
+            {
+                name: "Image",
+                value: "image"
+            },
+            {
+                name: "Transparent",
+                value: "transparent"
+            }
+        ]
+
+[C0127] line 113 | LibraryButton | Action / toggle label | text
+settings.host.doc.importing ? "Importing image…" : "Replace image"
+
+[C0128] line 123 | LibraryCombo | Options / dynamic catalog | model
+[
+                {
+                    name: "Fill · crop to canvas",
+                    value: "cover"
+                },
+                {
+                    name: "Fit · show entire image",
+                    value: "contain"
+                },
+                {
+                    name: "Stretch",
+                    value: "stretch"
+                }
+            ]
+
+[C0129] line 152 | FileDialog | Dialog / data title | title
+"Choose a canvas background"
+
+[C0130] line 153 | FileDialog | Options / dynamic catalog | nameFilters
+["Images (*.png *.jpg *.jpeg *.webp *.avif *.heic *.bmp *.svg *.tif *.tiff)"]
+
+[C0131] line 162 | ColorField | Label / binding | label
+"Canvas background color"
+
+[C0132] line 174 | LibraryCaption | Visible label / information | text
+"Fill opacity"
+
+[C0133] line 183 | LibrarySpinBox | Accessibility | Accessible.name
+"Canvas fill opacity percent"
+
+[C0134] line 191 | LibraryCaption | Visible label / information | text
+"%"
+
+[C0135] line 198 | LibraryButton | Action / toggle label | text
+"Ambient pattern"
+
+[C0136] line 202 | LibraryButton | Tooltip | hint
+"Toggle the optional ambient background pattern"
+
+[C0137] line 212 | LibraryCaption | Visible label / information | text
+"Uncovered canvas areas are transparent."
+
+
+Design editor — qml/editor/EditorCanvas.qml
+Static path from Main
+[C0138] line 102 | Text | Visible label / information | text
+String(viewport.host.doc.currentSlide + 1).padStart(2, "0") + "  /  "
+                  + viewport.host.doc.slides[viewport.host.doc.currentSlide].name
+
+[C0139] line 115 | Text | Visible label / information | text
+"1920 × 1080"
+
+[C0140] line 176 | Repeater | Options / dynamic catalog | model
+viewport.host.doc.elements
+
+
+Design editor — qml/editor/EditorDock.qml
+Static path from Main
+[C0141] line 33 | DockButton | Tooltip | hint
+"Selection tool"
+
+[C0142] line 43 | DockButton | Tooltip | hint
+"Pan tool — drag anywhere on the canvas"
+
+[C0143] line 59 | DockButton | Tooltip | hint
+"Add text"
+
+[C0144] line 68 | DockButton | Tooltip | hint
+"Open media library"
+
+[C0145] line 83 | DockButton | Tooltip | hint
+dock.slidesPanelVisible ? "Minimize slides and speaker notes" :
+
+[C0146] line 85 | DockButton | Accessibility | Accessible.name
+"Toggle slides and speaker notes"
+
+[C0147] line 91 | DockButton | Label / binding | text
+dock.host.videosPlaying ? "Pause" : "Play"
+
+[C0148] line 93 | DockButton | Tooltip | hint
+"Play or pause videos in the editor (muted)"
+
+[C0149] line 111 | DockButton | Tooltip | hint
+Qt.platform.os === "osx" ? "Undo (⌘Z)" : "Undo (Ctrl+Z)"
+
+[C0150] line 112 | DockButton | Accessibility | Accessible.name
+"Undo"
+
+[C0151] line 123 | DockButton | Tooltip | hint
+Qt.platform.os === "osx" ? "Redo (⇧⌘Z)" : "Redo (Ctrl+Y)"
+
+[C0152] line 124 | DockButton | Accessibility | Accessible.name
+"Redo"
+
+[C0153] line 140 | DockButton | Tooltip | hint
+"Zoom out"
+
+[C0154] line 146 | DockButton | Label / binding | text
+Math.round(dock.host.zoom * 100) + "%"
+
+[C0155] line 149 | DockButton | Tooltip | hint
+"Fit canvas"
+
+[C0156] line 162 | DockButton | Tooltip | hint
+"Zoom in"
+
+
+Design editor — qml/editor/EditorResizeHandles.qml
+Static path from Main
+[C0157] line 149 | Repeater | Options / dynamic catalog | model
+4
+
+
+Design editor — qml/editor/EditorTransitions.qml
+Static path from Main
+[C0158] line 14 | LibraryCaption | Visible label / information | text
+"Slide transitions"
+
+[C0159] line 20 | LibraryCaption | Visible label / information | text
+"Default for presentation"
+
+[C0160] line 32 | LibraryCaption | Visible label / information | text
+"This slide"
+
+
+Design editor — qml/editor/EditorWorkspace.qml
+Static path from Main
+[C0161] line 235 | Text | Visible label / information | text
+workspace.host.toast
+
+
+Design editor — qml/editor/GradientFillControls.qml
+Static path from Main
+[C0162] line 32 | LibraryCaption | Visible label / information | text
+"Angle"
+
+[C0163] line 41 | LibrarySpinBox | Accessibility | Accessible.name
+"Gradient angle in degrees"
+
+[C0164] line 49 | LibraryCaption | Visible label / information | text
+"°"
+
+[C0165] line 54 | LibraryCaption | Visible label / information | text
+"Color stops · position %"
+
+[C0166] line 58 | Repeater | Options / dynamic catalog | model
+controls.stops
+
+[C0167] line 72 | ColorDialog | Dialog / data title | title
+"Gradient stop color"
+
+[C0168] line 73 | ColorDialog | Options / dynamic catalog | options
+ColorDialog.ShowAlphaChannel
+
+[C0169] line 83 | ColorField | Label / binding | label
+"Gradient stop color"
+
+[C0170] line 97 | LibrarySpinBox | Accessibility | Accessible.name
+"Gradient stop position"
+
+[C0171] line 108 | LibraryButton | Tooltip | hint
+"Remove gradient stop"
+
+[C0172] line 119 | LibraryButton | Action / toggle label | text
+"Add color stop"
+
+
+Design editor — qml/editor/InspectorPanel.qml
+Static path from Main
+[C0173] line 52 | Text | Visible label / information | text
+"Properties"
+
+[C0174] line 59 | Text | Visible label / information | text
+inspector.host.doc.selected < 0 ? "Canvas" : inspector.host.selectedValue(
+                                                            "kind", "text") + " layer"
+
+[C0175] line 71 | StudioButton | Tooltip | hint
+inspector.collapsed ? "Expand Properties" : "Collapse Properties"
+
+[C0176] line 72 | StudioButton | Accessibility | Accessible.name
+hint
+
+[C0177] line 94 | StudioButton | Action / toggle label | text
+"Import"
+
+[C0178] line 103 | StudioButton | Action / toggle label | text
+"Export"
+
+[C0179] line 155 | StudioSectionHeading | Label / binding | label
+"TRANSFORM"
+
+[C0180] line 177 | InspectorField | Label / binding | caption
+"X"
+
+[C0181] line 187 | InspectorField | Label / binding | caption
+"Y"
+
+[C0182] line 197 | InspectorField | Label / binding | caption
+"W"
+
+[C0183] line 207 | InspectorField | Label / binding | caption
+"H"
+
+[C0184] line 220 | Text | Visible label / information | text
+"Rotation"
+
+[C0185] line 228 | InspectorField | Label / binding | caption
+"°"
+
+[C0186] line 243 | Text | Visible label / information | text
+"Snap to grid"
+
+[C0187] line 292 | StudioSectionHeading | Label / binding | label
+"MEDIA"
+
+[C0188] line 304 | Text | Visible label / information | text
+inspector.host.selectedValue("name", "")
+
+[C0189] line 313 | StudioSelect | Options / dynamic catalog | model
+["Contain", "Cover", "Stretch"]
+
+[C0190] line 323 | StudioSelect | Options / dynamic catalog | model
+["Automatic layer role", "Background layer",
+                                "Decoration / overlay"]
+
+[C0191] line 328 | StudioSelect | Accessibility | Accessible.name
+"Layer role during live composition"
+
+[C0192] line 336 | StudioButton | Action / toggle label | text
+"Fill slide"
+
+[C0193] line 355 | StudioButton | Action / toggle label | text
+"Loop"
+
+[C0194] line 365 | StudioButton | Action / toggle label | text
+"Muted"
+
+[C0195] line 376 | Text | Visible label / information | text
+"Editor playback is always muted.\nEnable preview audio separately."
+
+[C0196] line 394 | StudioSectionHeading | Label / binding | label
+"TYPOGRAPHY"
+
+[C0197] line 429 | StudioSectionHeading | Label / binding | label
+"APPEARANCE"
+
+[C0198] line 443 | Text | Visible label / information | text
+"Opacity"
+
+[C0199] line 450 | Text | Visible label / information | text
+Math.round(opacitySlider.value) + "%"
+
+[C0200] line 504 | StudioSectionHeading | Label / binding | label
+"CONTENT BINDING"
+
+[C0201] line 519 | StudioSelect | Options / dynamic catalog | model
+["None", "Title", "Section name", "Credits", "Version",
+                                "Primary lyrics", "Translated lyrics", "Scripture text",
+                                "Scripture reference", "Secondary scripture text",
+                                "Secondary scripture reference", "Secondary version",
+                                "Secondary credits"]
+
+[C0202] line 531 | Text | Visible label / information | text
+"Save this slide as a template.\nBound text is filled and split automatically."
+
+[C0203] line 560 | Text | Visible label / information | text
+"Local project"
+
+[C0204] line 567 | Text | Visible label / information | text
+"Draft"
+
+
+Design editor — qml/editor/LayerOrderDrag.qml
+Static path from Main
+[C0205] line 153 | Text | Visible label / information | text
+gesture.sourceName
+
+
+Design editor — qml/editor/LayersPanel.qml
+Static path from Main
+[C0206] line 97 | Text | Visible label / information | text
+"Layers"
+
+[C0207] line 106 | LayerAction | Tooltip | hint
+"Bring selected layer forward"
+
+[C0208] line 116 | LayerAction | Tooltip | hint
+"Send selected layer backward"
+
+[C0209] line 125 | LayerAction | Tooltip | hint
+"Duplicate selected layer"
+
+[C0210] line 134 | LayerAction | Tooltip | hint
+"Delete selected layer"
+
+[C0211] line 143 | LayerAction | Tooltip | hint
+"Add text layer"
+
+[C0212] line 151 | LayerAction | Tooltip | hint
+panel.collapsed ? "Expand Layers" : "Collapse Layers"
+
+[C0213] line 152 | LayerAction | Accessibility | Accessible.name
+hint
+
+[C0214] line 177 | Text | Visible label / information | text
+panel.host.doc.slides[panel.host.doc.currentSlide].name
+
+[C0215] line 186 | StudioMicroLabel | Visible label / information | text
+"16:9"
+
+[C0216] line 201 | ListView | Options / dynamic catalog | model
+layerRows
+
+[C0217] line 230 | Rectangle | Accessibility | Accessible.name
+row.modelData.name
+
+[C0218] line 266 | Text | Visible label / information | text
+row.modelData.name
+
+[C0219] line 277 | LayerAction | Tooltip | hint
+row.modelData.visible ? "Hide " + row.modelData.name :
+                                                              "Show " + row.modelData.name
+
+[C0220] line 313 | LibraryButton | Action / toggle label | text
+"Background"
+
+[C0221] line 317 | LibraryButton | Tooltip | hint
+"Canvas background settings"
+
+
+Design editor — qml/editor/SlideStrip.qml
+Static path from Main
+[C0222] line 50 | StudioMicroLabel | Visible label / information | text
+slideStrip.host.templateMode ? "TEMPLATE PREVIEWS" : "SLIDES"
+
+[C0223] line 55 | StudioButton | Action / toggle label | text
+"Add slide"
+
+[C0224] line 59 | StudioButton | Tooltip | hint
+"Create a new slide"
+
+[C0225] line 100 | Repeater | Options / dynamic catalog | model
+slideStrip.host.doc.slides
+
+[C0226] line 111 | Item | Tooltip | ToolTip.text
+String(thumbnail.index + 1) + " · " + thumbnail.modelData.name
+
+[C0227] line 150 | Text | Visible label / information | text
+String(thumbnail.index + 1).padStart(2, "0") + "  "
+                              + thumbnail.modelData.name
+
+
+Design editor — qml/editor/SpeakerNotes.qml
+Static path from Main
+[C0228] line 25 | Text | Visible label / information | text
+"SPEAKER NOTES"
+
+[C0229] line 37 | StudioButton | Tooltip | hint
+"Expand speaker notes"
+
+[C0230] line 46 | TextField | Label / binding | text
+notesBox.host.doc.notes
+
+[C0231] line 47 | TextField | Input placeholder | placeholderText
+"Add a note for the speaker…"
+
+
+Design editor — qml/editor/TextInspector.qml
+Static path from Main
+[C0232] line 50 | LibraryCaption | Visible label / information | text
+inspector.host.activeTextEditor && inspector.host.activeTextEditor.selectionFrom
+              !== inspector.host.activeTextEditor.selectionTo ? "Selected text" : "Text layer"
+
+[C0233] line 57 | LibraryButton | Action / toggle label | text
+inspector.value("fontFamily", "Arial")
+
+[C0234] line 59 | LibraryButton | Tooltip | hint
+"Choose font · " + text
+
+[C0235] line 70 | LibraryCombo | Options / dynamic catalog | model
+[
+                {
+                    label: "Thin",
+                    value: 100
+                },
+                {
+                    label: "Extra light",
+                    value: 200
+                },
+                {
+                    label: "Light",
+                    value: 300
+                },
+                {
+                    label: "Regular",
+                    value: 400
+                },
+                {
+                    label: "Medium",
+                    value: 500
+                },
+                {
+                    label: "Semibold",
+                    value: 600
+                },
+                {
+                    label: "Bold",
+                    value: 700
+                },
+                {
+                    label: "Extra bold",
+                    value: 800
+                },
+                {
+                    label: "Black",
+                    value: 900
+                }
+            ]
+
+[C0236] line 72 | LibraryCombo | Label / binding | label
+"Thin",
+
+[C0237] line 76 | LibraryCombo | Label / binding | label
+"Extra light",
+
+[C0238] line 80 | LibraryCombo | Label / binding | label
+"Light",
+
+[C0239] line 84 | LibraryCombo | Label / binding | label
+"Regular",
+
+[C0240] line 88 | LibraryCombo | Label / binding | label
+"Medium",
+
+[C0241] line 92 | LibraryCombo | Label / binding | label
+"Semibold",
+
+[C0242] line 96 | LibraryCombo | Label / binding | label
+"Bold",
+
+[C0243] line 100 | LibraryCombo | Label / binding | label
+"Extra bold",
+
+[C0244] line 104 | LibraryCombo | Label / binding | label
+"Black",
+
+[C0245] line 111 | LibraryCombo | Accessibility | Accessible.name
+"Font weight"
+
+[C0246] line 118 | InspectorField | Label / binding | caption
+"px"
+
+[C0247] line 132 | Repeater | Options / dynamic catalog | model
+[
+                {
+                    label: "B",
+                    key: "fontWeight",
+                    hint: "Bold"
+                },
+                {
+                    label: "I",
+                    key: "italic",
+                    hint: "Italic"
+                },
+                {
+                    label: "U",
+                    key: "underline",
+                    hint: "Underline"
+                },
+                {
+                    label: "S",
+                    key: "strikethrough",
+                    hint: "Strikethrough"
+                }
+            ]
+
+[C0248] line 134 | Repeater | Label / binding | label
+"B",
+
+[C0249] line 136 | Repeater | Tooltip | hint
+"Bold"
+
+[C0250] line 139 | Repeater | Label / binding | label
+"I",
+
+[C0251] line 141 | Repeater | Tooltip | hint
+"Italic"
+
+[C0252] line 144 | Repeater | Label / binding | label
+"U",
+
+[C0253] line 146 | Repeater | Tooltip | hint
+"Underline"
+
+[C0254] line 149 | Repeater | Label / binding | label
+"S",
+
+[C0255] line 151 | Repeater | Tooltip | hint
+"Strikethrough"
+
+[C0256] line 160 | LibraryButton | Action / toggle label | text
+modelData.label
+
+[C0257] line 161 | LibraryButton | Tooltip | hint
+modelData.hint
+
+[C0258] line 178 | TypeField | Label / binding | label
+"Line height"
+
+[C0259] line 180 | TypeField | Label / binding | caption
+inspector.value("lineHeightUnit", "percent") === "px" ? "px" : "%"
+
+[C0260] line 213 | MenuItem | Action / toggle label | text
+"Percent (%)"
+
+[C0261] line 218 | Text | Visible label / information | text
+percentOption.text
+
+[C0262] line 226 | Text | Visible label / information | text
+percentOption.checked ? "•" : ""
+
+[C0263] line 245 | MenuItem | Action / toggle label | text
+"Pixels (px)"
+
+[C0264] line 250 | Text | Visible label / information | text
+pixelsOption.text
+
+[C0265] line 258 | Text | Visible label / information | text
+pixelsOption.checked ? "•" : ""
+
+[C0266] line 274 | TypeField | Label / binding | label
+"Letter spacing"
+
+[C0267] line 275 | TypeField | Label / binding | caption
+"px"
+
+[C0268] line 289 | TextOptionGroup | Options / dynamic catalog | options
+[
+                {
+                    value: "left",
+                    label: "Align left",
+                    path: "M4 5h16M4 10h10M4 15h16M4 20h10"
+                },
+                {
+                    value: "center",
+                    label: "Align center",
+                    path: "M4 5h16M7 10h10M4 15h16M7 20h10"
+                },
+                {
+                    value: "right",
+                    label: "Align right",
+                    path: "M4 5h16M10 10h10M4 15h16M10 20h10"
+                },
+                {
+                    value: "justify",
+                    label: "Justify text",
+                    path: "M4 5h16M4 10h16M4 15h16M4 20h16"
+                }
+            ]
+
+[C0269] line 292 | TextOptionGroup | Label / binding | label
+"Align left",
+
+[C0270] line 297 | TextOptionGroup | Label / binding | label
+"Align center",
+
+[C0271] line 302 | TextOptionGroup | Label / binding | label
+"Align right",
+
+[C0272] line 307 | TextOptionGroup | Label / binding | label
+"Justify text",
+
+[C0273] line 316 | TextOptionGroup | Options / dynamic catalog | options
+[
+                {
+                    value: "top",
+                    label: "Align top",
+                    path: "M4 4h16M7 9h10M7 13h10M7 17h10"
+                },
+                {
+                    value: "center",
+                    label: "Align middle",
+                    path: "M4 12h16M7 5h10M7 19h10"
+                },
+                {
+                    value: "bottom",
+                    label: "Align bottom",
+                    path: "M4 20h16M7 7h10M7 11h10M7 15h10"
+                }
+            ]
+
+[C0274] line 319 | TextOptionGroup | Label / binding | label
+"Align top",
+
+[C0275] line 324 | TextOptionGroup | Label / binding | label
+"Align middle",
+
+[C0276] line 329 | TextOptionGroup | Label / binding | label
+"Align bottom",
+
+[C0277] line 339 | LibraryCombo | Options / dynamic catalog | model
+[
+            {
+                label: "Fixed text box",
+                value: "fixed"
+            },
+            {
+                label: "Auto height",
+                value: "autoHeight"
+            },
+            {
+                label: "Auto width",
+                value: "autoWidth"
+            },
+            {
+                label: "Shrink to fit",
+                value: "shrink"
+            }
+        ]
+
+[C0278] line 341 | LibraryCombo | Label / binding | label
+"Fixed text box",
+
+[C0279] line 345 | LibraryCombo | Label / binding | label
+"Auto height",
+
+[C0280] line 349 | LibraryCombo | Label / binding | label
+"Auto width",
+
+[C0281] line 353 | LibraryCombo | Label / binding | label
+"Shrink to fit",
+
+[C0282] line 360 | LibraryCombo | Accessibility | Accessible.name
+"Text resizing"
+
+[C0283] line 370 | LibraryCaption | Visible label / information | text
+"Minimum font size"
+
+[C0284] line 377 | InspectorField | Label / binding | caption
+"px"
+
+[C0285] line 390 | LibraryCaption | Visible label / information | text
+TextFormatting.display(inspector.host.doc.selectedElement)._fitOverflow
+              ? "Text still overflows at the minimum size. Enlarge the box or lower the minimum." :
+
+[C0286] line 398 | ColorField | Label / binding | label
+"Text color"
+
+[C0287] line 406 | LibraryButton | Action / toggle label | text
+inspector.advanced ? "Fewer text options" : "More text options"
+
+[C0288] line 420 | LibraryCaption | Visible label / information | text
+"Case & paragraphs"
+
+[C0289] line 426 | TextOptionGroup | Options / dynamic catalog | options
+[
+                {
+                    value: "original",
+                    label: "Original case",
+                    text: "—"
+                },
+                {
+                    value: "upper",
+                    label: "UPPERCASE",
+                    text: "AA"
+                },
+                {
+                    value: "lower",
+                    label: "lowercase",
+                    text: "aa"
+                },
+                {
+                    value: "title",
+                    label: "Title Case",
+                    text: "Aa"
+                },
+                {
+                    value: "smallCaps",
+                    label: "Small caps",
+                    text: "ᴀᴀ"
+                }
+            ]
+
+[C0290] line 429 | TextOptionGroup | Label / binding | label
+"Original case",
+
+[C0291] line 430 | TextOptionGroup | Label / binding | text
+"—"
+
+[C0292] line 434 | TextOptionGroup | Label / binding | label
+"UPPERCASE",
+
+[C0293] line 435 | TextOptionGroup | Label / binding | text
+"AA"
+
+[C0294] line 439 | TextOptionGroup | Label / binding | label
+"lowercase",
+
+[C0295] line 440 | TextOptionGroup | Label / binding | text
+"aa"
+
+[C0296] line 444 | TextOptionGroup | Label / binding | label
+"Title Case",
+
+[C0297] line 445 | TextOptionGroup | Label / binding | text
+"Aa"
+
+[C0298] line 449 | TextOptionGroup | Label / binding | label
+"Small caps",
+
+[C0299] line 450 | TextOptionGroup | Label / binding | text
+"ᴀᴀ"
+
+[C0300] line 459 | TypeField | Label / binding | label
+"Paragraph gap"
+
+[C0301] line 460 | TypeField | Label / binding | caption
+"px"
+
+[C0302] line 467 | TypeField | Label / binding | label
+"First-line indent"
+
+[C0303] line 468 | TypeField | Label / binding | caption
+"px"
+
+[C0304] line 476 | LibraryCaption | Visible label / information | text
+"List style"
+
+[C0305] line 483 | TextOptionGroup | Options / dynamic catalog | options
+[
+                {
+                    value: "none",
+                    label: "No list",
+                    path: "M4 6h16M4 12h16M4 18h16"
+                },
+                {
+                    value: "bullet",
+                    label: "Bullet list",
+                    path: "M4 6h.01M4 12h.01M4 18h.01M9 6h11M9 12h11M9 18h11"
+                },
+                {
+                    value: "number",
+                    label: "Numbered list",
+                    path: "M3 4h1v5M3 9h3M2 13h4v3H2v4h4M10 6h10M10 12h10M10 18h10"
+                }
+            ]
+
+[C0306] line 486 | TextOptionGroup | Label / binding | label
+"No list",
+
+[C0307] line 491 | TextOptionGroup | Label / binding | label
+"Bullet list",
+
+[C0308] line 496 | TextOptionGroup | Label / binding | label
+"Numbered list",
+
+[C0309] line 503 | TypeField | Label / binding | label
+"List indent"
+
+[C0310] line 510 | LibraryCaption | Visible label / information | text
+"Baseline"
+
+[C0311] line 517 | TextOptionGroup | Options / dynamic catalog | options
+[
+                {
+                    value: "normal",
+                    label: "Normal baseline",
+                    text: "x"
+                },
+                {
+                    value: "super",
+                    label: "Superscript",
+                    text: "x²"
+                },
+                {
+                    value: "sub",
+                    label: "Subscript",
+                    text: "x₂"
+                }
+            ]
+
+[C0312] line 520 | TextOptionGroup | Label / binding | label
+"Normal baseline",
+
+[C0313] line 521 | TextOptionGroup | Label / binding | text
+"x"
+
+[C0314] line 525 | TextOptionGroup | Label / binding | label
+"Superscript",
+
+[C0315] line 526 | TextOptionGroup | Label / binding | text
+"x²"
+
+[C0316] line 530 | TextOptionGroup | Label / binding | label
+"Subscript",
+
+[C0317] line 531 | TextOptionGroup | Label / binding | text
+"x₂"
+
+[C0318] line 540 | LibraryButton | Action / toggle label | text
+"Wrap lines"
+
+[C0319] line 548 | LibraryButton | Action / toggle label | text
+"Clip overflow"
+
+[C0320] line 557 | LibraryCaption | Visible label / information | text
+"OpenType features"
+
+[C0321] line 566 | Repeater | Options / dynamic catalog | model
+[
+                    {
+                        label: "Ligatures",
+                        tag: "liga"
+                    },
+                    {
+                        label: "Kerning",
+                        tag: "kern"
+                    },
+                    {
+                        label: "Contextual",
+                        tag: "calt"
+                    },
+                    {
+                        label: "Discretionary",
+                        tag: "dlig"
+                    },
+                    {
+                        label: "Tabular numbers",
+                        tag: "tnum"
+                    },
+                    {
+                        label: "Fractions",
+                        tag: "frac"
+                    },
+                    {
+                        label: "Slashed zero",
+                        tag: "zero"
+                    },
+                    {
+                        label: "Ordinals",
+                        tag: "ordn"
+                    },
+                    {
+                        label: "Small capitals",
+                        tag: "smcp"
+                    }
+                ]
+
+[C0322] line 568 | Repeater | Label / binding | label
+"Ligatures",
+
+[C0323] line 572 | Repeater | Label / binding | label
+"Kerning",
+
+[C0324] line 576 | Repeater | Label / binding | label
+"Contextual",
+
+[C0325] line 580 | Repeater | Label / binding | label
+"Discretionary",
+
+[C0326] line 584 | Repeater | Label / binding | label
+"Tabular numbers",
+
+[C0327] line 588 | Repeater | Label / binding | label
+"Fractions",
+
+[C0328] line 592 | Repeater | Label / binding | label
+"Slashed zero",
+
+[C0329] line 596 | Repeater | Label / binding | label
+"Ordinals",
+
+[C0330] line 600 | Repeater | Label / binding | label
+"Small capitals",
+
+[C0331] line 608 | LibraryButton | Action / toggle label | text
+modelData.label
+
+[C0332] line 622 | LibraryCaption | Visible label / information | text
+"Variable font axes"
+
+[C0333] line 629 | TypeField | Label / binding | label
+"Weight · wght"
+
+[C0334] line 636 | TypeField | Label / binding | label
+"Width · wdth"
+
+[C0335] line 647 | TypeField | Label / binding | label
+"Optical size · opsz"
+
+[C0336] line 654 | TypeField | Label / binding | label
+"Slant · slnt"
+
+[C0337] line 662 | LibraryCaption | Visible label / information | text
+"Custom feature or axis"
+
+[C0338] line 672 | LibraryField | Input placeholder | placeholderText
+"ss01"
+
+[C0339] line 674 | LibraryField | Accessibility | Accessible.name
+"OpenType tag"
+
+[C0340] line 691 | LibraryButton | Action / toggle label | text
+"Set feature"
+
+[C0341] line 703 | LibraryButton | Action / toggle label | text
+"Set axis"
+
+[C0342] line 712 | Text | Visible label / information | text
+"Available features and axes depend on the font."
+
+[C0343] line 741 | Repeater | Options / dynamic catalog | model
+group.options
+
+[C0344] line 759 | LibraryButton | Tooltip | hint
+modelData.label
+
+[C0345] line 773 | Text | Visible label / information | text
+stateButton.modelData.text || ""
+
+[C0346] line 802 | ColumnLayout | Label / binding | caption
+""
+
+[C0347] line 814 | LibraryCaption | Visible label / information | text
+typeField.label
+
+[C0348] line 820 | InspectorField | Label / binding | caption
+typeField.caption
+
+
+Fonts — qml/fonts/FontPicker.qml
+Static path from Main
+[C0349] line 96 | Dialog | Dialog / data title | title
+"Font license"
+
+[C0350] line 101 | Dialog | Options / dynamic catalog | standardButtons
+Dialog.Close
+
+[C0351] line 113 | LibraryTextArea | Label / binding | text
+panel.catalog.licenseText(panel.selectedFamily)
+
+[C0352] line 129 | Text | Visible label / information | text
+"Choose a font"
+
+[C0353] line 136 | LibraryCaption | Visible label / information | text
+panel.catalog.count.toLocaleString()
+                          + " Google Fonts families · Downloads stay available offline"
+
+[C0354] line 146 | LibraryButton | Action / toggle label | text
+"Close"
+
+[C0355] line 158 | LibraryField | Input placeholder | placeholderText
+"Search font families…"
+
+[C0356] line 167 | LibraryTabs | Options / dynamic catalog | options
+[
+                    {
+                        text: "Google Fonts",
+                        value: "google"
+                    },
+                    {
+                        text: "Offline",
+                        value: "offline"
+                    },
+                    {
+                        text: "System",
+                        value: "system"
+                    }
+                ]
+
+[C0357] line 169 | LibraryTabs | Label / binding | text
+"Google Fonts",
+
+[C0358] line 173 | LibraryTabs | Label / binding | text
+"Offline",
+
+[C0359] line 177 | LibraryTabs | Label / binding | text
+"System",
+
+[C0360] line 195 | LibraryCombo | Options / dynamic catalog | model
+[
+                    {
+                        label: "All languages",
+                        value: "all"
+                    },
+                    {
+                        label: "Telugu",
+                        value: "telugu"
+                    },
+                    {
+                        label: "Devanagari",
+                        value: "devanagari"
+                    },
+                    {
+                        label: "Tamil",
+                        value: "tamil"
+                    },
+                    {
+                        label: "Kannada",
+                        value: "kannada"
+                    },
+                    {
+                        label: "Malayalam",
+                        value: "malayalam"
+                    },
+                    {
+                        label: "Bengali",
+                        value: "bengali"
+                    },
+                    {
+                        label: "Gujarati",
+                        value: "gujarati"
+                    },
+                    {
+                        label: "Gurmukhi",
+                        value: "gurmukhi"
+                    },
+                    {
+                        label: "Odia",
+                        value: "oriya"
+                    },
+                    {
+                        label: "Latin / English",
+                        value: "latin"
+                    }
+                ]
+
+[C0361] line 197 | LibraryCombo | Label / binding | label
+"All languages",
+
+[C0362] line 201 | LibraryCombo | Label / binding | label
+"Telugu",
+
+[C0363] line 205 | LibraryCombo | Label / binding | label
+"Devanagari",
+
+[C0364] line 209 | LibraryCombo | Label / binding | label
+"Tamil",
+
+[C0365] line 213 | LibraryCombo | Label / binding | label
+"Kannada",
+
+[C0366] line 217 | LibraryCombo | Label / binding | label
+"Malayalam",
+
+[C0367] line 221 | LibraryCombo | Label / binding | label
+"Bengali",
+
+[C0368] line 225 | LibraryCombo | Label / binding | label
+"Gujarati",
+
+[C0369] line 229 | LibraryCombo | Label / binding | label
+"Gurmukhi",
+
+[C0370] line 233 | LibraryCombo | Label / binding | label
+"Odia",
+
+[C0371] line 237 | LibraryCombo | Label / binding | label
+"Latin / English",
+
+[C0372] line 259 | ListView | Options / dynamic catalog | model
+panel.results
+
+[C0373] line 273 | ItemDelegate | Accessibility | Accessible.name
+modelData.family
+
+[C0374] line 285 | Text | Visible label / information | text
+familyRow.modelData.family
+
+[C0375] line 294 | LibraryCaption | Visible label / information | text
+familyRow.modelData.available ? "Available offline" :
+                                                                  familyRow.modelData.category
+                                                                  + " · Download"
+
+[C0376] line 316 | Text | Visible label / information | text
+panel.selectedFamily
+
+[C0377] line 341 | Text | Visible label / information | text
+panel.ready ? (panel.previewText || "Aa Bb Cc\n1234567890") : ""
+
+[C0378] line 358 | FontPreviewItem | Label / binding | text
+panel.previewText || "Aa Bb Cc\n1234567890"
+
+[C0379] line 374 | LibraryCaption | Visible label / information | text
+panel.ready ? "Preview uses the selected family with language fallbacks." :
+                                        panel.previewReady ? (rawPreview.missingCharacters
+                                                              ? "This font does not include some of the selected characters." :
+                                                                rawPreview.truncated
+                                                                ? "Preview shortened for display." :
+                                                                  panel.catalog.previewStatus) :
+                                                             panel.catalog.previewFamily
+                                                             === panel.selectedFamily
+                                                             ? panel.catalog.previewStatus :
+
+[C0380] line 387 | LibraryButton | Action / toggle label | text
+"Retry preview"
+
+[C0381] line 396 | LibraryButton | Action / toggle label | text
+"License & attribution"
+
+[C0382] line 406 | Text | Visible label / information | text
+panel.catalog.status
+
+[C0383] line 418 | LibraryCaption | Visible label / information | text
+panel.results.length + " families"
+
+[C0384] line 424 | LibraryButton | Action / toggle label | text
+"Cancel download"
+
+[C0385] line 433 | LibraryButton | Action / toggle label | text
+panel.catalog.busy ? "Downloading · " + panel.catalog.progress + "%" :
+                                           panel.ready ? "Use font" : "Download & use"
+
+
+Guides — qml/help/GuideTopics.js
+Static path from Main
+[C1358] line 5 | Guide / walkthrough content | Guide content | title
+"Your first service"
+
+[C1359] line 5 | Guide / walkthrough content | Guide content | summary
+"Prepare, arrange and present a service."
+
+[C1360] line 6 | Guide / walkthrough content | Guide content | title
+"Start with a program"
+
+[C1361] line 6 | Guide / walkthrough content | Guide content | body
+"Programs keep the songs, scripture, media and presentations for one service together. Open a saved program card or use New program when you are ready."
+
+[C1362] line 7 | Guide / walkthrough content | Guide content | title
+"Build your content library"
+
+[C1363] line 7 | Guide / walkthrough content | Guide content | body
+"Songs can be reused across programs. Quick Song accepts a title, lyrics and tags; blank lines create sections. You can try the controls or continue the tour."
+
+[C1364] line 8 | Guide / walkthrough content | Guide content | title
+"Add scripture"
+
+[C1365] line 8 | Guide / walkthrough content | Guide content | body
+"Choose a Bible and book, then a chapter. The verse grid jumps to a verse; the verse cards select what you will add to the program."
+
+[C1366] line 9 | Guide / walkthrough content | Guide content | title
+"Choose a reusable layout"
+
+[C1367] line 9 | Guide / walkthrough content | Guide content | body
+"Templates control the appearance of generated songs and scripture. Open a template card to edit its single canvas. Presentations are separate, multi-slide content."
+
+[C1368] line 10 | Guide / walkthrough content | Guide content | title
+"Load and review"
+
+[C1369] line 10 | Guide / walkthrough content | Guide content | body
+"Select your program here. Load program prepares its slides. When audience output is already enabled, the button says Take program live and changes what the audience sees. The tour does not press it."
+
+[C1370] line 11 | Guide / walkthrough content | Guide content | title
+"Assign your displays"
+
+[C1371] line 11 | Guide / walkthrough content | Guide content | body
+"Choose the audience and speaker displays, then review the selected monitor before enabling fullscreen. This walkthrough leaves all outputs unchanged."
+
+[C1372] line 13 | Guide / walkthrough content | Guide content | title
+"Songs & sections"
+
+[C1373] line 13 | Guide / walkthrough content | Guide content | summary
+"Quick Song, languages, sections and arrangements."
+
+[C1374] line 14 | Guide / walkthrough content | Guide content | title
+"Paste lyrics quickly"
+
+[C1375] line 14 | Guide / walkthrough content | Guide content | body
+"Quick Song creates sections from blank lines. Give the song a name and tags, then review the sections before saving."
+
+[C1376] line 15 | Guide / walkthrough content | Guide content | title
+"Find songs by theme"
+
+[C1377] line 15 | Guide / walkthrough content | Guide content | body
+"Use the tag filter and search to find worship themes, seasons or languages. Choose a song to edit all its sections as cards."
+
+[C1378] line 16 | Guide / walkthrough content | Guide content | title
+"Add the right arrangement"
+
+[C1379] line 16 | Guide / walkthrough content | Guide content | body
+"After saving, choose the song order, layout and line limit. Add to program uses your chosen destination; its arrow lets you select another program."
+
+[C1380] line 18 | Guide / walkthrough content | Guide content | title
+"Bible & dual Bibles"
+
+[C1381] line 18 | Guide / walkthrough content | Guide content | summary
+"Find passages and show two translations together."
+
+[C1382] line 19 | Guide / walkthrough content | Guide content | title
+"Choose your primary Bible"
+
+[C1383] line 19 | Guide / walkthrough content | Guide content | body
+"Select an imported translation. Import translation offers the GitHub catalog and local files; downloaded Bibles work offline."
+
+[C1384] line 20 | Guide / walkthrough content | Guide content | title
+"Find a passage"
+
+[C1385] line 20 | Guide / walkthrough content | Guide content | body
+"Choose a book, then use the chapter and verse grids. Selecting a book opens chapter 1. Click the verse cards you want to include."
+
+[C1386] line 21 | Guide / walkthrough content | Guide content | title
+"Pair a second Bible"
+
+[C1387] line 21 | Guide / walkthrough content | Guide content | body
+"Select a second translation to show the same reference in two languages. Choose a dual-Bible layout and review both texts before adding them to a program."
+
+[C1388] line 23 | Guide / walkthrough content | Guide content | title
+"Templates & presentations"
+
+[C1389] line 23 | Guide / walkthrough content | Guide content | summary
+"Layouts, fonts, colors, undo and canvas controls."
+
+[C1390] line 24 | Guide / walkthrough content | Guide content | title
+"Templates are reusable layouts"
+
+[C1391] line 24 | Guide / walkthrough content | Guide content | body
+"Search the template library and open a card to edit its single canvas. Applying a template to a program keeps a snapshot, so later template edits do not change a prepared service automatically."
+
+[C1392] line 25 | Guide / walkthrough content | Guide content | title
+"Presentations contain your slides"
+
+[C1393] line 25 | Guide / walkthrough content | Guide content | body
+"Use New presentation for announcements, teaching and other custom content. Presentations can contain multiple slides and are separate from templates."
+
+[C1394] line 26 | Guide / walkthrough content | Guide content | title
+"Move around the canvas"
+
+[C1395] line 26 | Guide / walkthrough content | Guide content | body
+"Pinch to zoom, use two-finger scrolling to pan, or drag with the Hand tool or middle mouse button. Click the zoom percentage to fit. Minimize Slides to keep a compact thumbnail strip beside the toolbar."
+
+[C1396] line 27 | Guide / walkthrough content | Guide content | title
+"Edit and undo"
+
+[C1397] line 27 | Guide / walkthrough content | Guide content | body
+"Select a layer to edit its properties. Double-click text to edit words. Undo and Redo live in the top bar; use Cmd+Z on macOS or Ctrl+Z on Windows. Background settings appear when you select empty canvas."
+
+[C1398] line 29 | Guide / walkthrough content | Guide content | title
+"Displays & presenting"
+
+[C1399] line 29 | Guide / walkthrough content | Guide content | summary
+"Programs, displays, transitions and live output."
+
+[C1400] line 30 | Guide / walkthrough content | Guide content | title
+"Choose your program"
+
+[C1401] line 30 | Guide / walkthrough content | Guide content | body
+"Select a program, then deliberately load it. Changing the dropdown alone leaves the audience unchanged. Take program live replaces content when output is active."
+
+[C1402] line 31 | Guide / walkthrough content | Guide content | title
+"Review output routing"
+
+[C1403] line 31 | Guide / walkthrough content | Guide content | body
+"Choose the audience and stage displays. Use Preview to inspect a window before fullscreen. NDI and remote settings are available in Connections below the displays."
+
+[C1404] line 32 | Guide / walkthrough content | Guide content | title
+"Use one live toolbar"
+
+[C1405] line 32 | Guide / walkthrough content | Guide content | body
+"Previous/Next, media, audio, Clear text and Blackout stay here. These controls affect live output. This tour highlights them without activating them."
+
+[C1406] line 33 | Guide / walkthrough content | Guide content | title
+"Handle unexpected content"
+
+[C1407] line 33 | Guide / walkthrough content | Guide content | body
+"Quick Add previews songs, verses, messages and guest media while the current slide stays live. Present now interrupts with a return point; Insert next queues after the current item. Use Resume program to return. The walkthrough does not present anything."
+
+[C1408] line 34 | Guide / walkthrough content | Guide content | title
+"Stop presenting clearly"
+
+[C1409] line 34 | Guide / walkthrough content | Guide content | body
+"Stop presenting turns off audience, stage and NDI output together, and pauses media and the countdown. It keeps your prepared content and position for later."
+
+[C1410] line 36 | Guide / walkthrough content | Guide content | title
+"Remote & saved data"
+
+[C1411] line 36 | Guide / walkthrough content | Guide content | summary
+"Connect a phone and keep your content available offline."
+
+[C1412] line 37 | Guide / walkthrough content | Guide content | title
+"Find remote control"
+
+[C1413] line 37 | Guide / walkthrough content | Guide content | body
+"Use the phone icon to open Remote. Choose your Wi-Fi or Ethernet interface and start the server only when you are ready. The tour does not start it."
+
+[C1414] line 38 | Guide / walkthrough content | Guide content | title
+"Pair on your local network"
+
+[C1415] line 38 | Guide / walkthrough content | Guide content | body
+"Open the shown address or QR code on a phone on the same trusted network. A 127.0.0.1 address works only on this computer; use the network address for another device."
+
+[C1416] line 39 | Guide / walkthrough content | Guide content | title
+"Keep offline copies"
+
+[C1417] line 39 | Guide / walkthrough content | Guide content | body
+"Libraries, programs and preferences are stored on this computer. Imported Bibles and downloaded fonts work offline. Use export controls to back up important content and media."
+
+
+Guides — qml/help/UserGuideDialog.qml
+Static path from Main
+[C0386] line 48 | Dialog | Dialog / data title | title
+"Learn Selah"
+
+[C0387] line 56 | Dialog | Options / dynamic catalog | standardButtons
+Dialog.NoButton
+
+[C0388] line 85 | Text | Visible label / information | text
+"Learn Selah"
+
+[C0389] line 94 | LibraryCaption | Visible label / information | text
+"Guides & walkthroughs"
+
+[C0390] line 106 | StudioButton | Tooltip | hint
+"Close guides"
+
+[C0391] line 132 | LibraryField | Input placeholder | placeholderText
+"Find a guide…"
+
+[C0392] line 145 | Text | Visible label / information | text
+"EXPLORE"
+
+[C0393] line 162 | Repeater | Options / dynamic catalog | model
+guide.topics
+
+[C0394] line 175 | ItemDelegate | Accessibility | Accessible.name
+modelData.title
+
+[C0395] line 196 | Text | Visible label / information | text
+entry.modelData.title
+
+[C0396] line 212 | LibraryCaption | Visible label / information | text
+"No guides found. Try another search."
+
+[C0397] line 228 | LibraryCaption | Visible label / information | text
+"Always available offline"
+
+[C0398] line 246 | Text | Visible label / information | text
+guide.topic.title
+
+[C0399] line 255 | LibraryCaption | Visible label / information | text
+guide.topic.summary
+
+[C0400] line 277 | Text | Visible label / information | text
+"Interactive walkthrough"
+
+[C0401] line 287 | LibraryCaption | Visible label / information | text
+guide.topic.steps.length + " steps · " + (guide.completed
+                                                                            ? "Completed" :
+                                                                              "Follow along in the app")
+
+[C0402] line 298 | LibraryButton | Action / toggle label | text
+guide.completed ? "Replay" : "Start walkthrough"
+
+[C0403] line 332 | TextArea | Label / binding | text
+guide.readingHtml
+
+
+Guides — qml/help/UserGuideTour.qml
+Static path from Main
+[C0404] line 141 | LibraryCaption | Visible label / information | text
+"WALKTHROUGH · " + (tour.stepIndex + 1) + " / " + tour.topic.steps.length
+
+[C0405] line 150 | StudioButton | Tooltip | hint
+"End walkthrough"
+
+[C0406] line 157 | Text | Visible label / information | text
+tour.step.title
+
+[C0407] line 167 | Text | Visible label / information | text
+tour.step.body
+
+[C0408] line 187 | LibraryButton | Action / toggle label | text
+"Read guide"
+
+[C0409] line 204 | LibraryButton | Tooltip | hint
+"Previous step"
+
+[C0410] line 213 | LibraryButton | Action / toggle label | text
+tour.stepIndex === tour.topic.steps.length - 1 ? "Finish" : "Next"
+
+
+Libraries — qml/libraries/BibleImportDialog.qml
+Static path from Main
+[C0411] line 17 | Dialog | Dialog / data title | title
+"Import Bible translation"
+
+[C0412] line 34 | Text | Visible label / information | text
+"Holy Bible XML repository"
+
+[C0413] line 42 | StudioButton | Action / toggle label | text
+"Import local file"
+
+[C0414] line 51 | Text | Visible label / information | text
+"Choose a translation to download and keep in your offline library."
+
+[C0415] line 62 | LibraryField | Input placeholder | placeholderText
+"Search languages or translations…"
+
+[C0416] line 74 | ListView | Options / dynamic catalog | model
+dialog.records
+
+[C0417] line 88 | ItemDelegate | Accessibility | Accessible.name
+modelData.title
+
+[C0418] line 101 | Text | Visible label / information | text
+row.modelData.title
+
+[C0419] line 109 | Text | Visible label / information | text
+row.modelData.language + " · " + (row.modelData.bytes / 1048576).toFixed(
+                                  1) + " MB"
+
+[C0420] line 125 | Text | Visible label / information | text
+"No matching translations"
+
+[C0421] line 135 | LibraryField | Input placeholder | placeholderText
+"Or paste a GitHub / raw XML link from this repository…"
+
+[C0422] line 143 | Text | Visible label / information | text
+dialog.library.busy || dialog.library.status !== "Library ready" ? dialog.library.status :
+
+[C0423] line 162 | StudioButton | Action / toggle label | text
+"Close"
+
+[C0424] line 169 | StudioButton | Action / toggle label | text
+dialog.library.busy ? "Importing…" : "Download & import"
+
+[C0425] line 181 | FileDialog | Dialog / data title | title
+"Import Bible JSON or XML"
+
+[C0426] line 182 | FileDialog | Options / dynamic catalog | nameFilters
+["Bible translations (*.json *.xml)", "Bible XML (*.xml)",
+            "Selah Bible packages (*.json)"]
+
+
+Libraries — qml/libraries/BibleImportProgress.qml
+Static path from Main
+[C0427] line 21 | Text | Visible label / information | text
+progress.downloading ? (progress.library.bibleDownloadedBytes > 0
+                                          ? "Downloading Bible…" : "Connecting to GitHub…") :
+
+[C0428] line 31 | Text | Visible label / information | text
+!progress.downloading ? "" : (progress.library.bibleDownloadedBytes
+                                                / 1048576).toFixed(1) + (
+                                              progress.library.bibleDownloadTotal > 0 ? " / " + (
+                                                                                            progress.library.bibleDownloadTotal
+                                                                                            / 1048576).toFixed(
+                                                                                            1) + " MB · "
+                                                                                        + Math.floor(
+                                                                                            progress.fraction
+                                                                                            * 100) + "%" :
+                                                                                        " MB")
+
+
+Libraries — qml/libraries/BibleLibraryPanel.qml
+Static path from Main
+[C0429] line 35 | Popup | Dialog / data title | title
+"None · single Bible"
+
+[C0430] line 401 | Text | Visible label / information | text
+panel.liveMode ? "Scripture" : "Bible"
+
+[C0431] line 409 | Text | Visible label / information | text
+panel.liveMode
+                          ? "Arrow keys browse verses. Only Present changes the live slide." :
+
+[C0432] line 422 | LibraryButton | Action / toggle label | text
+panel.library.busy ? (panel.library.bibleImportPhase === "downloading"
+                                            ? "Downloading…" : "Importing…") : "Import translation"
+
+[C0433] line 431 | LibraryButton | Action / toggle label | text
+"Close"
+
+[C0434] line 463 | LibraryCombo | Options / dynamic catalog | model
+panel.versions
+
+[C0435] line 465 | LibraryCombo | Accessibility | Accessible.name
+"Bible translation"
+
+[C0436] line 492 | LibraryCaption | Visible label / information | text
+"Second Bible (optional)"
+
+[C0437] line 500 | LibraryCombo | Options / dynamic catalog | model
+panel.secondaryVersions
+
+[C0438] line 502 | LibraryCombo | Accessibility | Accessible.name
+"Second Bible translation"
+
+[C0439] line 515 | LibraryCombo | Options / dynamic catalog | model
+panel.bookList
+
+[C0440] line 517 | LibraryCombo | Accessibility | Accessible.name
+"Bible book"
+
+[C0441] line 530 | LibraryCaption | Visible label / information | text
+"Chapters · " + panel.chapterList.length
+
+[C0442] line 557 | LibraryCaption | Visible label / information | text
+"Verses · " + panel.chapterVerses.length
+
+[C0443] line 596 | LibraryField | Input placeholder | placeholderText
+"Find a passage or search this translation…"
+
+[C0444] line 607 | Repeater | Options / dynamic catalog | model
+panel.referenceChoices
+
+[C0445] line 612 | LibraryButton | Action / toggle label | text
+modelData.name + " · " + modelData.query
+
+[C0446] line 623 | Text | Visible label / information | text
+panel.searchMode ? panel.verses.length + " search results" : (
+                                                     panel.book.name || "") + " " + (
+                                                     panel.chapter.chapter || 1) + " · "
+                                                 + panel.verses.length + " verses"
+
+[C0447] line 634 | LibraryButton | Action / toggle label | text
+"Clear search"
+
+[C0448] line 643 | LibraryButton | Action / toggle label | text
+panel.selected.length ? "Clear selection (" + panel.selected.length
+                                                      + ")" : panel.searchMode ? "Select results" :
+
+[C0449] line 659 | LibraryCaption | Visible label / information | text
+panel.outputs ? "Live: " + (panel.outputs.liveTitle || "No slide") + (
+                                              panel.outputs.audienceEnabled ? " · Audience on" :
+                                                                              " · Audience off") :
+
+[C0450] line 667 | LibraryCaption | Visible label / information | text
+"PREVIEW · Double-click a verse to present"
+
+[C0451] line 702 | ListView | Options / dynamic catalog | model
+panel.verses
+
+[C0452] line 752 | Text | Visible label / information | text
+(verseItem.chosen ? "Selected · " : "")
+                                      + verseItem.modelData.reference
+
+[C0453] line 765 | Text | Visible label / information | text
+verseItem.modelData.text
+
+[C0454] line 774 | Text | Visible label / information | text
+verseItem.secondaryVerse.abbreviation || (
+                                          panel.secondaryVersions[secondaryPicker.currentIndex]
+                                          || {}).title || "Second Bible"
+
+[C0455] line 785 | Text | Visible label / information | text
+verseItem.secondaryVerse.text
+                                      || "This reference is missing in the second Bible."
+
+[C0456] line 822 | Text | Visible label / information | text
+"No matching verses. Try another passage or phrase."
+
+[C0457] line 836 | Text | Visible label / information | text
+"Layout"
+
+[C0458] line 869 | Text | Visible label / information | text
+panel.version.title || ""
+
+[C0459] line 878 | Text | Visible label / information | text
+(panel.version.copyright || "") + " · " + (panel.version.license || "")
+
+[C0460] line 886 | Text | Visible label / information | text
+panel.message || panel.pairingError || panel.library.status
+
+[C0461] line 895 | LibraryButton | Action / toggle label | text
+"Source"
+
+[C0462] line 903 | Text | Visible label / information | text
+"Lines / slide"
+
+[C0463] line 928 | LibraryButton | Action / toggle label | text
+panel.selected.length ? "Add " + panel.selected.length + " verses" :
+
+[C0464] line 943 | LibraryButton | Action / toggle label | text
+"Present previous"
+
+[C0465] line 945 | LibraryButton | Tooltip | hint
+"Present previous verse or slide"
+
+[C0466] line 952 | LibraryButton | Action / toggle label | text
+"Present next"
+
+[C0467] line 954 | LibraryButton | Tooltip | hint
+"Present next verse or the next slide of a split passage"
+
+[C0468] line 963 | LibraryCaption | Visible label / information | text
+panel.message || panel.pairingError || (panel.sessionController
+                                                              ? panel.sessionController.status : "")
+
+[C0469] line 968 | LibraryButton | Action / toggle label | text
+"Resume program"
+
+[C0470] line 976 | LibraryButton | Action / toggle label | text
+panel.selected.length > 1 ? "Present passage" : "Present verse"
+
+
+Libraries — qml/libraries/CustomSlidesPanel.qml
+Static path from Main
+[C0471] line 58 | Text | Visible label / information | text
+"Presentations"
+
+[C0472] line 65 | Text | Visible label / information | text
+"Your saved presentations. Open in Design or add a copy to a program."
+
+[C0473] line 77 | LibraryButton | Action / toggle label | text
+"New presentation"
+
+[C0474] line 89 | LibraryField | Input placeholder | placeholderText
+"Search presentations…"
+
+[C0475] line 99 | GridView | Options / dynamic catalog | model
+panel.results
+
+[C0476] line 148 | Text | Visible label / information | text
+card.modelData.title
+
+[C0477] line 159 | Text | Visible label / information | text
+card.modelData.slides.length + " slides"
+
+[C0478] line 169 | LibraryButton | Action / toggle label | text
+"Edit"
+
+[C0479] line 191 | Text | Visible label / information | text
+search.text ? "No matching presentations" :
+
+[C0480] line 200 | Text | Visible label / information | text
+panel.message || panel.library.status
+
+
+Libraries — qml/libraries/MediaLibraryPanel.qml
+Static path from Main
+[C0481] line 92 | Text | Visible label / information | text
+"Media library"
+
+[C0482] line 100 | Text | Visible label / information | text
+"Import once. Reuse across presentations."
+
+[C0483] line 111 | LibraryButton | Action / toggle label | text
+panel.document.importing ? "Importing…" : "Import media"
+
+[C0484] line 119 | LibraryButton | Action / toggle label | text
+"Close"
+
+[C0485] line 135 | LibraryField | Input placeholder | placeholderText
+"Search names or tags…"
+
+[C0486] line 147 | LibraryTabs | Options / dynamic catalog | options
+[
+                    {
+                        text: "All",
+                        value: "all"
+                    },
+                    {
+                        text: "Images",
+                        value: "image"
+                    },
+                    {
+                        text: "Videos",
+                        value: "video"
+                    },
+                    {
+                        text: "Audio",
+                        value: "audio"
+                    }
+                ]
+
+[C0487] line 149 | LibraryTabs | Label / binding | text
+"All",
+
+[C0488] line 153 | LibraryTabs | Label / binding | text
+"Images",
+
+[C0489] line 157 | LibraryTabs | Label / binding | text
+"Videos",
+
+[C0490] line 161 | LibraryTabs | Label / binding | text
+"Audio",
+
+[C0491] line 174 | Text | Visible label / information | text
+panel.message || panel.library.error
+
+[C0492] line 200 | Repeater | Options / dynamic catalog | model
+panel.filteredAssets
+
+[C0493] line 269 | Text | Visible label / information | text
+!asset.modelData.available ? "Missing" :
+                                                                           asset.modelData.kind
+                                                                           === "video" ? "Video" :
+                                                                                         asset.modelData.kind
+                                                                                         === "audio"
+                                                                                         ? "Audio" :
+
+[C0494] line 284 | Text | Visible label / information | text
+asset.modelData.name
+
+[C0495] line 296 | Text | Visible label / information | text
+(asset.modelData.bytes / 1048576).toFixed(1) + " MB"
+
+[C0496] line 303 | LibraryButton | Action / toggle label | text
+(asset.modelData.tags || []).length ? "Edit tags" :
+
+[C0497] line 315 | LibraryButton | Action / toggle label | text
+"Add to slide"
+
+[C0498] line 328 | Repeater | Options / dynamic catalog | model
+asset.modelData.tags || []
+
+[C0499] line 333 | LibraryButton | Action / toggle label | text
+modelData
+
+[C0500] line 336 | LibraryButton | Tooltip | hint
+"Show media tagged " + modelData
+
+[C0501] line 362 | LibraryEmptyState | Dialog / data title | title
+search.text.length ? "No matching media" : "Your media starts here"
+
+[C0502] line 363 | LibraryEmptyState | Label / binding | description
+search.text.length ? "Try another name or change the media filter." :
+
+[C0503] line 371 | Text | Visible label / information | text
+panel.library.assets.length + " assets · Stored on this computer"
+
+
+Libraries — qml/libraries/MediaPreviewDialog.qml
+Static path from Main
+[C0504] line 54 | Text | Visible label / information | text
+viewer.asset.name || "Media preview"
+
+[C0505] line 63 | Text | Visible label / information | text
+viewer.audio ? "Original audio · press Play, then Unmute to listen" :
+                                         viewer.video ? "Original video" : original.status
+                                                        === Image.Ready ? original.sourceSize.width
+                                                                          + " × " + original.sourceSize.height
+                                                                          + " · Original image" :
+
+[C0506] line 77 | LibraryButton | Action / toggle label | text
+viewer.nativeSize ? "Fit to window" : "100%"
+
+[C0507] line 84 | LibraryButton | Action / toggle label | text
+"Close"
+
+[C0508] line 152 | Text | Visible label / information | text
+viewer.asset.name || "Audio"
+
+[C0509] line 169 | Text | Visible label / information | text
+viewer.playable ? player.errorString :
+
+[C0510] line 184 | LibraryButton | Action / toggle label | text
+player.playbackState === MediaPlayer.PlayingState ? "Pause" : "Play"
+
+[C0511] line 202 | Text | Visible label / information | text
+Math.floor(player.position / 60000) + ":" + Math.floor(player.position / 1000
+                                                                             % 60).toString(
+                          ).padStart(2, "0") + " / " + Math.floor(player.duration / 60000) + ":"
+                      + Math.floor(player.duration / 1000 % 60).toString().padStart(2, "0")
+
+[C0512] line 211 | LibraryButton | Action / toggle label | text
+sound.muted ? "Unmute" : "Mute"
+
+
+Libraries — qml/libraries/MediaTagFilter.qml
+Static path from Main
+[C0513] line 18 | LibraryCombo | Options / dynamic catalog | model
+[
+        {
+            text: "All tags",
+            value: ""
+        },
+        {
+            text: "Untagged",
+            value: "untagged"
+        }
+    ].concat(library.tags.map(tag => ({
+        text: tag,
+        value: "tag:" + tag
+    })))
+
+[C0514] line 20 | LibraryCombo | Label / binding | text
+"All tags",
+
+[C0515] line 24 | LibraryCombo | Label / binding | text
+"Untagged",
+
+[C0516] line 28 | LibraryCombo | Label / binding | text
+tag,
+
+[C0517] line 34 | LibraryCombo | Accessibility | Accessible.name
+"Filter media by tag"
+
+
+Libraries — qml/libraries/MediaTagsDialog.qml
+Static path from Main
+[C0518] line 51 | Text | Visible label / information | text
+"Organise media"
+
+[C0519] line 57 | LibraryCaption | Visible label / information | text
+dialog.asset.name || "Media"
+
+[C0520] line 72 | LibraryCaption | Visible label / information | text
+dialog.error || "Use tags such as Worship, Nature, Dark or Christmas."
+
+[C0521] line 81 | LibraryButton | Action / toggle label | text
+"Cancel"
+
+[C0522] line 88 | LibraryButton | Action / toggle label | text
+"Save tags"
+
+
+Libraries — qml/libraries/QuickSongDialog.qml
+Static path from Main
+[C0523] line 28 | Dialog | Dialog / data title | title
+"Quick Song"
+
+[C0524] line 46 | LibraryCaption | Visible label / information | text
+"Name"
+
+[C0525] line 54 | LibraryField | Input placeholder | placeholderText
+"Song name"
+
+[C0526] line 55 | LibraryField | Accessibility | Accessible.name
+"Quick Song name"
+
+[C0527] line 59 | LibraryCaption | Visible label / information | text
+"Lyrics"
+
+[C0528] line 72 | LibraryTextArea | Input placeholder | placeholderText
+"Paste or type the song lyrics…"
+
+[C0529] line 73 | LibraryTextArea | Accessibility | Accessible.name
+"Quick Song lyrics"
+
+[C0530] line 78 | LibraryCaption | Visible label / information | text
+"Leave a blank line to start a new section."
+
+[C0531] line 92 | Text | Visible label / information | text
+dialog.errorMessage
+
+[C0532] line 106 | LibraryButton | Action / toggle label | text
+"Cancel"
+
+[C0533] line 113 | LibraryButton | Action / toggle label | text
+"Save song"
+
+
+Libraries — qml/libraries/SavePresentationDialog.qml
+Static path from Main
+[C0534] line 37 | Dialog | Dialog / data title | title
+createBlank ? "New custom presentation" : "Save custom presentation"
+
+[C0535] line 56 | LibraryField | Input placeholder | placeholderText
+"Presentation name"
+
+[C0536] line 63 | Text | Visible label / information | text
+dialog.host.presentations.status
+
+[C0537] line 75 | LibraryButton | Action / toggle label | text
+"Cancel"
+
+[C0538] line 81 | LibraryButton | Action / toggle label | text
+"Save a copy"
+
+[C0539] line 88 | LibraryButton | Action / toggle label | text
+dialog.createBlank ? "Create & edit" : "Save"
+
+
+Libraries — qml/libraries/ScriptureNumberGrid.qml
+Static path from Main
+[C0540] line 27 | Repeater | Options / dynamic catalog | model
+grid.numbers
+
+[C0541] line 37 | LibraryButton | Action / toggle label | text
+modelData
+
+[C0542] line 38 | LibraryButton | Tooltip | hint
+grid.accessiblePrefix + " " + modelData
+
+
+Libraries — qml/libraries/SongLanguageCombo.qml
+Static path from Main
+[C0543] line 18 | LibraryCombo | Options / dynamic catalog | model
+{
+        let names = [];
+        for (const name of recent.concat(languages, value ? [value] : []))
+            if (name && !names.includes(name))
+                names.push(name);
+        let rows = names.map(name => ({
+            label: name,
+            value: name
+        }));
+        return optional ? [
+                              {
+                                  label: "None (single language)",
+                                  value: ""
+                              }
+                          ].concat(rows) : rows;
+    }
+
+[C0544] line 24 | LibraryCombo | Label / binding | label
+name,
+
+[C0545] line 29 | LibraryCombo | Label / binding | label
+"None (single language)",
+
+[C0546] line 37 | LibraryCombo | Accessibility | Accessible.name
+optional ? "Second language (optional)" : "Primary language"
+
+
+Libraries — qml/libraries/SongLibraryPanel.qml
+Static path from Main
+[C0547] line 21 | Popup | Label / binding | text
+"All tags",
+
+[C0548] line 25 | Popup | Label / binding | text
+tag,
+
+[C0549] line 168 | Popup | Dialog / data title | title
+"",
+
+[C0550] line 174 | Popup | Label / binding | label
+"Verse 1",
+
+[C0551] line 194 | Popup | Label / binding | label
+(kind === "v" ? "Verse " : "Chorus ") + count,
+
+[C0552] line 282 | FileDialog | Dialog / data title | title
+"Import song or ChordPro"
+
+[C0553] line 283 | FileDialog | Options / dynamic catalog | nameFilters
+["Songs (*.json *.cho *.chopro *.chordpro *.pro)"]
+
+[C0554] line 295 | FileDialog | Dialog / data title | title
+"Export song"
+
+[C0555] line 298 | FileDialog | Options / dynamic catalog | nameFilters
+["Selah songs (*.json)"]
+
+[C0556] line 309 | Dialog | Dialog / data title | title
+"New arrangement"
+
+[C0557] line 313 | Dialog | Options / dynamic catalog | standardButtons
+Dialog.Ok | Dialog.Cancel
+
+[C0558] line 323 | LibraryField | Input placeholder | placeholderText
+"Name, e.g. Sunday or acoustic"
+
+[C0559] line 354 | Text | Visible label / information | text
+"Songs"
+
+[C0560] line 362 | Text | Visible label / information | text
+"Your lyrics. Every language. Ready for worship."
+
+[C0561] line 373 | LibraryButton | Action / toggle label | text
+"Import song"
+
+[C0562] line 379 | LibraryButton | Action / toggle label | text
+"Close"
+
+[C0563] line 404 | LibraryField | Input placeholder | placeholderText
+"Search title, lyrics or tags…"
+
+[C0564] line 410 | LibraryButton | Action / toggle label | text
+"New song"
+
+[C0565] line 419 | LibraryButton | Action / toggle label | text
+"Quick Song"
+
+[C0566] line 431 | LibraryCombo | Options / dynamic catalog | model
+panel.tagOptions
+
+[C0567] line 436 | LibraryCombo | Accessibility | Accessible.name
+"Filter songs by tag"
+
+[C0568] line 449 | ListView | Options / dynamic catalog | model
+panel.results
+
+[C0569] line 458 | ItemDelegate | Accessibility | Accessible.name
+songItem.modelData.title
+
+[C0570] line 481 | Text | Visible label / information | text
+songItem.modelData.title
+
+[C0571] line 490 | Text | Visible label / information | text
+[songItem.modelData.primaryLanguage,
+                                    songItem.modelData.secondaryLanguage].filter(Boolean).join(
+                                    " · ")
+
+[C0572] line 500 | Text | Visible label / information | text
+panel.library.parseSongTags(songItem.modelData.tags
+                                                                  || "").join(" · ")
+
+[C0573] line 518 | Text | Visible label / information | text
+search.text || panel.selectedTag ? "No matching songs" :
+
+[C0574] line 529 | Text | Visible label / information | text
+panel.results.length + " songs · On this computer"
+
+[C0575] line 577 | LibraryField | Input placeholder | placeholderText
+"Song title"
+
+[C0576] line 578 | LibraryField | Accessibility | Accessible.name
+"Song title"
+
+[C0577] line 585 | LibraryCaption | Visible label / information | text
+panel.dirty ? "Unsaved changes" : panel.draft.id
+                                                        ? "Saved" : "New song"
+
+[C0578] line 591 | LibraryButton | Action / toggle label | text
+"Save song"
+
+[C0579] line 609 | LibraryCaption | Visible label / information | text
+"Primary language"
+
+[C0580] line 629 | LibraryCaption | Visible label / information | text
+"Translation language"
+
+[C0581] line 663 | LibraryButton | Action / toggle label | text
+panel.detailsOpen ? "Hide details" : "More details"
+
+[C0582] line 666 | LibraryButton | Tooltip | hint
+"Show or hide credits and section details"
+
+[C0583] line 678 | LibraryCaption | Visible label / information | text
+"Credits & copyright"
+
+[C0584] line 685 | LibraryField | Input placeholder | placeholderText
+"Author / copyright / licence"
+
+[C0585] line 686 | LibraryField | Accessibility | Accessible.name
+"Credits and copyright"
+
+[C0586] line 699 | LibraryCaption | Visible label / information | text
+"Sections & lyrics"
+
+[C0587] line 704 | LibraryButton | Action / toggle label | text
+"Verse"
+
+[C0588] line 711 | LibraryButton | Action / toggle label | text
+"Chorus"
+
+[C0589] line 724 | LibraryButton | Action / toggle label | text
+"Chords & cues"
+
+[C0590] line 733 | LibraryField | Input placeholder | placeholderText
+"Song key"
+
+[C0591] line 734 | LibraryField | Label / binding | text
+panel.draft.songKey || ""
+
+[C0592] line 768 | Text | Visible label / information | text
+"All sections are shown above. Leave a blank line to start a new slide."
+
+[C0593] line 793 | LibraryCombo | Options / dynamic catalog | model
+panel.arrangements
+
+[C0594] line 802 | LibraryButton | Action / toggle label | text
+"New order"
+
+[C0595] line 823 | Text | Visible label / information | text
+"Layout"
+
+[C0596] line 848 | Text | Visible label / information | text
+panel.message
+
+[C0597] line 855 | LibraryButton | Action / toggle label | text
+"Export"
+
+[C0598] line 863 | Text | Visible label / information | text
+"Lines / slide"
+
+[C0599] line 890 | LibraryButton | Action / toggle label | text
+"Add slides"
+
+
+Libraries — qml/libraries/SongOrderEditor.qml
+Static path from Main
+[C0600] line 36 | LibraryCaption | Visible label / information | text
+"Song order"
+
+[C0601] line 44 | LibraryCombo | Options / dynamic catalog | model
+editor.sections
+
+[C0602] line 48 | LibraryCombo | Accessibility | Accessible.name
+"Add a section to the song order"
+
+[C0603] line 63 | Repeater | Options / dynamic catalog | model
+editor.order
+
+[C0604] line 74 | LibraryButton | Action / toggle label | text
+(index + 1) + " · " + (editor.sections[sectionIndex]?.label || modelData)
+
+[C0605] line 75 | LibraryButton | Tooltip | hint
+text + " — edit, move, or remove"
+
+[C0606] line 94 | LibraryButton | Action / toggle label | text
+"Edit lyrics"
+
+[C0607] line 105 | LibraryButton | Action / toggle label | text
+"Move earlier"
+
+[C0608] line 117 | LibraryButton | Action / toggle label | text
+"Move later"
+
+[C0609] line 129 | LibraryButton | Action / toggle label | text
+"Remove from order"
+
+[C0610] line 146 | Text | Visible label / information | text
+"Add sections in the order you want to sing them."
+
+
+Libraries — qml/libraries/SongSectionsEditor.qml
+Static path from Main
+[C0611] line 80 | Repeater | Options / dynamic catalog | model
+cards
+
+[C0612] line 115 | Text | Visible label / information | text
+card.payload.label
+
+[C0613] line 125 | LibraryField | Label / binding | text
+card.payload.label
+
+[C0614] line 126 | LibraryField | Input placeholder | placeholderText
+"Section name"
+
+[C0615] line 134 | LibraryField | Input placeholder | placeholderText
+"Stage cue, e.g. Repeat chorus / Instrumental"
+
+[C0616] line 135 | LibraryField | Label / binding | text
+card.payload.stageCue || ""
+
+[C0617] line 143 | Text | Visible label / information | text
+"Add chords before words: [C]Amazing [G]grace"
+
+[C0618] line 170 | Text | Visible label / information | text
+editor.primaryLanguage
+
+[C0619] line 183 | LibraryTextArea | Label / binding | text
+card.payload.primary || ""
+
+[C0620] line 184 | LibraryTextArea | Input placeholder | placeholderText
+"Write the lyrics for "
+                                             + card.payload.label.toLowerCase() + "…"
+
+[C0621] line 205 | Text | Visible label / information | text
+editor.secondaryLanguage || "Translation"
+
+[C0622] line 218 | LibraryTextArea | Label / binding | text
+card.payload.secondary || ""
+
+[C0623] line 219 | LibraryTextArea | Input placeholder | placeholderText
+"Matching translation…"
+
+
+Libraries — qml/libraries/SongTagEditor.qml
+Static path from Main
+[C0624] line 45 | LibraryCaption | Visible label / information | text
+"Tags"
+
+[C0625] line 51 | Repeater | Options / dynamic catalog | model
+editor.tags
+
+[C0626] line 60 | LibraryButton | Action / toggle label | text
+modelData + "  ×"
+
+[C0627] line 61 | LibraryButton | Tooltip | hint
+"Remove tag " + modelData
+
+[C0628] line 69 | Text | Visible label / information | text
+chip.text
+
+[C0629] line 90 | LibraryField | Input placeholder | placeholderText
+"Add a tag…"
+
+[C0630] line 91 | LibraryField | Accessibility | Accessible.name
+editor.accessibleLabel
+
+[C0631] line 101 | LibraryButton | Tooltip | hint
+"Add tag"
+
+[C0632] line 114 | Repeater | Options / dynamic catalog | model
+editor.suggestions
+
+[C0633] line 119 | LibraryButton | Action / toggle label | text
+modelData
+
+[C0634] line 122 | LibraryButton | Tooltip | hint
+"Use tag " + modelData
+
+
+Luma — qml/ai/AiAssistantDialog.qml
+Static path from Main
+[C0001] line 30 | Dialog | Dialog / data title | title
+"Luma"
+
+[C0002] line 38 | Dialog | Options / dynamic catalog | standardButtons
+Dialog.Close
+
+[C0003] line 56 | Text | Visible label / information | text
+"Find content with Luma"
+
+[C0004] line 63 | LibraryCaption | Visible label / information | text
+"Runs on this computer · Review suggestions before searching your library"
+
+[C0005] line 71 | LibraryButton | Action / toggle label | text
+dialog.controller.enabled ? "Luma on" : "Enable Luma"
+
+[C0006] line 89 | LibraryButton | Tooltip | hint
+"Luma setup · local AI model"
+
+[C0007] line 101 | LibraryCaption | Visible label / information | text
+dialog.controller.configured
+                      ? "Local model ready. Download again to verify or repair it, or choose local files." :
+
+[C0008] line 109 | LibraryCaption | Visible label / information | text
+dialog.installer.status
+
+[C0009] line 128 | LibraryButton | Action / toggle label | text
+dialog.installer.busy ? "Cancel download" : "Download Luma"
+
+[C0010] line 139 | LibraryCaption | Visible label / information | text
+"Downloads from Cactus Compute on Hugging Face. Files are verified before use. Luma stays off until you enable it."
+
+[C0011] line 145 | LibraryCaption | Visible label / information | text
+(dialog.installer.received / 1048576).toFixed(1) + " / " + (
+                          dialog.installer.total / 1048576).toFixed(1) + " MB"
+
+[C0012] line 150 | LibraryButton | Action / toggle label | text
+dialog.localFilesOpen ? "Hide local file setup" : "Use local files…"
+
+[C0013] line 162 | LibraryButton | Action / toggle label | text
+"Choose runtime…"
+
+[C0014] line 169 | LibraryCaption | Visible label / information | text
+dialog.chosenRuntime.toString() || dialog.controller.runtimePath
+                          || "No runtime selected"
+
+[C0015] line 181 | LibraryButton | Action / toggle label | text
+"Choose model…"
+
+[C0016] line 188 | LibraryCaption | Visible label / information | text
+dialog.chosenModel.toString() || dialog.controller.modelPath
+                          || "No model selected"
+
+[C0017] line 195 | LibraryButton | Action / toggle label | text
+"Use files"
+
+[C0018] line 212 | LibraryTabs | Options / dynamic catalog | options
+[
+                {
+                    text: "Songs",
+                    value: "songs"
+                },
+                {
+                    text: "Bible",
+                    value: "scripture"
+                }
+            ]
+
+[C0019] line 214 | LibraryTabs | Label / binding | text
+"Songs",
+
+[C0020] line 218 | LibraryTabs | Label / binding | text
+"Bible",
+
+[C0021] line 236 | LibraryCaption | Visible label / information | text
+"Search Bible"
+
+[C0022] line 244 | LibraryCombo | Options / dynamic catalog | model
+dialog.content.translations
+
+[C0023] line 259 | LibraryField | Input placeholder | placeholderText
+dialog.searchScope === "songs" ? "Find songs about grace" :
+
+[C0024] line 272 | LibraryButton | Action / toggle label | text
+dialog.controller.busy ? "Thinking…" : "Suggest searches"
+
+[C0025] line 284 | LibraryButton | Action / toggle label | text
+"Cancel"
+
+[C0026] line 292 | LibraryCaption | Visible label / information | text
+dialog.controller.status
+
+[C0027] line 303 | Repeater | Options / dynamic catalog | model
+dialog.controller.proposals
+
+[C0028] line 322 | Text | Visible label / information | text
+(proposal.modelData.name === "search_songs" ? "Songs" :
+                                                                            dialog.bibleName(
+                                                                                proposal.modelData.arguments.translation_id))
+                              + " · " + proposal.modelData.arguments.query + (
+                                  proposal.modelData.originalQuery ? "\nSpelling suggestion for: "
+                                                                     + proposal.modelData.originalQuery :
+                                                                     "") + (proposal.modelData.confidence
+                                                                            < 0.7 ? "\nCheck this suggestion carefully." :
+                                                                                    "")
+
+[C0029] line 341 | LibraryButton | Action / toggle label | text
+"Search library"
+
+[C0030] line 357 | ListView | Options / dynamic catalog | model
+dialog.rows
+
+[C0031] line 382 | Text | Visible label / information | text
+result.modelData.item.title || ((result.modelData.item.reference
+                                                               || "Scripture") + " · " + (
+                                                                  result.modelData.item.abbreviation
+                                                                  || ""))
+
+[C0032] line 395 | LibraryCaption | Visible label / information | text
+result.modelData.item.text || result.modelData.item.primaryLanguage
+                              || ""
+
+[C0033] line 413 | FileDialog | Dialog / data title | title
+"Choose Cactus runtime"
+
+[C0034] line 421 | FileDialog | Dialog / data title | title
+"Choose Needle model"
+
+[C0035] line 422 | FileDialog | Options / dynamic catalog | nameFilters
+["Cactus models (*.cact)"]
+
+
+Outputs / cues / stage — qml/outputs/NdiPanel.qml
+Static path from Main
+[C0678] line 42 | FileDialog | Dialog / data title | title
+"Choose the installed NDI runtime library"
+
+[C0679] line 55 | Text | Visible label / information | text
+"NDI broadcast prototype"
+
+[C0680] line 62 | StudioButton | Action / toggle label | text
+"Close"
+
+[C0681] line 70 | Text | Visible label / information | text
+"Full slides or transparent overlays from the live presentation."
+
+[C0682] line 78 | Text | Visible label / information | text
+"Transparent canvas keeps text, images, videos, and graphics visible. Uncovered areas stay transparent; full-canvas media still covers the canvas."
+
+[C0683] line 93 | TextField | Label / binding | text
+"Selah Broadcast"
+
+[C0684] line 94 | TextField | Input placeholder | placeholderText
+"NDI source name"
+
+[C0685] line 115 | Choice | Options / dynamic catalog | model
+["1280 × 720", "1920 × 1080"]
+
+[C0686] line 122 | Choice | Options / dynamic catalog | model
+["30 fps", "60 fps"]
+
+[C0687] line 129 | Choice | Options / dynamic catalog | model
+["Full slide", "Transparent canvas"]
+
+[C0688] line 137 | Text | Visible label / information | text
+panel.sender.runtimePath || "NDI runtime not installed"
+
+[C0689] line 145 | StudioButton | Action / toggle label | text
+"Locate runtime"
+
+[C0690] line 153 | Text | Visible label / information | text
+panel.sender.sdkEnabled ? "SDK support enabled in this build" :
+
+[C0691] line 165 | StudioButton | Action / toggle label | text
+"Start NDI"
+
+[C0692] line 173 | StudioButton | Action / toggle label | text
+"Test capture"
+
+[C0693] line 180 | StudioButton | Action / toggle label | text
+"Stop"
+
+[C0694] line 187 | StudioButton | Action / toggle label | text
+panel.sender.blackout ? "Restore" : "Blackout"
+
+[C0695] line 202 | Text | Visible label / information | text
+panel.sender.status
+
+[C0696] line 216 | Text | Visible label / information | text
+"Captured frames"
+
+[C0697] line 222 | Text | Visible label / information | text
+panel.sender.framesCaptured
+
+[C0698] line 228 | Text | Visible label / information | text
+panel.sender.diagnostic ? "Processed locally" : "Sent to NDI SDK"
+
+[C0699] line 234 | Text | Visible label / information | text
+panel.sender.framesProcessed
+
+[C0700] line 240 | Text | Visible label / information | text
+"Capture rate / render time"
+
+[C0701] line 246 | Text | Visible label / information | text
+panel.sender.captureFps.toFixed(1) + " fps  /  "
+                      + panel.sender.averageRenderMs.toFixed(1) + " ms"
+
+[C0702] line 253 | Text | Visible label / information | text
+"Late capture / queue drops"
+
+[C0703] line 259 | Text | Visible label / information | text
+panel.sender.lateCaptureFrames + "  /  " + panel.sender.droppedFrames
+
+[C0704] line 265 | Text | Visible label / information | text
+"NDI receivers"
+
+[C0705] line 271 | Text | Visible label / information | text
+panel.sender.connections
+
+[C0706] line 277 | Text | Visible label / information | text
+"Graphics backend"
+
+[C0707] line 283 | Text | Visible label / information | text
+panel.sender.backendName || "Not started"
+
+[C0708] line 294 | Text | Visible label / information | text
+"Video only in this prototype. NDI audio and receiver validation are pending."
+
+[C0709] line 302 | Text | Visible label / information | text
+"<a href='https://ndi.video/'>NDI®</a> · <a href='https://ndi.video/for-developers/ndi-sdk/download/'>Official SDK / runtime setup</a>"
+
+[C0710] line 328 | Text | Visible label / information | text
+choice.displayText
+
+
+Outputs / cues / stage — qml/outputs/OutputControls.qml
+Static path from Main
+[C0711] line 35 | Repeater | Options / dynamic catalog | model
+[
+                        {
+                            key: "displays",
+                            label: "Displays"
+                        },
+                        {
+                            key: "speaker",
+                            label: "Speaker tools"
+                        }
+                    ]
+
+[C0712] line 38 | Repeater | Label / binding | label
+"Displays"
+
+[C0713] line 42 | Repeater | Label / binding | label
+"Speaker tools"
+
+[C0714] line 50 | LibraryButton | Action / toggle label | text
+modelData.label
+
+[C0715] line 87 | LibraryCaption | Visible label / information | text
+"Connections"
+
+[C0716] line 105 | Text | Visible label / information | text
+"NDI output"
+
+[C0717] line 112 | Text | Visible label / information | text
+"Video over the local network"
+
+[C0718] line 123 | LibraryButton | Action / toggle label | text
+"Configure"
+
+[C0719] line 143 | Text | Visible label / information | text
+"Remote control"
+
+[C0720] line 150 | Text | Visible label / information | text
+"Control from a phone or tablet"
+
+[C0721] line 161 | LibraryButton | Action / toggle label | text
+"Open"
+
+[C0722] line 177 | Text | Visible label / information | text
+controls.controller.status
+
+
+Outputs / cues / stage — qml/outputs/OutputDisplayCard.qml
+Static path from Main
+[C0723] line 33 | Text | Visible label / information | text
+card.role === "audience" ? "Audience" : "Stage / speaker"
+
+[C0724] line 52 | Text | Visible label / information | text
+!card.active ? "Stopped" : card.black ? "Blackout" : card.fullscreen
+                                                              ? "Fullscreen" : "Preview"
+
+[C0725] line 64 | Text | Visible label / information | text
+card.role === "audience" ? "Slides and media for the congregation" :
+
+[C0726] line 74 | LibraryCaption | Visible label / information | text
+"Fullscreen display"
+
+[C0727] line 82 | LibraryCombo | Options / dynamic catalog | model
+card.controller.displays
+
+[C0728] line 85 | LibraryCombo | Accessibility | Accessible.name
+card.role === "audience" ? "Audience fullscreen display" :
+
+[C0729] line 96 | LibraryCombo | Tooltip | ToolTip.text
+card.selectedDisplay.name || ""
+
+[C0730] line 103 | Text | Visible label / information | text
+displayChoice.currentIndex < 0 ? "No display available" :
+                                               card.selectedDisplay.operator
+                                               ? "Operator screen · use Preview" :
+
+[C0731] line 119 | LibraryButton | Action / toggle label | text
+card.fullscreenHere ? "Stop fullscreen" : card.fullscreen ? "Move fullscreen" :
+
+[C0732] line 126 | LibraryButton | Tooltip | hint
+card.fullscreenHere ? "Stop fullscreen output" : card.selectedDisplay.operator
+                                        ? "Choose an external display for fullscreen" :
+
+[C0733] line 140 | LibraryButton | Action / toggle label | text
+card.previewOpen ? "Close preview" : "Preview"
+
+[C0734] line 145 | LibraryButton | Tooltip | hint
+card.previewOpen ? "Close the windowed preview" :
+
+[C0735] line 158 | LibraryButton | Action / toggle label | text
+card.black ? "Restore" : "Blackout"
+
+[C0736] line 168 | LibraryButton | Action / toggle label | text
+"Stop output"
+
+
+Outputs / cues / stage — qml/outputs/OutputSpeakerControls.qml
+Static path from Main
+[C0737] line 14 | Text | Visible label / information | text
+"Messages and timers are visible only to the speaker."
+
+[C0738] line 22 | Text | Visible label / information | text
+"Stage view"
+
+[C0739] line 27 | LibraryButton | Action / toggle label | text
+"Speaker"
+
+[C0740] line 34 | LibraryButton | Action / toggle label | text
+"Musician"
+
+[C0741] line 46 | Text | Visible label / information | text
+"Speaker notes"
+
+[C0742] line 54 | LibraryButton | Action / toggle label | text
+speaker.controller.stagePreviewOpen ? "Close stage preview" : "Stage preview"
+
+[C0743] line 66 | Text | Visible label / information | text
+speaker.controller.liveNotes || "No notes for this slide"
+
+[C0744] line 76 | Text | Visible label / information | text
+"Speaker message"
+
+[C0745] line 91 | LibraryField | Label / binding | text
+speaker.controller.stageMessage
+
+[C0746] line 92 | LibraryField | Input placeholder | placeholderText
+"Send a message to the speaker…"
+
+[C0747] line 93 | LibraryField | Accessibility | Accessible.name
+"Speaker message"
+
+[C0748] line 100 | LibraryButton | Action / toggle label | text
+"Send"
+
+[C0749] line 107 | LibraryButton | Action / toggle label | text
+"Clear"
+
+[C0750] line 126 | Text | Visible label / information | text
+"Countdown"
+
+[C0751] line 134 | Text | Visible label / information | text
+"Set the speaking time in minutes."
+
+[C0752] line 146 | Text | Visible label / information | text
+speaker.controller.countdown
+
+[C0753] line 161 | LibrarySpinBox | Accessibility | Accessible.name
+"Countdown minutes"
+
+[C0754] line 165 | Text | Visible label / information | text
+"min"
+
+[C0755] line 176 | LibraryButton | Action / toggle label | text
+"Start"
+
+[C0756] line 183 | LibraryButton | Action / toggle label | text
+"Pause"
+
+
+Outputs / cues / stage — qml/outputs/OutputStatusIndicator.qml
+Static path from Main
+[C0757] line 20 | Item | Accessibility | Accessible.name
+statusText
+
+[C0758] line 22 | Item | Tooltip | ToolTip.text
+statusText
+
+
+Outputs / cues / stage — qml/outputs/PresentationOutput.qml
+Static path from Main
+[C0759] line 14 | Window | Dialog / data title | title
+role === "stage" ? "Selah — Stage output" : "Selah — Audience output"
+
+
+Outputs / cues / stage — qml/outputs/ServiceCueActionCard.qml
+No static instantiation path from Main; inspect before counting as visible UI
+[C0760] line 14 | SquircleSurface | Label / binding | label
+actionType,
+
+[C0761] line 42 | Text | Visible label / information | text
+(card.index + 1).toString().padStart(2, "0")
+
+[C0762] line 48 | Text | Visible label / information | text
+card.schema.label
+
+[C0763] line 56 | LibraryButton | Tooltip | hint
+"Move action up"
+
+[C0764] line 64 | LibraryButton | Tooltip | hint
+"Move action down"
+
+[C0765] line 72 | LibraryButton | Tooltip | hint
+"Remove action"
+
+[C0766] line 79 | Repeater | Options / dynamic catalog | model
+card.schema.fields
+
+[C0767] line 86 | RowLayout | Options / dynamic catalog | options
+kind === "item" ? card.controller.serviceItems.map(
+                                                                     row => ({
+                                                                         text: row.title,
+                                                                         value: row.id
+                                                                     })) : (modelData.options
+                || []).map(value => ({
+                    text: value === "default" ? "Standby media" : value,
+                    value: value
+                }))
+
+[C0768] line 88 | RowLayout | Label / binding | text
+row.title,
+
+[C0769] line 92 | RowLayout | Label / binding | text
+value === "default" ? "Standby media" : value,
+
+[C0770] line 99 | Text | Visible label / information | text
+field.modelData.label
+
+[C0771] line 109 | LibraryCombo | Options / dynamic catalog | model
+field.options
+
+[C0772] line 114 | LibraryCombo | Accessibility | Accessible.name
+field.modelData.label
+
+[C0773] line 125 | LibrarySpinBox | Accessibility | Accessible.name
+field.modelData.label
+
+[C0774] line 133 | LibraryField | Label / binding | text
+String(card.payload[field.modelData.key] || "")
+
+[C0775] line 135 | LibraryField | Input placeholder | placeholderText
+field.modelData.label
+
+[C0776] line 136 | LibraryField | Accessibility | Accessible.name
+field.modelData.label
+
+[C0777] line 144 | LibraryButton | Tooltip | hint
+"Choose file"
+
+[C0778] line 153 | Text | Visible label / information | text
+card.actionType === "http"
+                  ? "Runs an HTTP request when this cue is executed. Redirects are not followed." :
+
+
+Outputs / cues / stage — qml/outputs/ServiceCueBar.qml
+No static instantiation path from Main; inspect before counting as visible UI
+[C0779] line 19 | Text | Visible label / information | text
+"Service cues"
+
+[C0780] line 27 | Repeater | Options / dynamic catalog | model
+bar.controller.cues
+
+[C0781] line 33 | LibraryButton | Action / toggle label | text
+modelData.name
+
+[C0782] line 42 | LibraryButton | Action / toggle label | text
+"Cancel cue"
+
+[C0783] line 49 | LibraryButton | Tooltip | hint
+"Configure service cues"
+
+[C0784] line 56 | Text | Visible label / information | text
+bar.controller.status
+
+
+Outputs / cues / stage — qml/outputs/ServiceCueDialog.qml
+No static instantiation path from Main; inspect before counting as visible UI
+[C0785] line 62 | Text | Visible label / information | text
+"Service cues"
+
+[C0786] line 69 | LibraryButton | Action / toggle label | text
+"Close"
+
+[C0787] line 76 | Text | Visible label / information | text
+"Actions run from top to bottom. Test checks the setup without changing live content or sending commands."
+
+[C0788] line 85 | LibraryCombo | Options / dynamic catalog | model
+dialog.controller.cues
+
+[C0789] line 89 | LibraryCombo | Accessibility | Accessible.name
+"Cue to edit"
+
+[C0790] line 95 | LibraryButton | Action / toggle label | text
+"New cue"
+
+[C0791] line 106 | LibraryField | Input placeholder | placeholderText
+"Cue name"
+
+[C0792] line 108 | LibraryField | Accessibility | Accessible.name
+"Cue name"
+
+[C0793] line 125 | Text | Visible label / information | text
+"Add your first action below."
+
+[C0794] line 131 | Repeater | Options / dynamic catalog | model
+actions
+
+[C0795] line 162 | LibraryCombo | Options / dynamic catalog | model
+dialog.controller.actionTypes
+
+[C0796] line 165 | LibraryCombo | Accessibility | Accessible.name
+"Action type to add"
+
+[C0797] line 170 | LibraryButton | Action / toggle label | text
+"Add action"
+
+[C0798] line 182 | Text | Visible label / information | text
+dialog.controller.status
+
+[C0799] line 191 | LibraryButton | Action / toggle label | text
+"Delete cue"
+
+[C0800] line 203 | LibraryButton | Action / toggle label | text
+"Test"
+
+[C0801] line 210 | LibraryButton | Action / toggle label | text
+dialog.controller.running ? "Cancel run" : "Run cue"
+
+[C0802] line 218 | LibraryButton | Action / toggle label | text
+"Save cue"
+
+[C0803] line 246 | FileDialog | Dialog / data title | title
+"Choose cue asset"
+
+
+Outputs / cues / stage — qml/outputs/StageView.qml
+Static path from Main
+[C0804] line 29 | Text | Visible label / information | text
+"STAGE  /  " + (stage.controller.defaultImageShowing ? "STANDBY MEDIA  ·  " : "") + (
+                  stage.controller.liveTitle || "Ready")
+
+[C0805] line 39 | Text | Visible label / information | text
+stage.clock
+
+[C0806] line 62 | Text | Visible label / information | text
+"CURRENT" + (stage.controller.musicianView ? " / " + stage.controller.stageSection + (
+                                                               stage.controller.songKey ? " · Key "
+                                                                                          + stage.controller.songKey :
+                                                                                          "") : "")
+
+[C0807] line 77 | Text | Visible label / information | text
+stage.controller.liveText || "Waiting for live content"
+
+[C0808] line 89 | Text | Visible label / information | text
+"NEXT  /  " + (stage.controller.nextTitle || "End")
+
+[C0809] line 101 | Text | Visible label / information | text
+stage.controller.nextText || "—"
+
+[C0810] line 134 | Text | Visible label / information | text
+"COUNTDOWN"
+
+[C0811] line 143 | Text | Visible label / information | text
+stage.controller.countdown
+
+[C0812] line 160 | Text | Visible label / information | text
+stage.controller.musicianView ? "MUSICIAN CUES" : "SPEAKER NOTES"
+
+[C0813] line 171 | Text | Visible label / information | text
+(stage.controller.musicianView ? stage.controller.stageCue : "")
+              || stage.controller.liveNotes || "No notes for this slide"
+
+[C0814] line 187 | Text | Visible label / information | text
+stage.controller.stageMessage || ""
+
+
+Phone remote — remote/app.js
+Remote page
+[C1333] line 31 | Dynamic remote UI | Label / binding | textContent / title / aria-label
+$('connection').textContent = message;
+
+[C1334] line 47 | Dynamic remote UI | Label / binding | textContent / title / aria-label
+$('speakerText').textContent = ''; $('notes').textContent = ''; $('items').replaceChildren();
+
+[C1335] line 48 | Dynamic remote UI | Label / binding | textContent / title / aria-label
+$('pairError').textContent = message; connection(false, 'Not paired');
+
+[C1336] line 56 | Dynamic remote UI | Label / binding | textContent / title / aria-label
+$('role').textContent = controller ? 'REMOTE CONTROLLER' : 'SPEAKER VIEW · READ ONLY';
+
+[C1337] line 57 | Dynamic remote UI | Label / binding | textContent / title / aria-label
+$('position').textContent = state.count ? `Slide ${state.index + 1} of ${state.count}` : 'Nothing live';
+
+[C1338] line 58 | Dynamic remote UI | Label / binding | textContent / title / aria-label
+$('outputStatus').textContent = [state.audienceEnabled ? 'Audience output on' : 'Audience output stopped', state.blackout ? 'BLACKOUT' : '', state.defaultImageShowing ? 'Default image showing' : '', state.textCleared ? 'Text cleared' : ''].filter(Boolean).join(' · ');
+
+[C1339] line 59 | Dynamic remote UI | Label / binding | textContent / title / aria-label
+$('currentTitle').textContent = state.title; $('nextTitle').textContent = state.nextTitle || 'End of presentation';
+
+[C1340] line 60 | Dynamic remote UI | Label / binding | textContent / title / aria-label
+$('blackout').textContent = state.blackout ? 'Restore audience' : 'Blackout';
+
+[C1341] line 73 | Dynamic remote UI | Label / binding | textContent / title / aria-label
+for (const [id, keyName] of Object.entries({ speakerTitle: 'title', speakerText: 'text', speakerTranslation: 'translation', speakerNextTitle: 'nextTitle', speakerNextText: 'nextText', speakerNextTranslation: 'nextTranslation', countdown: 'countdown' })) $(''+id).textContent = state[keyName] || '';
+
+[C1342] line 74 | Dynamic remote UI | Label / binding | textContent / title / aria-label
+if (state.count === 0) $('speakerText').textContent = 'Waiting for a live presentation';
+
+[C1343] line 75 | Dynamic remote UI | Label / binding | textContent / title / aria-label
+$('notes').textContent = state.notes || 'No notes for this slide.';
+
+[C1344] line 76 | Dynamic remote UI | Label / binding | textContent / title / aria-label
+$('speakerMessage').textContent = state.message; $('speakerMessage').hidden = !state.message;
+
+[C1345] line 91 | Dynamic remote UI | Label / binding | textContent / title / aria-label
+$('programTitle').textContent = deck.title;
+
+[C1346] line 96 | Dynamic remote UI | Label / binding | textContent / title / aria-label
+const button = document.createElement('button'); button.textContent = item.title;
+
+[C1347] line 99 | Dynamic remote UI | Label / binding | textContent / title / aria-label
+const count = document.createElement('span'); count.textContent = `${item.slides.length} slides`;
+
+[C1348] line 104 | Dynamic remote UI | Label / binding | textContent / title / aria-label
+jump.dataset.jump = page.index; jump.textContent = String(page.index + 1); jump.title = page.title;
+
+[C1349] line 105 | Dynamic remote UI | Label / binding | textContent / title / aria-label
+jump.setAttribute('aria-label', `Slide ${page.index + 1}: ${page.title}`);
+
+[C1350] line 122 | Dynamic remote UI | Label / binding | textContent / title / aria-label
+if ($('notice').dataset.offline) { $('notice').textContent = ''; delete $('notice').dataset.offline; }
+
+[C1351] line 127 | Dynamic remote UI | Label / binding | textContent / title / aria-label
+$('notice').textContent = 'Connection lost. Controls are paused while reconnecting.';
+
+[C1352] line 144 | Dynamic remote UI | Label / binding | textContent / title / aria-label
+etag = ''; render(value); $('notice').textContent = '';
+
+[C1353] line 148 | Dynamic remote UI | Label / binding | textContent / title / aria-label
+$('notice').textContent = error.status === 409 ? error.message : 'Command was not confirmed. Check the live state before trying again.';
+
+[C1354] line 157 | Dynamic remote UI | Label / binding | textContent / title / aria-label
+event.preventDefault(); $('connect').disabled = true; $('pairError').textContent = '';
+
+[C1355] line 162 | Dynamic remote UI | Label / binding | textContent / title / aria-label
+} catch (error) { $('pairError').textContent = error.status ? error.message : 'Cannot reach the presentation computer.'; }
+
+[C1356] line 170 | Dynamic remote UI | Label / binding | textContent / title / aria-label
+catch { $('notice').textContent = 'Could not disconnect. Retry when connected, or revoke this device from the desktop.'; }
+
+[C1357] line 172 | Dynamic remote UI | Label / binding | textContent / title / aria-label
+setInterval(() => { $('clock').textContent = new Date(Date.now() + clockOffset).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }); }, 1000);
+
+
+Phone remote — remote/index.html
+Remote page
+[C1299] line 2 | title | Visible label / information | content
+Selah Remote
+
+[C1300] line 4 | a | Visible label / information | content
+◉
+
+[C1301] line 4 | span | Visible label / information | content
+Selah
+
+[C1302] line 4 | span | Visible label / information | content
+Not paired
+
+[C1303] line 6 | div | Visible label / information | content
+LOCAL NETWORK REMOTE
+
+[C1304] line 6 | h1 | Visible label / information | content
+Your service.
+
+[C1305] line 6 | h1 | Visible label / information | content
+Within reach.
+
+[C1306] line 6 | p | Visible label / information | content
+Connect to the same Wi-Fi as the presentation computer. Enter the code shown in Outputs → Remote.
+
+[C1307] line 6 | label | Visible label / information | content
+Device name
+
+[C1308] line 6 | input | Input placeholder | placeholder
+e.g. Worship leader’s phone
+
+[C1309] line 6 | label | Visible label / information | content
+Pairing code
+
+[C1310] line 6 | input | Input placeholder | placeholder
+000000
+
+[C1311] line 6 | button | Visible label / information | content
+Connect
+
+[C1312] line 6 | small | Visible label / information | content
+Use a trusted local network. The connection uses HTTP.
+
+[C1313] line 7 | h1 | Visible label / information | content
+Live presentation
+
+[C1314] line 7 | button | Visible label / information | content
+Disconnect
+
+[C1315] line 10 | b | Visible label / information | content
+LIVE
+
+[C1316] line 10 | img | Accessibility | alt
+Current slide still preview
+
+[C1317] line 10 | div | Visible label / information | content
+Waiting for the operator to take a presentation live.
+
+[C1318] line 10 | b | Visible label / information | content
+NEXT
+
+[C1319] line 10 | img | Accessibility | alt
+Next slide still preview
+
+[C1320] line 10 | p | Visible label / information | content
+Still previews · video and audio play on the presentation computer
+
+[C1321] line 10 | h2 | Visible label / information | content
+Service order
+
+[C1322] line 10 | span | Visible label / information | content
+Live snapshot
+
+[C1323] line 10 | nav | Accessibility | aria-label
+Live controls
+
+[C1324] line 10 | button | Visible label / information | content
+← Previous
+
+[C1325] line 10 | button | Visible label / information | content
+Next →
+
+[C1326] line 10 | button | Visible label / information | content
+Blackout
+
+[C1327] line 11 | b | Visible label / information | content
+LIVE
+
+[C1328] line 11 | b | Visible label / information | content
+UP NEXT
+
+[C1329] line 11 | div | Visible label / information | content
+SPEAKER NOTES
+
+[C1330] line 11 | div | Visible label / information | content
+COUNTDOWN
+
+[C1331] line 11 | div | Visible label / information | content
+00:00
+
+[C1332] line 11 | p | Visible label / information | content
+Read-only speaker view · controls remain with the operator
+
+
+Programs — qml/programs/ProgramAddMenu.qml
+Static path from Main
+[C0815] line 27 | StudioMicroLabel | Visible label / information | text
+"FROM LIBRARY"
+
+[C0816] line 32 | AddChoice | Label / binding | text
+"Songs"
+
+[C0817] line 39 | AddChoice | Label / binding | text
+"Bible passages"
+
+[C0818] line 46 | AddChoice | Label / binding | text
+"Media"
+
+[C0819] line 54 | AddChoice | Label / binding | text
+"Presentations"
+
+[C0820] line 72 | AddChoice | Label / binding | text
+"Copy editor slides"
+
+[C0821] line 88 | AddChoice | Label / binding | text
+"Import Selah presentation…"
+
+[C0822] line 112 | Text | Visible label / information | text
+choice.text
+
+
+Programs — qml/programs/ProgramBrowser.qml
+Static path from Main
+[C0823] line 27 | Text | Visible label / information | text
+"Programs"
+
+[C0824] line 35 | Text | Visible label / information | text
+"Everything for your next service, in one place."
+
+[C0825] line 47 | LibraryButton | Action / toggle label | text
+"Import"
+
+[C0826] line 54 | LibraryButton | Action / toggle label | text
+"New program"
+
+[C0827] line 70 | LibraryField | Input placeholder | placeholderText
+"Search programs by name or date…"
+
+[C0828] line 74 | LibraryField | Accessibility | Accessible.name
+"Search programs"
+
+[C0829] line 78 | LibraryButton | Action / toggle label | text
+"Clear"
+
+[C0830] line 90 | Text | Visible label / information | text
+browser.records.length + (browser.records.length === 1 ? " program" : " programs")
+
+[C0831] line 109 | GridView | Options / dynamic catalog | model
+browser.records
+
+[C0832] line 135 | Text | Visible label / information | text
+search.text.trim() ? "No matching programs" : "Your first service starts here"
+
+[C0833] line 145 | Text | Visible label / information | text
+search.text.trim() ? "Try a different name or date." :
+
+
+Programs — qml/programs/ProgramCard.qml
+Static path from Main
+[C0834] line 20 | ItemDelegate | Accessibility | Accessible.name
+"Open " + record.title + (record.date ? ", " + record.date : "")
+
+[C0835] line 22 | ItemDelegate | Tooltip | ToolTip.text
+record.title
+
+[C0836] line 67 | Text | Visible label / information | text
+"Service program"
+
+[C0837] line 88 | Text | Visible label / information | text
+"Last opened"
+
+[C0838] line 114 | Text | Visible label / information | text
+card.dated ? Qt.formatDate(card.serviceDate, "MMM").toLocaleUpperCase(
+                                               ) : "DATE"
+
+[C0839] line 124 | Text | Visible label / information | text
+card.dated ? Qt.formatDate(card.serviceDate, "dd") : "—"
+
+[C0840] line 139 | Text | Visible label / information | text
+card.record.title
+
+[C0841] line 151 | Text | Visible label / information | text
+card.dated ? Qt.formatDate(card.serviceDate, "dddd · yyyy") :
+
+[C0842] line 171 | Text | Visible label / information | text
+"Open program"
+
+
+Programs — qml/programs/ProgramDetailsDialog.qml
+Static path from Main
+[C0843] line 16 | Dialog | Dialog / data title | title
+creating ? "New program" : "Program details"
+
+[C0844] line 32 | LibraryCaption | Visible label / information | text
+"Program name"
+
+[C0845] line 40 | LibraryField | Input placeholder | placeholderText
+"Sunday Worship"
+
+[C0846] line 41 | LibraryField | Accessibility | Accessible.name
+"Program name"
+
+[C0847] line 45 | LibraryCaption | Visible label / information | text
+"Service date (optional)"
+
+[C0848] line 53 | LibraryField | Input placeholder | placeholderText
+"YYYY-MM-DD"
+
+[C0849] line 54 | LibraryField | Accessibility | Accessible.name
+"Service date"
+
+[C0850] line 60 | Text | Visible label / information | text
+dialog.store.status
+
+[C0851] line 75 | LibraryButton | Action / toggle label | text
+"Cancel"
+
+[C0852] line 82 | LibraryButton | Action / toggle label | text
+dialog.creating ? "Create program" : "Save changes"
+
+
+Programs — qml/programs/ProgramEditorHeader.qml
+Static path from Main
+[C0853] line 19 | LibraryButton | Action / toggle label | text
+"All programs"
+
+[C0854] line 39 | Text | Visible label / information | text
+editorBar.programView.store.title
+
+[C0855] line 48 | Text | Visible label / information | text
+(editorBar.programView.store.date || "No service date") + " · "
+                  + editorBar.programView.store.items.length + (
+                      editorBar.programView.store.items.length === 1 ? " item" : " items")
+
+[C0856] line 59 | LibraryButton | Action / toggle label | text
+"Edit details"
+
+[C0857] line 71 | LibraryButton | Tooltip | hint
+"Undo program change"
+
+[C0858] line 82 | LibraryButton | Tooltip | hint
+"Redo program change"
+
+[C0859] line 93 | LibraryButton | Action / toggle label | text
+editorBar.programView.store.dirty ? "Save" : "Saved"
+
+[C0860] line 96 | LibraryButton | Tooltip | hint
+editorBar.programView.store.status
+
+[C0861] line 107 | LibraryButton | Action / toggle label | text
+"Export"
+
+[C0862] line 118 | MenuItem | Action / toggle label | text
+"Program file…"
+
+[C0863] line 124 | MenuItem | Action / toggle label | text
+"Portable bundle with media…"
+
+[C0864] line 133 | LibraryButton | Action / toggle label | text
+editorBar.programView.workspaceMode ? "Present from here" : "Take slide live"
+
+[C0865] line 137 | LibraryButton | Tooltip | hint
+"Present from the selected preview slide"
+
+
+Programs — qml/programs/ProgramItemEditor.qml
+Static path from Main
+[C0866] line 19 | Text | Visible label / information | text
+"PREVIEW"
+
+[C0867] line 27 | Text | Visible label / information | text
+itemEditor.programView.store.selectedSlides.length ? (
+                                                                           itemEditor.programView.previewIndex
+                                                                           + 1) + " / "
+                                                                       + itemEditor.programView.store.selectedSlides.length :
+
+[C0868] line 71 | Text | Visible label / information | text
+"Select a service item"
+
+[C0869] line 85 | ListView | Options / dynamic catalog | model
+itemEditor.programView.store.selectedSlides
+
+
+Programs — qml/programs/ProgramItemSettings.qml
+Static path from Main
+[C0870] line 38 | LibraryCaption | Visible label / information | text
+"Item settings"
+
+[C0871] line 44 | LibraryButton | Action / toggle label | text
+"Update from editor"
+
+[C0872] line 58 | LibraryButton | Action / toggle label | text
+"Edit slides"
+
+[C0873] line 86 | LibraryCaption | Visible label / information | text
+"Arrangement"
+
+[C0874] line 91 | LibraryCombo | Options / dynamic catalog | model
+settings.programView.store.selectedItem.song?.arrangements || []
+
+[C0875] line 95 | LibraryCombo | Accessibility | Accessible.name
+"Song arrangement"
+
+[C0876] line 113 | LibraryCaption | Visible label / information | text
+"Template"
+
+[C0877] line 122 | LibraryButton | Tooltip | hint
+"Choose template"
+
+[C0878] line 123 | LibraryButton | Accessibility | Accessible.name
+"Template: " + settings.templateName
+
+[C0879] line 138 | Text | Visible label / information | text
+settings.templateName
+
+[C0880] line 164 | LibraryButton | Tooltip | hint
+"Reset to automatic layout"
+
+[C0881] line 181 | LibraryCaption | Visible label / information | text
+"Transition"
+
+[C0882] line 206 | LibraryCaption | Visible label / information | text
+"Speaker notes"
+
+[C0883] line 211 | Text | Visible label / information | text
+"Not shown to the audience"
+
+[C0884] line 229 | TextArea | Input placeholder | placeholderText
+"Add notes for the speaker…"
+
+
+Programs — qml/programs/ProgramLiveControls.qml
+Static path from Main
+[C0885] line 24 | Text | Visible label / information | text
+liveControls.programView.store.live ? "LIVE PROGRAM" : "LIVE OUTPUT"
+
+[C0886] line 31 | Repeater | Options / dynamic catalog | model
+2
+
+[C0887] line 42 | Text | Visible label / information | text
+liveCard.index === 0 ? "Current" : "Next"
+
+[C0888] line 89 | Text | Visible label / information | text
+(liveCard.index === 0 ? liveControls.programView.controller.audienceTitle :
+                                                  liveControls.programView.controller.nextTitle)
+                          || "No slide"
+
+[C0889] line 101 | Text | Visible label / information | text
+liveControls.programView.store.live ? "Slide " + (
+                                                            liveControls.programView.controller.liveIndex
+                                                            + 1) + " / "
+                                                        + liveControls.programView.controller.liveCount :
+
+[C0890] line 115 | StudioButton | Action / toggle label | text
+"Previous"
+
+[C0891] line 124 | StudioButton | Action / toggle label | text
+"Next"
+
+[C0892] line 135 | Text | Visible label / information | text
+"← Previous   ·   → / Space Next\nHome / End   ·   First / last slide"
+
+[C0893] line 148 | StudioButton | Action / toggle label | text
+liveControls.programView.controller.audienceBlack ? "Restore audience" :
+
+[C0894] line 158 | StudioButton | Action / toggle label | text
+liveControls.programView.controller.defaultImageShowing ? "Resume presentation" :
+
+[C0895] line 171 | StudioButton | Action / toggle label | text
+liveControls.programView.controller.audiencePreviewOpen
+                  ? "Close audience preview" : "Audience preview"
+
+[C0896] line 184 | StudioButton | Action / toggle label | text
+liveControls.programView.controller.stagePreviewOpen ? "Close stage preview" :
+
+[C0897] line 197 | StudioButton | Action / toggle label | text
+"Output settings"
+
+[C0898] line 205 | Text | Visible label / information | text
+"Library and draft edits stay off the live service until taken live again."
+
+
+Programs — qml/programs/ProgramOrder.qml
+Static path from Main
+[C0899] line 21 | Text | Visible label / information | text
+"SERVICE ORDER"
+
+[C0900] line 31 | LibraryButton | Tooltip | hint
+"Move item up"
+
+[C0901] line 43 | LibraryButton | Tooltip | hint
+"Move item down"
+
+[C0902] line 57 | LibraryButton | Tooltip | hint
+"Remove item"
+
+[C0903] line 70 | StudioButton | Action / toggle label | text
+"Add item"
+
+[C0904] line 104 | ListView | Options / dynamic catalog | model
+orderPane.programView.store.items
+
+[C0905] line 131 | ItemDelegate | Accessibility | Accessible.name
+(orderItem.index + 1) + ". " + orderItem.modelData.title
+
+[C0906] line 166 | Text | Visible label / information | text
+(orderItem.index + 1).toString().padStart(2, "0")
+
+[C0907] line 179 | MouseArea | Tooltip | ToolTip.text
+"Drag to reorder"
+
+[C0908] line 204 | Text | Visible label / information | text
+orderItem.modelData.title
+
+[C0909] line 212 | Text | Visible label / information | text
+(orderItem.isLive ? "LIVE · " : "") + orderItem.modelData.kind + " · "
+                                  + orderItem.modelData.slides.length + (
+                                      orderItem.modelData.slides.length === 1 ? " slide" :
+                                                                                " slides")
+
+[C0910] line 230 | Text | Visible label / information | text
+orderItem.sectionName
+
+[C0911] line 243 | Text | Visible label / information | text
+orderPane.programView.store.id
+                      ? "Add songs, passages, media\nand presentations to your service." :
+
+
+Programs — qml/programs/ProgramOrderDrag.qml
+Static path from Main
+[C0912] line 154 | Text | Visible label / information | text
+dragState.sourceTitle
+
+
+Programs — qml/programs/ProgramPanel.qml
+Static path from Main
+[C0913] line 219 | FileDialog | Dialog / data title | title
+"Add a Selah presentation"
+
+[C0914] line 220 | FileDialog | Options / dynamic catalog | nameFilters
+["Selah projects (*.churchdeck)"]
+
+[C0915] line 228 | FileDialog | Dialog / data title | title
+"Export program"
+
+[C0916] line 231 | FileDialog | Options / dynamic catalog | nameFilters
+["Selah programs (*.churchprogram)"]
+
+[C0917] line 239 | FileDialog | Dialog / data title | title
+"Export portable program with media"
+
+[C0918] line 242 | FileDialog | Options / dynamic catalog | nameFilters
+["Portable Selah programs (*.selahbundle)"]
+
+[C0919] line 250 | FileDialog | Dialog / data title | title
+"Import program"
+
+[C0920] line 251 | FileDialog | Options / dynamic catalog | nameFilters
+["Selah programs (*.churchprogram *.selahbundle)"]
+
+[C0921] line 286 | Text | Visible label / information | text
+panel.store.status
+
+[C0922] line 300 | LibraryButton | Action / toggle label | text
+"Cancel"
+
+[C0923] line 381 | Text | Visible label / information | text
+"Missing media: " + panel.store.warnings.join(", ")
+
+
+Programs — qml/programs/ProgramSections.qml
+Static path from Main
+[C0924] line 26 | Dialog | Dialog / data title | title
+originalName.length ? "Rename section" : "Add section"
+
+[C0925] line 41 | LibraryField | Input placeholder | placeholderText
+"Worship, Sermon, Closing…"
+
+[C0926] line 42 | LibraryField | Accessibility | Accessible.name
+"Section name"
+
+[C0927] line 50 | Text | Visible label / information | text
+editor.problem
+
+[C0928] line 67 | LibraryButton | Action / toggle label | text
+"Cancel"
+
+[C0929] line 77 | LibraryButton | Action / toggle label | text
+editor.originalName.length ? "Save" : "Add section"
+
+[C0930] line 111 | LibraryCaption | Visible label / information | text
+"Section for selected item"
+
+[C0931] line 120 | LibraryCombo | Options / dynamic catalog | model
+["No section"].concat(controls.store.sections)
+
+[C0932] line 123 | LibraryCombo | Accessibility | Accessible.name
+"Section for selected service item"
+
+[C0933] line 135 | LibraryButton | Tooltip | hint
+"Add a service section"
+
+[C0934] line 146 | LibraryButton | Tooltip | hint
+"Rename selected section"
+
+[C0935] line 157 | LibraryButton | Tooltip | hint
+"Remove section heading and keep its items"
+
+
+Remote control — qml/remote/RemotePanel.qml
+Static path from Main
+[C0936] line 34 | Text | Visible label / information | text
+"Remote control"
+
+[C0937] line 41 | StudioButton | Action / toggle label | text
+"Close"
+
+[C0938] line 49 | Text | Visible label / information | text
+panel.service.status
+
+[C0939] line 62 | LibraryCombo | Options / dynamic catalog | model
+panel.service.interfaces
+
+[C0940] line 71 | Text | Visible label / information | text
+panel.service.address
+
+[C0941] line 78 | StudioButton | Action / toggle label | text
+"Refresh"
+
+[C0942] line 85 | StudioButton | Action / toggle label | text
+panel.service.running ? "Stop remote" : "Start remote"
+
+[C0943] line 94 | Text | Visible label / information | text
+"Use a trusted local Wi-Fi network. HTTP pairing stays on your network. Allow local network access if your system asks."
+
+[C0944] line 117 | StudioButton | Action / toggle label | text
+"Controller"
+
+[C0945] line 124 | StudioButton | Action / toggle label | text
+"Speaker · read only"
+
+[C0946] line 135 | StudioButton | Action / toggle label | text
+"New codes"
+
+[C0947] line 136 | StudioButton | Tooltip | hint
+"Disconnect all paired devices and replace both codes"
+
+[C0948] line 166 | Text | Visible label / information | text
+panel.speaker ? "Speaker pairing code" : "Controller pairing code"
+
+[C0949] line 172 | Text | Visible label / information | text
+panel.speaker ? panel.service.speakerCode :
+                                                  panel.service.controllerCode
+
+[C0950] line 180 | Text | Visible label / information | text
+"Scan the QR code, or open this address and enter the code:"
+
+[C0951] line 188 | TextEdit | Label / binding | text
+panel.service.address
+
+[C0952] line 200 | Text | Visible label / information | text
+panel.speaker
+                          ? "Speakers can see live and next text, translations, notes, messages and countdown. They cannot change slides." :
+
+[C0953] line 216 | Text | Visible label / information | text
+"Paired devices · " + panel.service.clients.length + " / 24"
+
+[C0954] line 222 | Text | Visible label / information | text
+"No devices paired yet"
+
+[C0955] line 229 | Repeater | Options / dynamic catalog | model
+panel.service.clients
+
+[C0956] line 239 | Text | Visible label / information | text
+clientRow.modelData.name
+
+[C0957] line 247 | Text | Visible label / information | text
+clientRow.modelData.role
+
+[C0958] line 253 | StudioButton | Action / toggle label | text
+"Disconnect"
+
+
+Shared controls — qml/controls/ColorField.qml
+Static path from Main
+[C0072] line 8 | LibraryField | Label / binding | label
+"Color"
+
+[C0073] line 13 | LibraryField | Label / binding | text
+value.toUpperCase()
+
+[C0074] line 15 | LibraryField | Accessibility | Accessible.name
+label + " hex value"
+
+[C0075] line 51 | StudioButton | Tooltip | hint
+"Choose " + field.label.toLowerCase()
+
+
+Shared controls — qml/controls/CueViewToggle.qml
+Static path from Main
+[C0076] line 26 | StudioButton | Tooltip | hint
+"Grid view"
+
+[C0077] line 38 | StudioButton | Tooltip | hint
+"List view"
+
+
+Shared controls — qml/controls/FeedbackButton.qml
+Static path from Main
+[C0078] line 12 | LibraryButton | Tooltip | hint
+(InteractionFeedback.soundEnabled ? "Mute interface sounds" : "Enable interface sounds")
+          + " · Right-click for motion settings"
+
+[C0079] line 58 | LibraryButton | Action / toggle label | text
+"Interface sounds"
+
+[C0080] line 68 | LibraryButton | Action / toggle label | text
+"Reduced motion"
+
+
+Shared controls — qml/controls/InspectorField.qml
+Static path from Main
+[C0081] line 7 | Rectangle | Label / binding | caption
+""
+
+[C0082] line 44 | Text | Visible label / information | text
+field.caption
+
+[C0083] line 56 | ToolButton | Accessibility | Accessible.name
+"Change " + field.caption + " unit"
+
+[C0084] line 58 | ToolButton | Tooltip | ToolTip.text
+"Change unit"
+
+[C0085] line 66 | Text | Visible label / information | text
+field.caption
+
+[C0086] line 88 | TextField | Label / binding | text
+field.value
+
+[C0087] line 96 | TextField | Accessibility | Accessible.name
+field.caption
+
+
+Shared controls — qml/controls/LibraryCombo.qml
+Static path from Main
+[C0088] line 28 | Text | Visible label / information | text
+control.displayText
+
+[C0089] line 60 | ItemDelegate | Label / binding | text
+control.textAt(index)
+
+[C0090] line 65 | Text | Visible label / information | text
+option.text
+
+[C0091] line 131 | ListView | Options / dynamic catalog | model
+control.popup.visible ? control.delegateModel : null
+
+
+Shared controls — qml/controls/LibraryEmptyState.qml
+Static path from Main
+[C0092] line 7 | Item | Dialog / data title | title
+""
+
+[C0093] line 8 | Item | Label / binding | description
+""
+
+[C0094] line 31 | Text | Visible label / information | text
+emptyState.title
+
+[C0095] line 43 | Text | Visible label / information | text
+emptyState.description
+
+
+Shared controls — qml/controls/LibrarySpinBox.qml
+Static path from Main
+[C0096] line 45 | TextInput | Label / binding | text
+control.textFromValue(control.value, control.locale)
+
+
+Shared controls — qml/controls/LibraryStyle.qml
+Shared singleton referenced from active UI
+[C0097] line 24 | QtObject | Label / binding | text
+tone("#E6E6E6")
+
+
+Shared controls — qml/controls/LibraryTabs.qml
+Static path from Main
+[C0098] line 26 | Repeater | Options / dynamic catalog | model
+tabs.options
+
+[C0099] line 31 | LibraryButton | Action / toggle label | text
+modelData.text
+
+
+Shared controls — qml/controls/ProgramAddButton.qml
+Static path from Main
+[C0100] line 39 | Rectangle | Accessibility | Accessible.name
+"Add to program: " + targetTitle
+
+[C0101] line 69 | LibraryButton | Tooltip | hint
+"Add to program: " + control.targetTitle
+
+[C0102] line 77 | Text | Visible label / information | text
+"Add to program: " + control.targetTitle
+
+[C0103] line 104 | LibraryButton | Tooltip | hint
+"Choose another program"
+
+[C0104] line 144 | ListView | Options / dynamic catalog | model
+control.alternatives
+
+[C0105] line 162 | LibraryButton | Tooltip | hint
+"Add to " + modelData.title + (modelData.date ? " · " + modelData.date : "")
+
+[C0106] line 175 | Text | Visible label / information | text
+destination.modelData.title
+
+[C0107] line 186 | Text | Visible label / information | text
+destination.modelData.date || "No date"
+
+[C0108] line 211 | Text | Visible label / information | text
+"No other programs"
+
+
+Shared controls — qml/controls/StudioButton.qml
+Static path from Main
+[C0109] line 14 | Button | Tooltip | hint
+""
+
+[C0110] line 59 | Button | Tooltip | ToolTip.text
+hint
+
+[C0111] line 61 | Button | Accessibility | Accessible.name
+hint.length ? hint : text
+
+[C0112] line 88 | Text | Visible label / information | text
+control.text
+
+
+Shared controls — qml/controls/StudioSectionHeading.qml
+Static path from Main
+[C0113] line 8 | Item | Label / binding | label
+""
+
+[C0114] line 19 | StudioMicroLabel | Visible label / information | text
+heading.label
+
+[C0115] line 31 | StudioButton | Tooltip | hint
+"Reset section"
+
+[C0116] line 41 | StudioButton | Tooltip | hint
+"Collapse or expand section"
+
+
+Shared controls — qml/controls/StudioSelect.qml
+Static path from Main
+[C0117] line 21 | Text | Visible label / information | text
+box.displayText
+
+[C0118] line 43 | Text | Visible label / information | text
+optionDelegate.modelData
+
+[C0119] line 67 | ListView | Options / dynamic catalog | model
+box.popup.visible ? box.delegateModel : null
+
+
+Shared controls — qml/controls/TransitionField.qml
+Static path from Main
+[C0120] line 120 | LibraryCombo | Options / dynamic catalog | model
+field.choices
+
+[C0121] line 125 | LibraryCombo | Accessibility | Accessible.name
+"Slide transition"
+
+[C0122] line 135 | LibraryCaption | Visible label / information | text
+"Duration"
+
+[C0123] line 148 | LibrarySpinBox | Accessibility | Accessible.name
+"Transition duration in milliseconds"
+
+[C0124] line 155 | Text | Visible label / information | text
+"ms"
+
+
+Templates — qml/templates/SaveTemplateDialog.qml
+Static path from Main
+[C0963] line 25 | Dialog | Dialog / data title | title
+"Save current slide as a template"
+
+[C0964] line 42 | LibraryField | Input placeholder | placeholderText
+"Template name"
+
+[C0965] line 49 | LibraryCombo | Options / dynamic catalog | model
+[
+                {
+                    name: "Presentation",
+                    kind: "presentation"
+                },
+                {
+                    name: "Lyrics",
+                    kind: "song"
+                },
+                {
+                    name: "Bilingual lyrics",
+                    kind: "bilingual"
+                },
+                {
+                    name: "Scripture",
+                    kind: "scripture"
+                }
+            ]
+
+[C0966] line 72 | Text | Visible label / information | text
+kindField.model[kindField.currentIndex].kind === "presentation"
+                  ? "Keep the wording, media and graphics editable for future presentations." :
+
+[C0967] line 82 | Text | Visible label / information | text
+dialog.library.status
+
+[C0968] line 94 | StudioButton | Action / toggle label | text
+"Cancel"
+
+[C0969] line 100 | StudioButton | Action / toggle label | text
+"Save new"
+
+[C0970] line 106 | StudioButton | Action / toggle label | text
+"Update template"
+
+
+Templates — qml/templates/TemplateLibraryPanel.qml
+Static path from Main
+[C0971] line 102 | FileDialog | Dialog / data title | title
+"Import template"
+
+[C0972] line 103 | FileDialog | Options / dynamic catalog | nameFilters
+["Selah templates (*.churchtemplate)"]
+
+[C0973] line 111 | FileDialog | Dialog / data title | title
+"Export template"
+
+[C0974] line 114 | FileDialog | Options / dynamic catalog | nameFilters
+["Selah templates (*.churchtemplate)"]
+
+[C0975] line 122 | Dialog | Dialog / data title | title
+"New template"
+
+[C0976] line 136 | LibraryField | Input placeholder | placeholderText
+"Template name"
+
+[C0977] line 143 | LibraryCombo | Options / dynamic catalog | model
+[
+                    {
+                        name: "Presentation",
+                        kind: "presentation"
+                    },
+                    {
+                        name: "Lyrics",
+                        kind: "song"
+                    },
+                    {
+                        name: "Bilingual lyrics",
+                        kind: "bilingual"
+                    },
+                    {
+                        name: "Scripture",
+                        kind: "scripture"
+                    }
+                ]
+
+[C0978] line 167 | Text | Visible label / information | text
+panel.library.status
+
+[C0979] line 180 | LibraryButton | Action / toggle label | text
+"Cancel"
+
+[C0980] line 186 | LibraryButton | Action / toggle label | text
+"Create & edit"
+
+[C0981] line 219 | Text | Visible label / information | text
+panel.presentationPicker ? "Choose a slide template" :
+                                                     panel.programTarget ? "Choose a layout" :
+
+[C0982] line 229 | Text | Visible label / information | text
+panel.presentationPicker ? (panel.replacingSlide
+                                                      ? "Replace this slide’s design. You can undo this change." :
+                                                        "Start with an editable layout, or choose a blank slide.") :
+                                                     panel.programTarget
+                                                     ? "Preview this service item before applying a new layout." :
+
+[C0983] line 246 | LibraryButton | Action / toggle label | text
+"Blank slide"
+
+[C0984] line 256 | LibraryButton | Action / toggle label | text
+"New template"
+
+[C0985] line 264 | LibraryButton | Action / toggle label | text
+"Import"
+
+[C0986] line 271 | LibraryButton | Action / toggle label | text
+"Close"
+
+[C0987] line 283 | LibraryButton | Action / toggle label | text
+"All layouts"
+
+[C0988] line 294 | LibraryField | Input placeholder | placeholderText
+"Search templates…"
+
+[C0989] line 295 | LibraryField | Label / binding | text
+panel.searchQuery
+
+[C0990] line 305 | LibraryTabs | Options / dynamic catalog | options
+[
+                    {
+                        text: "All",
+                        value: "all"
+                    },
+                    {
+                        text: "Presentation",
+                        value: "presentation"
+                    },
+                    {
+                        text: "Lyrics",
+                        value: "song"
+                    },
+                    {
+                        text: "Bilingual",
+                        value: "bilingual"
+                    },
+                    {
+                        text: "Scripture",
+                        value: "scripture"
+                    }
+                ]
+
+[C0991] line 307 | LibraryTabs | Label / binding | text
+"All",
+
+[C0992] line 311 | LibraryTabs | Label / binding | text
+"Presentation",
+
+[C0993] line 315 | LibraryTabs | Label / binding | text
+"Lyrics",
+
+[C0994] line 319 | LibraryTabs | Label / binding | text
+"Bilingual",
+
+[C0995] line 323 | LibraryTabs | Label / binding | text
+"Scripture",
+
+[C0996] line 333 | Text | Visible label / information | text
+panel.records.length + " templates"
+
+[C0997] line 342 | LibraryEmptyState | Dialog / data title | title
+"No matching templates"
+
+[C0998] line 343 | LibraryEmptyState | Label / binding | description
+"Try another name or choose a different category."
+
+[C0999] line 371 | Repeater | Options / dynamic catalog | model
+panel.records
+
+[C1000] line 387 | ItemDelegate | Accessibility | Accessible.name
+modelData.name + ", " + modelData.kind
+
+[C1001] line 423 | Text | Visible label / information | text
+card.modelData.name
+
+[C1002] line 431 | Text | Visible label / information | text
+card.modelData.kind + " · revision "
+                                          + card.modelData.revision
+
+[C1003] line 463 | LibraryButton | Tooltip | hint
+"Duplicate " + card.modelData.name
+
+[C1004] line 482 | Text | Visible label / information | text
+panel.definition.name || "No template selected"
+
+[C1005] line 490 | LibraryButton | Action / toggle label | text
+"Use template"
+
+[C1006] line 507 | LibraryButton | Action / toggle label | text
+"Edit layout"
+
+[C1007] line 518 | LibraryButton | Action / toggle label | text
+"Duplicate"
+
+[C1008] line 559 | Text | Visible label / information | text
+"No preview available"
+
+[C1009] line 568 | Text | Visible label / information | text
+panel.programTarget ? "Service content preview" :
+                                                    panel.definition.kind === "presentation"
+                                                    ? "Editable layout preview" :
+
+[C1010] line 578 | LibraryButton | Action / toggle label | text
+"Previous"
+
+[C1011] line 586 | Text | Visible label / information | text
+panel.result.slides.length ? (panel.previewIndex + 1) + " / "
+                                                           + panel.result.slides.length : "0 / 0"
+
+[C1012] line 593 | LibraryButton | Action / toggle label | text
+"Next"
+
+[C1013] line 603 | Text | Visible label / information | text
+panel.result.error || (panel.definition.kind === "presentation"
+                                                 ? "Use this layout to start a slide. Edit layout updates the reusable template." :
+                                                   "Text splits to fit the template's boxes, fonts, and selected line limit.")
+
+[C1014] line 615 | Text | Visible label / information | text
+"Missing media: " + (panel.result.missingMedia || []).join(", ")
+
+[C1015] line 632 | Text | Visible label / information | text
+panel.library.status
+
+[C1016] line 640 | LibraryButton | Action / toggle label | text
+"Export"
+
+[C1017] line 649 | LibraryButton | Action / toggle label | text
+"Apply layout"
+
+
+Templates — qml/templates/TemplateSelector.qml
+Static path from Main
+[C1018] line 23 | LibraryCombo | Options / dynamic catalog | model
+[
+        {
+            id: "",
+            name: "Automatic layout"
+        }
+    ].concat(records.filter(record => kind === "scripture" ? record.kind === "scripture" && (
+                                                                 !dualScripture || supportsDual(
+                                                                     record)) : kind
+                                                             === "bilingual" ? record.kind
+                                                                               === "bilingual" : (
+                                                                                   record.kind
+                                                                                   === "song"
+                                                                                   || record.kind
+                                                                                   === "bilingual")))
+
+
+Updates — qml/updates/UpdateDialog.qml
+Static path from Main
+[C1019] line 13 | Dialog | Dialog / data title | title
+"Selah updates"
+
+[C1020] line 21 | Dialog | Options / dynamic catalog | standardButtons
+Dialog.NoButton
+
+[C1021] line 33 | Text | Visible label / information | text
+"Selah updates"
+
+[C1022] line 42 | LibraryButton | Tooltip | hint
+"Close updates"
+
+[C1023] line 50 | LibraryCaption | Visible label / information | text
+"Installed: " + dialog.controller.installedVersion + " · " + (
+                      dialog.controller.platform || "Unsupported platform") + " · Stable channel"
+
+[C1024] line 58 | LibraryCaption | Visible label / information | text
+dialog.controller.status
+
+[C1025] line 74 | LibraryCaption | Visible label / information | text
+(dialog.controller.received / 1048576).toFixed(1) + " / " + (
+                      dialog.controller.total / 1048576).toFixed(1) + " MB"
+
+[C1026] line 86 | Text | Visible label / information | text
+dialog.controller.release.notes || "Published release notes will appear here."
+
+[C1027] line 99 | LibraryCaption | Visible label / information | text
+dialog.controller.downloadedPath ? (dialog.presenting
+                                                      ? "Stop audience, stage and NDI outputs before installing. " :
+                                                        "") + (Qt.platform.os === "osx"
+                                                               ? "Open the downloaded disk image or ZIP, quit Selah, replace the app in Applications, then reopen it." :
+                                                                 Qt.platform.os === "windows"
+                                                                 ? "Extract the ZIP to a new folder, quit Selah, then run Selah.cmd from that folder. Keep your previous copy until the new one works." :
+                                                                   "Extract the archive to a new folder, quit Selah, then run the included launcher.") :
+
+[C1028] line 113 | LibraryButton | Action / toggle label | text
+dialog.controller.busy ? "Cancel" : "Check again"
+
+[C1029] line 124 | LibraryButton | Action / toggle label | text
+"Later"
+
+[C1030] line 133 | LibraryButton | Action / toggle label | text
+"Download update"
+
+[C1031] line 142 | LibraryButton | Action / toggle label | text
+"Open download folder"
+
+
+Workspaces / Present — qml/workspaces/CompositionCue.qml
+Static path from Main
+[C1032] line 11 | ItemDelegate | Dialog / data title | title
+""
+
+[C1033] line 31 | ItemDelegate | Accessibility | Accessible.name
+(current ? "Current cue: " : "Take cue: ") + title
+
+[C1034] line 34 | ItemDelegate | Tooltip | ToolTip.text
+title
+
+[C1035] line 119 | Text | Visible label / information | text
+cue.title
+
+[C1036] line 130 | Text | Visible label / information | text
+cue.excerpt
+
+[C1037] line 144 | Text | Visible label / information | text
+cue.subtitle
+
+
+Workspaces / Present — qml/workspaces/DesignWorkspaceBar.qml
+Static path from Main
+[C1038] line 29 | StudioButton | Action / toggle label | text
+bar.host.templateMode ? "Templates" : "Presentations"
+
+[C1039] line 32 | StudioButton | Tooltip | hint
+"Return to library"
+
+[C1040] line 46 | Text | Visible label / information | text
+bar.host.templateMode ? "Template design" : bar.host.programEditingItem
+                                              ? "Program item design" :
+                                                bar.host.customPresentationTitle || "Presentation"
+
+[C1041] line 56 | Text | Visible label / information | text
+bar.host.doc.importing ? "Importing media…" : bar.host.doc.status
+
+[C1042] line 63 | StudioButton | Action / toggle label | text
+"Update program item"
+
+[C1043] line 79 | StudioButton | Action / toggle label | text
+"File"
+
+[C1044] line 82 | StudioButton | Tooltip | hint
+"Open or export a presentation"
+
+[C1045] line 102 | FileAction | Action / toggle label | text
+"Open presentation…"
+
+[C1046] line 109 | FileAction | Action / toggle label | text
+"Export presentation…"
+
+[C1047] line 119 | StudioButton | Action / toggle label | text
+"Choose template"
+
+[C1048] line 122 | StudioButton | Tooltip | hint
+"Replace the current slide with a template · Undo available"
+
+[C1049] line 129 | StudioButton | Action / toggle label | text
+"Save to library"
+
+[C1050] line 130 | StudioButton | Tooltip | hint
+bar.host.editingPresentationId ? "Update the saved presentation" :
+
+[C1051] line 139 | StudioButton | Tooltip | hint
+bar.host.editorPreviewOpen ? "Close slide preview" : "Preview the current slide"
+
+[C1052] line 149 | StudioButton | Action / toggle label | text
+bar.host.templateMode ? "Save template" : "Present slide"
+
+[C1053] line 180 | Text | Visible label / information | text
+fileChoice.text
+
+
+Workspaces / Present — qml/workspaces/LibraryWorkspaceBar.qml
+Static path from Main
+[C1054] line 27 | LibraryTabs | Options / dynamic catalog | options
+[
+                {
+                    text: "Songs",
+                    value: "songs"
+                },
+                {
+                    text: "Bible",
+                    value: "bible"
+                },
+                {
+                    text: "Media",
+                    value: "media"
+                },
+                {
+                    text: "Presentations",
+                    value: "custom"
+                },
+                {
+                    text: "Templates",
+                    value: "templates"
+                }
+            ]
+
+[C1055] line 29 | LibraryTabs | Label / binding | text
+"Songs",
+
+[C1056] line 33 | LibraryTabs | Label / binding | text
+"Bible",
+
+[C1057] line 37 | LibraryTabs | Label / binding | text
+"Media",
+
+[C1058] line 41 | LibraryTabs | Label / binding | text
+"Presentations",
+
+[C1059] line 45 | LibraryTabs | Label / binding | text
+"Templates",
+
+[C1060] line 59 | Text | Visible label / information | text
+"Add content to"
+
+[C1061] line 70 | LibraryCombo | Options / dynamic catalog | model
+bar.host.programs.id ? [
+                                              {
+                                                  label: "Program",
+                                                  value: "program"
+                                              },
+                                              {
+                                                  label: "Design presentation",
+                                                  value: "design"
+                                              }
+                                          ] : [
+                                              {
+                                                  label: "Design presentation",
+                                                  value: "design"
+                                              }
+                                          ]
+
+[C1062] line 72 | LibraryCombo | Label / binding | label
+"Program",
+
+[C1063] line 76 | LibraryCombo | Label / binding | label
+"Design presentation",
+
+[C1064] line 81 | LibraryCombo | Label / binding | label
+"Design presentation",
+
+[C1065] line 97 | Text | Visible label / information | text
+bar.host.librarySection === "custom" ? "Saved presentations · Edit in Design" :
+
+
+Workspaces / Present — qml/workspaces/LiveCompositionPanel.qml
+Static path from Main
+[C1066] line 24 | RowLayout | Label / binding | text
+panel.composing ? "All lyric cues" : "All slides",
+
+[C1067] line 32 | RowLayout | Label / binding | text
+slide.itemTitle || "Presentation",
+
+[C1068] line 55 | RowLayout | Dialog / data title | title
+row.itemTitle || "Presentation",
+
+[C1069] line 156 | Text | Visible label / information | text
+"LYRIC MOTION"
+
+[C1070] line 164 | Text | Visible label / information | text
+"Applies to text only"
+
+[C1071] line 175 | LibraryCombo | Options / dynamic catalog | model
+["Cut", "Fade", "Rise", "Zoom"]
+
+[C1072] line 180 | LibraryCombo | Accessibility | Accessible.name
+"Lyric motion"
+
+[C1073] line 188 | LibraryCombo | Options / dynamic catalog | model
+["Quick · 250 ms", "Gentle · 450 ms", "Slow · 800 ms"]
+
+[C1074] line 194 | LibraryCombo | Accessibility | Accessible.name
+"Lyric motion duration"
+
+[C1075] line 215 | Text | Visible label / information | text
+"CURRENT BACKGROUND"
+
+[C1076] line 222 | Text | Visible label / information | text
+panel.controller.compositionBackground.name || "Black"
+
+[C1077] line 233 | Text | Visible label / information | text
+panel.controller.textCleared ? "Text cleared" : panel.controller.liveText
+
+[C1078] line 253 | Text | Visible label / information | text
+"UP NEXT"
+
+[C1079] line 260 | Text | Visible label / information | text
+panel.controller.nextTitle || "End of presentation"
+
+[C1080] line 283 | Text | Visible label / information | text
+panel.lyrics.length + " cues"
+
+[C1081] line 291 | LibraryCombo | Options / dynamic catalog | model
+panel.groups
+
+[C1082] line 297 | LibraryCombo | Accessibility | Accessible.name
+panel.composing ? "Filter lyric cues by service item" :
+
+[C1083] line 326 | LibraryCaption | Visible label / information | text
+"Layer style"
+
+[C1084] line 332 | LibraryCombo | Options / dynamic catalog | model
+panel.textPresets
+
+[C1085] line 339 | LibraryCombo | Accessibility | Accessible.name
+"Live layer style"
+
+[C1086] line 347 | LibraryButton | Accessibility | Accessible.name
+"Create layer style"
+
+[C1087] line 348 | LibraryButton | Tooltip | hint
+"Create layer style"
+
+[C1088] line 355 | LibraryButton | Accessibility | Accessible.name
+"Edit or copy layer style"
+
+[C1089] line 356 | LibraryButton | Tooltip | hint
+"Edit or copy layer style"
+
+[C1090] line 434 | ListView | Options / dynamic catalog | model
+panel.cueGroups
+
+[C1091] line 459 | Text | Visible label / information | text
+cueGroup.modelData.title
+
+[C1092] line 468 | Text | Visible label / information | text
+cueGroup.modelData.slides.length + (
+                                          cueGroup.modelData.slides.length === 1 ? " slide" :
+                                                                                   " slides")
+
+[C1093] line 485 | Repeater | Options / dynamic catalog | model
+cueGroup.modelData.slides
+
+[C1094] line 498 | CompositionCue | Dialog / data title | title
+panel.cueTitle(modelData)
+
+[C1095] line 526 | Text | Visible label / information | text
+"Load a program above, or use Quick Add to add content."
+
+[C1096] line 564 | Text | Visible label / information | text
+"Backgrounds"
+
+[C1097] line 574 | StudioButton | Tooltip | hint
+panel.scriptureBackgroundsExpanded ? "Hide backgrounds" :
+
+[C1098] line 589 | LibraryField | Input placeholder | placeholderText
+"Search names or tags…"
+
+[C1099] line 591 | LibraryField | Accessibility | Accessible.name
+"Search composition backgrounds"
+
+[C1100] line 604 | LibraryButton | Action / toggle label | text
+"Black"
+
+[C1101] line 610 | LibraryButton | Action / toggle label | text
+"From slide"
+
+[C1102] line 611 | LibraryButton | Tooltip | hint
+"Use the current slide background"
+
+[C1103] line 620 | LibraryButton | Action / toggle label | text
+"Import"
+
+[C1104] line 638 | GridView | Options / dynamic catalog | model
+panel.backgrounds
+
+[C1105] line 649 | CompositionCue | Dialog / data title | title
+modelData.name
+
+[C1106] line 663 | Text | Visible label / information | text
+"Import an image or video to build your background bank."
+
+
+Workspaces / Present — qml/workspaces/LiveSlideCard.qml
+Static path from Main
+[C1107] line 19 | Text | Visible label / information | text
+card.next ? "UP NEXT" : card.heading
+
+[C1108] line 26 | Text | Visible label / information | text
+card.available ? (card.next ? card.controller.nextTitle :
+                                                card.controller.audienceTitle) : card.next
+                                   ? "End of presentation" : "Nothing live"
+
+[C1109] line 81 | Text | Visible label / information | text
+card.next ? "End of presentation" : "No presentation is live"
+
+
+Workspaces / Present — qml/workspaces/OutputMonitorCard.qml
+Static path from Main
+[C1110] line 18 | Text | Visible label / information | text
+monitor.ndi ? "NDI" : "STAGE"
+
+[C1111] line 26 | Text | Visible label / information | text
+monitor.ndi ? (monitor.running ? (monitor.host.ndi.diagnostic ? "Capture" : "Live") :
+                                                   "Off") : monitor.host.outputs.stageBlack
+                                ? "Blackout" : monitor.running ? "On" : "Preview"
+
+[C1112] line 85 | Text | Visible label / information | text
+"NDI sender off"
+
+
+Workspaces / Present — qml/workspaces/PresentImagePanel.qml
+Static path from Main
+[C1113] line 21 | FileDialog | Dialog / data title | title
+"Choose standby media"
+
+[C1114] line 22 | FileDialog | Options / dynamic catalog | nameFilters
+["Images and videos (*.png *.jpg *.jpeg *.webp *.bmp *.gif *.svg *.mp4 *.mov *.m4v *.webm *.mkv *.avi)"]
+
+[C1115] line 56 | Text | Visible label / information | text
+"Standby media"
+
+[C1116] line 65 | StudioButton | Tooltip | hint
+"Remove standby media preference"
+
+[C1117] line 100 | Text | Visible label / information | text
+panel.controller.defaultImageSource.toString().length
+                      ? "Saved media is missing" : "Church logo, welcome image or looping video"
+
+[C1118] line 110 | Text | Visible label / information | text
+panel.controller.defaultImageName || "Show between service items"
+
+[C1119] line 119 | StudioButton | Action / toggle label | text
+panel.controller.importingStandbyMedia ? "Importing…" :
+                                                               panel.controller.defaultImageAvailable
+                                                               ? "Change" : "Choose media"
+
+[C1120] line 130 | StudioButton | Action / toggle label | text
+"Fit"
+
+[C1121] line 132 | StudioButton | Tooltip | hint
+"Fit the whole image or video"
+
+[C1122] line 139 | StudioButton | Action / toggle label | text
+"Fill"
+
+[C1123] line 141 | StudioButton | Tooltip | hint
+"Fill the screen, cropping the edges"
+
+[C1124] line 151 | Text | Visible label / information | text
+panel.feedback || (panel.controller.importingStandbyMedia
+                                     ? panel.controller.status :
+                                       "Changes apply the next time you show standby media. Videos loop silently.")
+
+
+Workspaces / Present — qml/workspaces/PresentProgramPicker.qml
+Static path from Main
+[C1125] line 13 | ColumnLayout | Label / binding | label
+record.title + (record.date ? " · " + record.date : "")
+
+[C1126] line 39 | LibraryCaption | Visible label / information | text
+"Program"
+
+[C1127] line 48 | LibraryCombo | Options / dynamic catalog | model
+picker.programs
+
+[C1128] line 57 | LibraryCombo | Accessibility | Accessible.name
+"Program to present"
+
+[C1129] line 68 | LibraryButton | Tooltip | hint
+(picker.host.outputs.audienceEnabled || (picker.host.ndi.active &&
+                                                           !picker.host.ndi.diagnostic))
+                  ? "Take program live" : "Load program"
+
+[C1130] line 85 | LibraryCaption | Visible label / information | text
+picker.message
+
+
+Workspaces / Present — qml/workspaces/PresentSlideList.qml
+No static instantiation path from Main; inspect before counting as visible UI
+[C1131] line 20 | SquircleSurface | Dialog / data title | title
+slide.itemTitle || "Presentation",
+
+[C1132] line 103 | Text | Visible label / information | text
+"Service order"
+
+[C1133] line 110 | Text | Visible label / information | text
+rail.groups.length + (rail.groups.length === 1 ? " item" : " items")
+
+[C1134] line 134 | ListView | Options / dynamic catalog | model
+rail.groups
+
+[C1135] line 159 | Text | Visible label / information | text
+groupRow.modelData.section
+
+[C1136] line 180 | ItemDelegate | Accessibility | Accessible.name
+(groupRow.opened ? "Collapse " : "Expand ")
+                                     + groupRow.modelData.title + ", "
+                                     + groupRow.modelData.slides.length + " slides" + (
+                                         groupRow.modelData.quickAddition ? ", Quick addition" : "")
+
+[C1137] line 202 | Text | Visible label / information | text
+groupRow.modelData.title
+
+[C1138] line 219 | Text | Visible label / information | text
+(groupRow.containsLive ? (groupRow.modelData.slides.findIndex(
+                                                                slide => slide.index
+                                                                         === rail.controller.liveIndex)
+                                                            + 1) + " / " : "")
+                                  + groupRow.modelData.slides.length
+
+[C1139] line 225 | Text | Tooltip | ToolTip.text
+groupRow.modelData.slides.length + " slides" + (
+                                              groupRow.modelData.quickAddition
+                                              ? " · Quick addition" : "")
+
+[C1140] line 254 | Repeater | Options / dynamic catalog | model
+groupRow.opened ? groupRow.modelData.slides : []
+
+[C1141] line 268 | CompositionCue | Dialog / data title | title
+String(index + 1).padStart(2, "0") + " · " + rail.slideLabel(modelData,
+                                                                                                groupRow.modelData)
+
+[C1142] line 277 | CompositionCue | Accessibility | Accessible.name
+"Present slide " + (modelData.index + 1) + ": "
+                                             + modelData.title
+
+[C1143] line 292 | Text | Visible label / information | text
+"No program is loaded.\nChoose a program to begin."
+
+[C1144] line 301 | LibraryButton | Action / toggle label | text
+"Programs"
+
+
+Workspaces / Present — qml/workspaces/PresentTransport.qml
+Static path from Main
+[C1145] line 40 | TransportButton | Tooltip | hint
+"Previous slide · Left arrow"
+
+[C1146] line 47 | Text | Visible label / information | text
+transport.controller.liveCount ? (transport.controller.liveIndex + 1)
+                                                           + " / " + transport.controller.liveCount :
+
+[C1147] line 57 | Text | Accessibility | Accessible.name
+"Current slide " + text
+
+[C1148] line 62 | TransportButton | Action / toggle label | text
+"Next slide"
+
+[C1149] line 68 | TransportButton | Tooltip | hint
+"Next slide · Right arrow or Space"
+
+[C1150] line 76 | Text | Visible label / information | text
+transport.controller.audienceTitle || "No program loaded"
+
+[C1151] line 90 | TransportButton | Action / toggle label | text
+"Resume program"
+
+[C1152] line 94 | TransportButton | Tooltip | hint
+"Return to the original program"
+
+[C1153] line 105 | TransportButton | Tooltip | hint
+transport.controller.playing ? "Pause media" : "Play media"
+
+[C1154] line 114 | TransportButton | Action / toggle label | text
+transport.controller.audioEnabled ? "Sound on" : "Muted"
+
+[C1155] line 119 | TransportButton | Tooltip | hint
+transport.controller.audioEnabled ? "Mute presentation audio" :
+
+[C1156] line 130 | TransportButton | Action / toggle label | text
+transport.compact ? "" : transport.controller.defaultImageShowing ? (
+                                                                                                  transport.controller.liveCount
+                                                                                                  ? "Resume slides" :
+                                                                                                    "Hide standby") :
+
+[C1157] line 140 | TransportButton | Tooltip | hint
+!transport.controller.defaultImageAvailable
+                          ? "Choose a standby image or video" :
+                            transport.controller.defaultImageShowing
+                            ? "Hide standby media and return to the current slide" :
+
+[C1158] line 166 | TransportButton | Action / toggle label | text
+transport.controller.textCleared ? "Show text" : "Clear text"
+
+[C1159] line 173 | TransportButton | Tooltip | hint
+transport.controller.textCleared ? "Restore lyrics and text" :
+
+[C1160] line 181 | TransportButton | Action / toggle label | text
+transport.controller.audienceBlack ? "Restore output" : "Blackout"
+
+[C1161] line 187 | TransportButton | Tooltip | hint
+transport.controller.audienceBlack ? "Restore the audience output" :
+
+[C1162] line 199 | TransportButton | Tooltip | hint
+"Output settings"
+
+[C1163] line 214 | TransportButton | Action / toggle label | text
+transport.presenting ? "Stop presenting" : "Start presenting"
+
+[C1164] line 220 | TransportButton | Tooltip | hint
+transport.presenting ? "Stop audience, stage and NDI outputs" :
+
+
+Workspaces / Present — qml/workspaces/PresentWorkspace.qml
+Static path from Main
+[C1165] line 77 | LibraryButton | Action / toggle label | text
+"Close"
+
+[C1166] line 110 | Text | Visible label / information | text
+"Outputs & stage"
+
+[C1167] line 117 | StudioButton | Action / toggle label | text
+"Close"
+
+[C1168] line 221 | Text | Visible label / information | text
+"Recover interrupted session?"
+
+[C1169] line 227 | Text | Visible label / information | text
+present.host.recovery.summary
+                              + "\nOutputs stay off until you start them."
+
+[C1170] line 237 | LibraryButton | Action / toggle label | text
+"Discard"
+
+[C1171] line 243 | LibraryButton | Action / toggle label | text
+"Restore session"
+
+[C1172] line 253 | Text | Visible label / information | text
+present.host.recovery.status
+
+[C1173] line 273 | LibraryTabs | Options / dynamic catalog | options
+[
+                    {
+                        text: "Slides",
+                        value: "slides"
+                    },
+                    {
+                        text: "Live composition",
+                        value: "composition"
+                    },
+                    {
+                        text: "Scripture",
+                        value: "scripture"
+                    }
+                ]
+
+[C1174] line 275 | LibraryTabs | Label / binding | text
+"Slides",
+
+[C1175] line 279 | LibraryTabs | Label / binding | text
+"Live composition",
+
+[C1176] line 283 | LibraryTabs | Label / binding | text
+"Scripture",
+
+[C1177] line 298 | StudioButton | Action / toggle label | text
+"Quick Add"
+
+[C1178] line 301 | StudioButton | Tooltip | hint
+Qt.platform.os === "osx" ? "Quick Add (⌘K)" : "Quick Add (Ctrl+K)"
+
+[C1179] line 308 | StudioButton | Action / toggle label | text
+present.controller.audiencePreviewOpen ? "Close audience preview" :
+
+[C1180] line 340 | Text | Visible label / information | text
+present.controller.audienceBlack
+                  ? "Audience is blacked out. Restore it when you’re ready." :
+                    present.controller.defaultImageShowing
+                    ? "Standby media is showing · Resume returns to the same program slide." :
+
+
+Workspaces / Present — qml/workspaces/QuickAddBrowser.qml
+Static path from Main
+[C1181] line 44 | LibraryField | Input placeholder | placeholderText
+browser.section === "songs" ? "Search song names or lyrics…" :
+
+[C1182] line 52 | LibraryButton | Action / toggle label | text
+"Import…"
+
+[C1183] line 76 | ListView | Options / dynamic catalog | model
+browser.rows
+
+[C1184] line 97 | Text | Visible label / information | text
+row.modelData.title || row.modelData.name || "Untitled"
+
+[C1185] line 105 | Text | Visible label / information | text
+browser.section === "songs" ? row.modelData.primaryLanguage || "Song" :
+                                                        browser.section === "media"
+                                                        ? row.modelData.kind : "Presentation"
+
+[C1186] line 119 | Text | Visible label / information | text
+"No matches. Try another search or add new content."
+
+
+Workspaces / Present — qml/workspaces/QuickAddDialog.qml
+Static path from Main
+[C1187] line 31 | Dialog | Dialog / data title | title
+"Quick Add"
+
+[C1188] line 38 | Dialog | Options / dynamic catalog | standardButtons
+Dialog.Close
+
+[C1189] line 49 | LibraryCaption | Visible label / information | text
+"Find or create content without leaving the live presentation."
+
+[C1190] line 56 | LibraryTabs | Options / dynamic catalog | options
+[
+                {
+                    text: "Songs",
+                    value: "songs"
+                },
+                {
+                    text: "Bible",
+                    value: "bible"
+                },
+                {
+                    text: "Quick Song",
+                    value: "quickSong"
+                },
+                {
+                    text: "Text",
+                    value: "text"
+                },
+                {
+                    text: "Media",
+                    value: "media"
+                },
+                {
+                    text: "Presentations",
+                    value: "presentations"
+                }
+            ]
+
+[C1191] line 58 | LibraryTabs | Label / binding | text
+"Songs",
+
+[C1192] line 62 | LibraryTabs | Label / binding | text
+"Bible",
+
+[C1193] line 66 | LibraryTabs | Label / binding | text
+"Quick Song",
+
+[C1194] line 70 | LibraryTabs | Label / binding | text
+"Text",
+
+[C1195] line 74 | LibraryTabs | Label / binding | text
+"Media",
+
+[C1196] line 78 | LibraryTabs | Label / binding | text
+"Presentations",
+
+[C1197] line 124 | LibraryCaption | Visible label / information | text
+"Bible"
+
+[C1198] line 132 | LibraryCombo | Options / dynamic catalog | model
+dialog.host.content.translations
+
+[C1199] line 146 | LibraryCaption | Visible label / information | text
+"Second Bible (optional)"
+
+[C1200] line 153 | LibraryCombo | Options / dynamic catalog | model
+[
+                            {
+                                id: "",
+                                title: "None (single Bible)"
+                            }
+                        ].concat(dialog.host.content.translations)
+
+[C1201] line 156 | LibraryCombo | Dialog / data title | title
+"None (single Bible)"
+
+[C1202] line 167 | LibraryCaption | Visible label / information | text
+"Reference or words"
+
+[C1203] line 175 | LibraryField | Input placeholder | placeholderText
+"John 3:16–18"
+
+[C1204] line 185 | LibraryButton | Action / toggle label | text
+"Preview passage"
+
+[C1205] line 195 | LibraryCaption | Visible label / information | text
+"Use a verse range to follow a longer reading. Spelling suggestions use installed book names."
+
+[C1206] line 214 | LibraryField | Input placeholder | placeholderText
+dialog.section === "quickSong" ? "Song name" : "Title"
+
+[C1207] line 215 | LibraryField | Label / binding | text
+dialog.controller.draft.title || ""
+
+[C1208] line 228 | LibraryTextArea | Label / binding | text
+dialog.controller.draft.text || ""
+
+[C1209] line 229 | LibraryTextArea | Input placeholder | placeholderText
+dialog.section === "quickSong" ? "Paste lyrics…" :
+
+[C1210] line 240 | LibraryField | Input placeholder | placeholderText
+"Tags (optional)"
+
+[C1211] line 241 | LibraryField | Label / binding | text
+dialog.controller.draft.tags || ""
+
+[C1212] line 255 | LibraryCaption | Visible label / information | text
+"Blank lines start new sections. Draft saved on this computer."
+
+[C1213] line 262 | LibraryButton | Action / toggle label | text
+"Preview"
+
+[C1214] line 276 | Text | Visible label / information | text
+dialog.controller.title || "Preview"
+
+[C1215] line 310 | Text | Visible label / information | text
+"Select content to preview"
+
+[C1216] line 321 | LibraryButton | Tooltip | hint
+"Previous preview slide"
+
+[C1217] line 328 | LibraryCaption | Visible label / information | text
+dialog.controller.slides.length ? (dialog.slideIndex + 1) + " / "
+                                                                + dialog.controller.slides.length :
+
+[C1218] line 337 | LibraryButton | Tooltip | hint
+"Next preview slide"
+
+[C1219] line 345 | LibraryCaption | Visible label / information | text
+dialog.controller.status
+
+[C1220] line 351 | LibraryButton | Action / toggle label | text
+"Save to library"
+
+[C1221] line 368 | LibraryButton | Action / toggle label | text
+"Insert next"
+
+[C1222] line 379 | LibraryButton | Action / toggle label | text
+"Present now"
+
+[C1223] line 409 | FileDialog | Dialog / data title | title
+"Choose an image, video or audio"
+
+[C1224] line 410 | FileDialog | Options / dynamic catalog | nameFilters
+["Media (*.png *.jpg *.jpeg *.webp *.gif *.bmp *.svg *.mp4 *.mov *.webm *.mkv *.m4v *.mp3 *.wav *.m4a *.aac *.flac *.ogg *.aiff *.aif *.opus)"]
+
+[C1225] line 419 | FileDialog | Dialog / data title | title
+"Choose a Selah presentation"
+
+[C1226] line 420 | FileDialog | Options / dynamic catalog | nameFilters
+["Selah presentation (*.json *.selah *.churchdeck)", "All files (*)"]
+
+
+Workspaces / Present — qml/workspaces/ScriptureSessionPreview.qml
+Static path from Main
+[C1227] line 49 | LibraryCaption | Visible label / information | text
+"Select a verse to preview"
+
+[C1228] line 65 | LibraryButton | Action / toggle label | text
+(preview.page + 1) + " / " + (preview.controller
+                                                ? preview.controller.slides.length : 0)
+
+
+Workspaces / Present — qml/workspaces/TextPresetDialog.qml
+Static path from Main
+[C1229] line 29 | Popup | Label / binding | text
+layer.name
+                                                                                                      || "Sing to the Lord",
+
+[C1230] line 174 | LibraryCaption | Visible label / information | text
+editor.editingId ? "Edit layer style" : "New layer style"
+
+[C1231] line 179 | LibraryButton | Action / toggle label | text
+"Cancel"
+
+[C1232] line 189 | LibraryField | Input placeholder | placeholderText
+"Style name"
+
+[C1233] line 190 | LibraryField | Accessibility | Accessible.name
+"Layer style name"
+
+[C1234] line 196 | LibraryCaption | Visible label / information | text
+"Save the arrangement and appearance of every text layer. Bound roles match across slides; other text layers match their order."
+
+[C1235] line 236 | LibraryCombo | Options / dynamic catalog | model
+editor.draft.layerStyles || []
+
+[C1236] line 239 | LibraryCombo | Accessibility | Accessible.name
+"Text layer to style"
+
+[C1237] line 249 | Repeater | Options / dynamic catalog | model
+[
+                            {
+                                key: "x",
+                                label: "X",
+                                max: 1919
+                            },
+                            {
+                                key: "y",
+                                label: "Y",
+                                max: 1079
+                            },
+                            {
+                                key: "width",
+                                label: "Width",
+                                max: 1920
+                            },
+                            {
+                                key: "height",
+                                label: "Height",
+                                max: 1080
+                            }
+                        ]
+
+[C1238] line 252 | Repeater | Label / binding | label
+"X",
+
+[C1239] line 257 | Repeater | Label / binding | label
+"Y",
+
+[C1240] line 262 | Repeater | Label / binding | label
+"Width",
+
+[C1241] line 267 | Repeater | Label / binding | label
+"Height",
+
+[C1242] line 278 | LibraryCaption | Visible label / information | text
+parent.modelData.label
+
+[C1243] line 289 | SpinBox | Accessibility | Accessible.name
+"Layer " + parent.modelData.label
+
+[C1244] line 302 | LibraryField | Label / binding | text
+editor.activeStyle.readabilityFontFamily || "Arial"
+
+[C1245] line 303 | LibraryField | Accessibility | Accessible.name
+"Layer font family"
+
+[C1246] line 316 | SpinBox | Accessibility | Accessible.name
+"Layer font size"
+
+[C1247] line 324 | Repeater | Options / dynamic catalog | model
+[
+                            {
+                                key: "readabilityBold",
+                                label: "Bold"
+                            },
+                            {
+                                key: "readabilityItalic",
+                                label: "Italic"
+                            },
+                            {
+                                key: "readabilityUnderline",
+                                label: "Underline"
+                            }
+                        ]
+
+[C1248] line 327 | Repeater | Label / binding | label
+"Bold"
+
+[C1249] line 331 | Repeater | Label / binding | label
+"Italic"
+
+[C1250] line 335 | Repeater | Label / binding | label
+"Underline"
+
+[C1251] line 342 | LibraryButton | Action / toggle label | text
+modelData.label
+
+[C1252] line 344 | LibraryButton | Accessibility | Accessible.name
+"Layer " + modelData.label
+
+[C1253] line 356 | LibraryCombo | Options / dynamic catalog | model
+["Left", "Centre", "Right", "Justify"]
+
+[C1254] line 361 | LibraryCombo | Accessibility | Accessible.name
+"Layer horizontal alignment"
+
+[C1255] line 369 | LibraryCombo | Options / dynamic catalog | model
+["Top", "Middle", "Bottom"]
+
+[C1256] line 374 | LibraryCombo | Accessibility | Accessible.name
+"Layer vertical alignment"
+
+[C1257] line 388 | Repeater | Options / dynamic catalog | model
+[
+                            {
+                                key: "readabilityColor",
+                                label: "Text colour"
+                            },
+                            {
+                                key: "readabilityOutlineColor",
+                                label: "Outline colour"
+                            },
+                            {
+                                key: "readabilityShadowColor",
+                                label: "Shadow colour"
+                            },
+                            {
+                                key: "readabilityBacking",
+                                label: "Text box backing · alpha supported"
+                            }
+                        ]
+
+[C1258] line 391 | Repeater | Label / binding | label
+"Text colour"
+
+[C1259] line 395 | Repeater | Label / binding | label
+"Outline colour"
+
+[C1260] line 399 | Repeater | Label / binding | label
+"Shadow colour"
+
+[C1261] line 403 | Repeater | Label / binding | label
+"Text box backing · alpha supported"
+
+[C1262] line 413 | LibraryCaption | Visible label / information | text
+parent.modelData.label
+
+[C1263] line 418 | ColorField | Label / binding | label
+parent.modelData.label
+
+[C1264] line 433 | CheckBox | Action / toggle label | text
+"Text shadow"
+
+[C1265] line 440 | Repeater | Options / dynamic catalog | model
+[
+                        {
+                            key: "readabilityOutlineWidth",
+                            label: "Outline width",
+                            max: 12,
+                            factor: 1,
+                            suffix: " px"
+                        },
+                        {
+                            key: "readabilityShadowOpacity",
+                            label: "Shadow opacity",
+                            max: 100,
+                            factor: 100,
+                            suffix: "%"
+                        },
+                        {
+                            key: "readabilityShadowBlur",
+                            label: "Shadow softness",
+                            max: 100,
+                            factor: 100,
+                            suffix: "%"
+                        },
+                        {
+                            key: "readabilityShadowOffset",
+                            label: "Shadow distance",
+                            max: 20,
+                            factor: 1,
+                            suffix: " px"
+                        },
+                        {
+                            key: "readabilityDim",
+                            label: "Background dimming",
+                            max: 85,
+                            factor: 100,
+                            suffix: "%"
+                        }
+                    ]
+
+[C1266] line 443 | Repeater | Label / binding | label
+"Outline width",
+
+[C1267] line 450 | Repeater | Label / binding | label
+"Shadow opacity",
+
+[C1268] line 457 | Repeater | Label / binding | label
+"Shadow softness",
+
+[C1269] line 464 | Repeater | Label / binding | label
+"Shadow distance",
+
+[C1270] line 471 | Repeater | Label / binding | label
+"Background dimming",
+
+[C1271] line 484 | LibraryCaption | Visible label / information | text
+parent.modelData.label
+
+[C1272] line 495 | Slider | Accessibility | Accessible.name
+parent.modelData.label
+
+[C1273] line 502 | LibraryCaption | Visible label / information | text
+Math.round((editor.activeStyle[parent.modelData.key] || 0)
+                                             * parent.modelData.factor) + parent.modelData.suffix
+
+[C1274] line 512 | LibraryCaption | Visible label / information | text
+editor.error
+
+[C1275] line 522 | LibraryButton | Action / toggle label | text
+"Delete"
+
+[C1276] line 538 | LibraryButton | Action / toggle label | text
+"Save a copy"
+
+[C1277] line 545 | LibraryButton | Action / toggle label | text
+"Save & use"
+
+[C1278] line 557 | ColorDialog | Options / dynamic catalog | options
+ColorDialog.ShowAlphaChannel
+
+
+Workspaces / Present — qml/workspaces/WorkspaceNavigation.qml
+Static path from Main
+[C1279] line 62 | Text | Visible label / information | text
+"Selah"
+
+[C1280] line 92 | Repeater | Options / dynamic catalog | model
+[
+                        {
+                            text: "Programs",
+                            value: "programs",
+                            icon: "list-ordered"
+                        },
+                        {
+                            text: "Libraries",
+                            value: "libraries",
+                            icon: "layers"
+                        },
+                        {
+                            text: "Design",
+                            value: "design",
+                            icon: "pen-tool"
+                        },
+                        {
+                            text: "Present",
+                            value: "present",
+                            icon: "monitor-play"
+                        }
+                    ]
+
+[C1281] line 94 | Repeater | Label / binding | text
+"Programs",
+
+[C1282] line 99 | Repeater | Label / binding | text
+"Libraries",
+
+[C1283] line 104 | Repeater | Label / binding | text
+"Design",
+
+[C1284] line 109 | Repeater | Label / binding | text
+"Present",
+
+[C1285] line 119 | LibraryButton | Action / toggle label | text
+modelData.text
+
+[C1286] line 125 | LibraryButton | Tooltip | hint
+modelData.text + " workspace"
+
+[C1287] line 139 | LibraryButton | Action / toggle label | text
+"Luma"
+
+[C1288] line 144 | LibraryButton | Tooltip | hint
+"Open Luma, your local assistant"
+
+[C1289] line 169 | LibraryButton | Action / toggle label | text
+"Outputs"
+
+[C1290] line 183 | LibraryButton | Tooltip | hint
+navigation.host.remote.running ? "Remote control is running" :
+
+[C1291] line 207 | LibraryButton | Tooltip | hint
+"Getting started and user guides"
+
+[C1292] line 208 | LibraryButton | Accessibility | Accessible.name
+"Open user guide"
+
+[C1293] line 233 | LibraryButton | Tooltip | hint
+(LibraryStyle.dark ? "Switch to light appearance" :
+                                           "Switch to dark appearance")
+                      + " · Right-click for System"
+
+[C1294] line 275 | Repeater | Options / dynamic catalog | model
+[
+                                {
+                                    label: "Light",
+                                    value: "light"
+                                },
+                                {
+                                    label: "Dark",
+                                    value: "dark"
+                                },
+                                {
+                                    label: "Use system setting",
+                                    value: "system"
+                                }
+                            ]
+
+[C1295] line 277 | Repeater | Label / binding | label
+"Light",
+
+[C1296] line 281 | Repeater | Label / binding | label
+"Dark",
+
+[C1297] line 285 | Repeater | Label / binding | label
+"Use system setting",
+
+[C1298] line 294 | LibraryButton | Action / toggle label | text
+modelData.label
+
+
+rendering — qml/rendering/MediaLayer.qml
+Static path from Main
+[C0959] line 163 | Text | Visible label / information | text
+"♫  AUDIO"
+
+[C0960] line 180 | Text | Visible label / information | text
+media.problem.length ? media.problem : "VIDEO"
+
+
+rendering — qml/rendering/SlideLayer.qml
+Static path from Main
+[C0961] line 76 | TextEdit | Label / binding | text
+TextFormatting.html(displayData)
+
+
+rendering — qml/rendering/SlideRenderer.qml
+Static path from Main
+[C0962] line 145 | Repeater | Options / dynamic catalog | model
+layers

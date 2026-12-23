@@ -31,7 +31,7 @@ Popup {
             Text {
                 text: "Backup & restore"
                 color: LibraryStyle.text
-                font.pixelSize: 22
+                font.pixelSize: LibraryStyle.typeDialog
                 Layout.fillWidth: true
             }
 

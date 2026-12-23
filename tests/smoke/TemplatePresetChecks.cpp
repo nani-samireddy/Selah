@@ -46,7 +46,8 @@ struct Capture : std::enable_shared_from_this<Capture> {
                 qApp->exit(275);
                 return;
             }
-            qInfo() << "Rendered" << layouts.size() << "preset layouts; text overflows:" << overflows;
+            qInfo() << "Rendered" << layouts.size()
+                    << "preset layouts; text overflows:" << overflows;
             qApp->exit(overflows ? 272 : 0);
             return;
         }
@@ -60,6 +61,7 @@ struct Capture : std::enable_shared_from_this<Capture> {
         }
         const auto slide = slides[0].toMap();
         renderer->setProperty("backgroundColor", slide["background"]);
+        renderer->setProperty("backgroundFill", slide.value("backgroundFill", QVariantMap()));
         renderer->setProperty("ambientOpacity", slide["ambientOpacity"]);
         renderer->setProperty("elements", slide["elements"]);
         auto self = shared_from_this();
@@ -122,7 +124,7 @@ void runTemplatePresetChecks(QQmlApplicationEngine &engine, const QString &folde
             capture->layouts.append(value);
         }
     }
-    if (capture->layouts.size() != 19) {
+    if (capture->layouts.size() != 37) {
         qApp->exit(270);
         return;
     }

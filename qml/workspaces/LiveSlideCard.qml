@@ -7,6 +7,7 @@ ColumnLayout {
 
     required property var controller
     property bool next: false
+    property string heading: "AUDIENCE"
     property real previewHeightLimit: 10000
     property bool available: next ? controller.liveIndex + 1 < controller.liveCount :
                                     controller.hasAudienceContent
@@ -15,9 +16,9 @@ ColumnLayout {
 
     RowLayout {
         Text {
-            text: card.next ? "UP NEXT" : "AUDIENCE"
+            text: card.next ? "UP NEXT" : card.heading
             color: card.next ? LibraryStyle.muted : LibraryStyle.dark ? "#B5D8C1" : "#306044"
-            font.pixelSize: 10
+            font.pixelSize: LibraryStyle.typeMetadata
             font.letterSpacing: 1.2
         }
 
@@ -26,7 +27,7 @@ ColumnLayout {
                                                 card.controller.audienceTitle) : card.next
                                    ? "End of presentation" : "Nothing live"
             color: LibraryStyle.tone("#DDDDDD")
-            font.pixelSize: 12
+            font.pixelSize: LibraryStyle.typeMetadata
             elide: Text.ElideRight
             Layout.fillWidth: true
         }
@@ -64,8 +65,8 @@ ColumnLayout {
             controller: card.controller
             scale: frame.width / 1920
             transformOrigin: Item.TopLeft
-            videoEnabled: false
-            playing: false
+            videoEnabled: card.controller.compositionEnabled && card.visible
+            playing: card.controller.compositionEnabled && card.controller.playing
         }
 
         Rectangle {
@@ -79,7 +80,7 @@ ColumnLayout {
             anchors.centerIn: parent
             text: card.next ? "End of presentation" : "No presentation is live"
             color: LibraryStyle.tone("#777777")
-            font.pixelSize: 13
+            font.pixelSize: LibraryStyle.typeControl
         }
     }
 }

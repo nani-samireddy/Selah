@@ -25,6 +25,7 @@ OutputManager::OutputManager(QObject *parent)
         emit stateChanged();
     });
     QSettings settings;
+    loadTextPresets();
     m_audienceDisplay = settings.value("outputs/audience").toString();
     m_musicianView = settings.value("outputs/musicianView", false).toBool();
     m_stageDisplay = settings.value("outputs/stage").toString();
@@ -333,7 +334,14 @@ void OutputManager::blackout(const QString &role, bool value) {
 }
 
 void OutputManager::clearText(bool value) {
-    finishTransition();
+    if (m_textCleared == value) {
+        return;
+    }
+    if (m_compositionEnabled && !defaultImageShowing()) {
+        prepareTransition(liveSlide());
+    } else {
+        finishTransition();
+    }
     m_textCleared = value;
     emit stateChanged();
 }
@@ -535,6 +543,17 @@ bool OutputManager::showDefaultImage(bool showing) {
 
 QVariantList OutputManager::audienceElements() const {
     auto elements = defaultImageShowing() ? m_defaultImageLive : liveElements();
+    if (m_compositionEnabled && !defaultImageShowing()) {
+        QVariantList composed = m_compositionBackground["elements"].toList();
+        for (const auto &element : elements) {
+            const auto kind = element.toMap()["kind"].toString();
+            if (kind == "text" || kind == "audio"
+                || element.toMap()["compositionRole"] == "decoration") {
+                composed.append(element);
+            }
+        }
+        elements = composed;
+    }
     bool audioOnly = !elements.isEmpty();
     for (const auto &value : elements) {
         audioOnly &= value.toMap()["kind"] == "audio";
@@ -549,11 +568,15 @@ QVariantList OutputManager::audienceElements() const {
 }
 
 QString OutputManager::audienceBackground() const {
-    return defaultImageShowing() ? "#000000" : liveBackground();
+    return defaultImageShowing() ? "#000000"
+        : m_compositionEnabled   ? m_compositionBackground.value("background", "#000000").toString()
+                                 : liveBackground();
 }
 
 double OutputManager::audienceAmbientOpacity() const {
-    return defaultImageShowing() ? 0 : liveAmbientOpacity();
+    return defaultImageShowing() ? 0
+        : m_compositionEnabled   ? m_compositionBackground.value("ambientOpacity", 0).toDouble()
+                                 : liveAmbientOpacity();
 }
 
 QString OutputManager::audienceTitle() const {
@@ -656,7 +679,7 @@ QVariantList OutputManager::liveOrder() const {
     for (int index = 0; index < m_liveSlides.size(); ++index) {
         const auto slide = m_liveSlides[index].toMap();
         result.append(QVariantMap { { "index", index }, { "title", slide.value("name") },
-            { "quickAddition", slide.value("quickAddition", false) },
+            { "slide", slide }, { "quickAddition", slide.value("quickAddition", false) },
             { "itemId", slide.value("programItemId") },
             { "itemTitle", slide.value("programItemTitle") },
             { "section", slide.value("programSection") } });

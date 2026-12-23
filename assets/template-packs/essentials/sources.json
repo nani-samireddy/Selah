@@ -1,0 +1,28 @@
+{
+  "description": "Original Selah layouts and SVG ornaments. No Sunday Screens content files are included.",
+  "references": [
+    {
+      "url": "https://sundayscreens.com/service-slides/minimalblue",
+      "idea": "Restrained blue palette and circular framing"
+    },
+    {
+      "url": "https://sundayscreens.com/service-slides/mixedserif",
+      "idea": "Editorial serif/sans hierarchy with structural rules"
+    },
+    {
+      "url": "https://sundayscreens.com/worship-backgrounds/horizongradients",
+      "idea": "Uncluttered gradient worship backgrounds"
+    },
+    {
+      "url": "https://sundayscreens.com/worship-backgrounds/arches",
+      "idea": "Architectural framing; adapted as a simple flat border, not their rendered tunnel"
+    }
+  ],
+  "fonts": [
+    "Public Sans",
+    "Cormorant Garamond",
+    "Noto Sans Telugu"
+  ],
+  "assets": "Original SVG ornaments; editable native canvas gradients; existing OFL fonts",
+  "motion": "Static layouts; no loop video is bundled"
+}

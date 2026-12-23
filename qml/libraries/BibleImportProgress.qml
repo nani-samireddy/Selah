@@ -22,7 +22,7 @@ ColumnLayout {
                                           ? "Downloading Bible…" : "Connecting to GitHub…") :
                                          "Importing and indexing…"
             font.family: LibraryStyle.fontFamily
-            font.pixelSize: 11
+            font.pixelSize: LibraryStyle.typeMetadata
             color: LibraryStyle.text
             Layout.fillWidth: true
         }
@@ -38,7 +38,7 @@ ColumnLayout {
                                                                                             progress.fraction
                                                                                             * 100) + "%" :
                                                                                         " MB")
-            font.pixelSize: 10
+            font.pixelSize: LibraryStyle.typeMetadata
             color: LibraryStyle.muted
         }
     }

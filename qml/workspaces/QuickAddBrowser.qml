@@ -96,7 +96,7 @@ ColumnLayout {
                 Text {
                     text: row.modelData.title || row.modelData.name || "Untitled"
                     color: LibraryStyle.text
-                    font.pixelSize: 13
+                    font.pixelSize: LibraryStyle.typeControl
                     width: parent.width
                     elide: Text.ElideRight
                 }
@@ -106,7 +106,7 @@ ColumnLayout {
                                                         browser.section === "media"
                                                         ? row.modelData.kind : "Presentation"
                     color: LibraryStyle.muted
-                    font.pixelSize: 11
+                    font.pixelSize: LibraryStyle.typeMetadata
                 }
             }
 
@@ -121,7 +121,7 @@ ColumnLayout {
             width: parent.width - 20
             wrapMode: Text.Wrap
             horizontalAlignment: Text.AlignHCenter
-            font.pixelSize: 12
+            font.pixelSize: LibraryStyle.typeMetadata
         }
     }
 }

@@ -18,8 +18,10 @@ void runQuickAddUiChecks(QQmlApplicationEngine &engine, const QString &folder) {
     }
     auto quick
         = qobject_cast<QuickAddController *>(window->property("quickAdd").value<QObject *>());
+    auto scripture = qobject_cast<QuickAddController *>(
+        window->property("scriptureSession").value<QObject *>());
     auto outputs = qobject_cast<OutputManager *>(window->property("outputs").value<QObject *>());
-    if (!quick || !outputs) {
+    if (!quick || !scripture || !outputs) {
         qApp->exit(471);
         return;
     }
@@ -114,9 +116,10 @@ void runQuickAddUiChecks(QQmlApplicationEngine &engine, const QString &folder) {
                             qInfo() << "Quick Add and editor UI checks passed: preview, spelling, "
                                        "present now, resume, insert next and slides below toolbar.";
                             window->setProperty("activeWorkspace", "present");
-                            auto scriptureOpen = VisualLookup::find(
-                                window->contentItem(), "scriptureSessionOpenButton");
-                            QMetaObject::invokeMethod(scriptureOpen, "clicked");
+                            auto scriptureTabs = VisualLookup::find(
+                                window->contentItem(), "presentationModeSelector");
+                            QMetaObject::invokeMethod(
+                                scriptureTabs, "chosen", Q_ARG(QString, "scripture"));
                             QTimer::singleShot(350, &engine, [=, &engine] {
                                 auto browser
                                     = window->findChild<QObject *>("scriptureSessionBible");
@@ -128,10 +131,10 @@ void runQuickAddUiChecks(QQmlApplicationEngine &engine, const QString &folder) {
                                     Q_ARG(QVariant, "engwebp"), Q_ARG(QVariant, "JHN"),
                                     Q_ARG(QVariant, 3), Q_ARG(QVariant, 16), Q_ARG(QVariant, 16));
                                 QTimer::singleShot(400, &engine, [=, &engine] {
-                                    if (quick->slides().isEmpty()
+                                    if (scripture->slides().isEmpty()
                                         || outputs->liveText() != "Original live content") {
                                         qCritical()
-                                            << "Scripture preview failed" << quick->status();
+                                            << "Scripture preview failed" << scripture->status();
                                         qApp->exit(482);
                                         return;
                                     }

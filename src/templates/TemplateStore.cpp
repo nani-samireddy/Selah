@@ -7,6 +7,7 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QSaveFile>
+#include <QSet>
 #include <QSqlError>
 #include <QSqlQuery>
 #include <QStandardPaths>
@@ -132,6 +133,37 @@ bool TemplateStore::installPreset(const QVariantMap &definition) {
     return !layout(id).isEmpty() || !persist(definition).isEmpty();
 }
 
+QString TemplateStore::duplicateTemplate(const QString &id) {
+    auto copy = layout(id);
+    if (copy.isEmpty()) {
+        setStatus("The template to duplicate could not be found");
+        return {};
+    }
+    QSet<QString> names;
+    for (const auto &value : layouts()) {
+        names.insert(value.toMap()["name"].toString().toCaseFolded());
+    }
+    const auto base = copy["name"].toString().left(180) + " copy";
+    auto name = base;
+    for (int number = 2; names.contains(name.toCaseFolded()); ++number) {
+        name = base + " " + QString::number(number);
+    }
+    copy.remove("id");
+    copy.remove("revision");
+    copy["name"] = name;
+    auto slide = copy["slide"].toMap();
+    auto layers = slide["elements"].toList();
+    for (auto &value : layers) {
+        auto layer = value.toMap();
+        layer["uid"] = QUuid::createUuid().toString(QUuid::WithoutBraces);
+        value = layer;
+    }
+    slide["elements"] = layers;
+    slide["name"] = name;
+    copy["slide"] = slide;
+    return persist(copy);
+}
+
 bool TemplateStore::retireLegacyPresets() {
     if (!m_db.transaction()) {
         setStatus("Could not archive the previous template pack: " + m_db.lastError().text());
@@ -152,18 +184,21 @@ bool TemplateStore::retireLegacyPresets() {
             || definition["revision"].toInt() != 1) {
             continue;
         }
-        statement.prepare("INSERT OR IGNORE INTO retired_templates SELECT * FROM templates WHERE id=?");
+        statement.prepare(
+            "INSERT OR IGNORE INTO retired_templates SELECT * FROM templates WHERE id=?");
         statement.addBindValue(id);
         if (!statement.exec()) {
             m_db.rollback();
-            setStatus("Could not archive the previous template pack: " + statement.lastError().text());
+            setStatus(
+                "Could not archive the previous template pack: " + statement.lastError().text());
             return false;
         }
         statement.prepare("DELETE FROM templates WHERE id=?");
         statement.addBindValue(id);
         if (!statement.exec()) {
             m_db.rollback();
-            setStatus("Could not retire the previous template pack: " + statement.lastError().text());
+            setStatus(
+                "Could not retire the previous template pack: " + statement.lastError().text());
             return false;
         }
     }

@@ -42,6 +42,15 @@ QVariantMap populate(const QVariantMap &definition, const QVariantMap &context, 
                 }
             }
         }
+        if (box["kind"] == "image" || box["kind"] == "video") {
+            const auto role = box.value("compositionRole", "auto").toString();
+            if (role == "auto") {
+                const bool backdrop
+                    = box["name"].toString().contains("background", Qt::CaseInsensitive)
+                    && box["width"].toDouble() >= 1900 && box["height"].toDouble() >= 1060;
+                box["compositionRole"] = backdrop ? "background" : "decoration";
+            }
+        }
         value = box;
     }
     slide["elements"] = elements;
@@ -288,6 +297,13 @@ QVariantList TemplateComposer::scriptureSlides(
             page["sourceKind"] = "scripture";
             page["sourceId"] = verse["translation"];
             page["sourceReference"] = reference;
+            if (!verse["book"].toString().isEmpty() && verse["chapter"].toInt() > 0
+                && verse["verse"].toInt() > 0) {
+                page["sourceLocation"] = QVariantMap { { "book", verse["book"].toString() },
+                    { "chapter", verse["chapter"].toInt() }, { "verse", verse["verse"].toInt() },
+                    { "translation", verse["translation"].toString() },
+                    { "reference", reference } };
+            }
             page["sourceCopyright"] = verse["copyright"];
             page["sourceLicense"] = verse["license"];
             if (dual) {

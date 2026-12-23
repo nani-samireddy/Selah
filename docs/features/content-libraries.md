@@ -166,3 +166,9 @@ Media cards use thumbnails up to 1280 × 720 and open an original-file viewer wh
 clicked. Images support Fit and 100%; videos support play/pause, seeking and mute.
 Closing the viewer releases playback. Previewing media does not add it to a program
 or change the live snapshot.
+
+In Present's **Live composition** and **Scripture** modes, the Backgrounds bank groups media under
+collapsible tag headings with item counts. Media carrying several tags appears in each matching
+group; items without tags appear under **Untagged**. Search names or tags, or use the existing tag
+filter to focus on one group. Click a group heading to collapse or expand it, and select a media
+card to take that background live. Edit tags in Libraries → Media.

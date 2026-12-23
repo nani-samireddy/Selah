@@ -146,6 +146,6 @@ ColumnLayout {
         text: "Add sections in the order you want to sing them."
         color: LibraryStyle.muted
         font.family: LibraryStyle.fontFamily
-        font.pixelSize: 12
+        font.pixelSize: LibraryStyle.typeMetadata
     }
 }

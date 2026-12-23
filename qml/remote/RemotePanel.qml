@@ -33,7 +33,7 @@ Popup {
             Text {
                 text: "Remote control"
                 color: LibraryStyle.tone("#EEEEEE")
-                font.pixelSize: 22
+                font.pixelSize: LibraryStyle.typeDialog
                 Layout.fillWidth: true
             }
 
@@ -48,7 +48,7 @@ Popup {
         Text {
             text: panel.service.status
             color: panel.service.running ? "#ACCFB5" : LibraryStyle.tone("#999999")
-            font.pixelSize: 12
+            font.pixelSize: LibraryStyle.typeMetadata
             Layout.fillWidth: true
             wrapMode: Text.Wrap
         }
@@ -70,7 +70,7 @@ Popup {
                 visible: panel.service.running
                 text: panel.service.address
                 color: LibraryStyle.tone("#BBBBBB")
-                font.pixelSize: 13
+                font.pixelSize: LibraryStyle.typeControl
                 Layout.fillWidth: true
             }
 
@@ -93,7 +93,7 @@ Popup {
         Text {
             text: "Use a trusted local Wi-Fi network. HTTP pairing stays on your network. Allow local network access if your system asks."
             color: LibraryStyle.tone("#909090")
-            font.pixelSize: 12
+            font.pixelSize: LibraryStyle.typeMetadata
             wrapMode: Text.Wrap
             Layout.fillWidth: true
         }
@@ -165,21 +165,21 @@ Popup {
                         Text {
                             text: panel.speaker ? "Speaker pairing code" : "Controller pairing code"
                             color: LibraryStyle.tone("#A0A0A0")
-                            font.pixelSize: 12
+                            font.pixelSize: LibraryStyle.typeMetadata
                         }
 
                         Text {
                             text: panel.speaker ? panel.service.speakerCode :
                                                   panel.service.controllerCode
                             color: LibraryStyle.tone("#EEEEEE")
-                            font.pixelSize: 32
+                            font.pixelSize: LibraryStyle.typeMetric
                             font.letterSpacing: 5
                         }
 
                         Text {
                             text: "Scan the QR code, or open this address and enter the code:"
                             color: LibraryStyle.tone("#999999")
-                            font.pixelSize: 12
+                            font.pixelSize: LibraryStyle.typeMetadata
                             Layout.fillWidth: true
                             wrapMode: Text.Wrap
                         }
@@ -189,7 +189,7 @@ Popup {
                             readOnly: true
                             selectByMouse: true
                             color: LibraryStyle.tone("#CCCCCC")
-                            font.pixelSize: 13
+                            font.pixelSize: LibraryStyle.typeControl
                             wrapMode: TextEdit.WrapAnywhere
                             Layout.fillWidth: true
                         }
@@ -201,7 +201,7 @@ Popup {
                           ? "Speakers can see live and next text, translations, notes, messages and countdown. They cannot change slides." :
                             "Controllers can move through the live snapshot and blackout the audience. Previews are still images; video and audio stay on the computer."
                     color: LibraryStyle.tone("#999999")
-                    font.pixelSize: 12
+                    font.pixelSize: LibraryStyle.typeMetadata
                     wrapMode: Text.Wrap
                     Layout.fillWidth: true
                 }
@@ -215,14 +215,14 @@ Popup {
                 Text {
                     text: "Paired devices · " + panel.service.clients.length + " / 24"
                     color: LibraryStyle.tone("#DDDDDD")
-                    font.pixelSize: 14
+                    font.pixelSize: LibraryStyle.typeBody
                 }
 
                 Text {
                     text: "No devices paired yet"
                     visible: panel.service.clients.length === 0
                     color: LibraryStyle.tone("#777777")
-                    font.pixelSize: 12
+                    font.pixelSize: LibraryStyle.typeMetadata
                 }
 
                 Repeater {
@@ -246,7 +246,7 @@ Popup {
                         Text {
                             text: clientRow.modelData.role
                             color: LibraryStyle.tone("#888888")
-                            font.pixelSize: 12
+                            font.pixelSize: LibraryStyle.typeMetadata
                         }
 
                         StudioButton {

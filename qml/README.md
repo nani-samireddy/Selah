@@ -43,3 +43,9 @@ Design's Present slide action.
 rich-text editor and layer hitboxes. Resize previews use the shared renderer's
 transient geometry; release commits one patch. Keep the four corner handles in
 this overlay, rather than inside layer delegates that can be obscured or rebuilt.
+
+`workspaces/MediaCueBank.qml` groups reusable background cues by media tags in both Live
+Composition and Scripture mode. Sections are collapsible, include counts, and share the existing
+name/tag search and tag filter. Assets with multiple tags appear in each matching section;
+untagged assets have their own section. Grouping and collapse state belong to the view; taking a
+media cue still uses `OutputManager::setCompositionBackground`.

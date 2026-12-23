@@ -11,6 +11,7 @@ class OutputManager;
 // Stages spontaneous content independently of the editor and saved program.
 class QuickAddController final : public QObject {
     Q_OBJECT
+    Q_PROPERTY(QVariantMap readingLocation READ readingLocation NOTIFY readingChanged)
     Q_PROPERTY(QVariantList slides READ slides NOTIFY changed)
     Q_PROPERTY(QString title READ title NOTIFY changed)
     Q_PROPERTY(QString status READ status NOTIFY changed)
@@ -38,7 +39,8 @@ public:
         const QString &translation, const QString &query, const QString &secondary = QString());
     Q_INVOKABLE bool previewScripture(
         const QVariantList &verses, const QVariantMap &definition, int lines = 4);
-    Q_INVOKABLE bool presentScripture();
+    QVariantMap readingLocation() const;
+    Q_INVOKABLE bool presentScripture(int page = 0, bool composition = false);
     Q_INVOKABLE bool advanceScripture(int delta);
     Q_INVOKABLE bool previewDraft(bool song);
     Q_INVOKABLE bool previewMedia(const QVariantMap &asset);
@@ -49,6 +51,7 @@ public:
     Q_INVOKABLE void clearPreview();
 signals:
     void changed();
+    void readingChanged();
     void draftChanged();
 
 private:
@@ -59,7 +62,7 @@ private:
     OutputManager *m_outputs;
     QVariantMap m_draft;
     QVariantList m_slides;
-    QString m_scriptureKey, m_presentedScriptureKey;
+    QString m_scriptureKey;
     QString m_title, m_status = "Choose content to preview. The current slide stays live.";
     bool m_preferences;
     bool m_draftPreview = false, m_songDraft = false;

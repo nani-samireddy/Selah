@@ -164,6 +164,99 @@ QString BookMatcher::romanize(const QString &text) {
     return converted || !output.isEmpty() ? latinKey(output) : QString();
 }
 
+QVariantList BookMatcher::mentions(const QString &input, const QVariantList &known) {
+    const auto text = normalize(input);
+    if (text.size() > 2000) {
+        return {};
+    }
+    QVariantList hits;
+    const auto index = aliases(known);
+    for (auto it = index.cbegin(); it != index.cend(); ++it) {
+        for (const auto &alias : it.value()) {
+            auto matches = QRegularExpression("(?<![\\p{L}\\p{M}0-9])"
+                + QRegularExpression::escape(alias) + "(?![\\p{L}\\p{M}0-9])")
+                               .globalMatch(text);
+            while (matches.hasNext()) {
+                const auto m = matches.next();
+                hits.append(QVariantMap { { "code", it.key() }, { "start", m.capturedStart() },
+                    { "length", m.capturedLength() } });
+            }
+        }
+    }
+    // Speech recognizers can render an Indic name with different vowel marks,
+    // or in a neighbouring script. Compare its romanization to the same shared
+    // alias index, keeping ties for operator review rather than inventing a book.
+    auto words = QRegularExpression("[\\p{L}\\p{M}]+").globalMatch(text);
+    while (words.hasNext()) {
+        const auto word = words.next();
+        bool exact = false;
+        for (const auto &value : hits) {
+            const auto h = value.toMap();
+            exact |= word.capturedStart() >= h["start"].toInt()
+                && word.capturedEnd() <= h["start"].toInt() + h["length"].toInt();
+        }
+        const auto key = romanize(word.captured());
+        if (exact || key.size() < 5 || key.size() > 40) {
+            continue;
+        }
+        int best = 3;
+        QStringList codes;
+        for (auto it = index.cbegin(); it != index.cend(); ++it) {
+            for (const auto &alias : it.value()) {
+                if (alias.size() < 5 || qAbs(alias.size() - key.size()) > 2
+                    || !QRegularExpression("^[a-z]+$").match(alias).hasMatch()) {
+                    continue;
+                }
+                const int score = distance(key, alias);
+                if (score < best) {
+                    best = score;
+                    codes.clear();
+                }
+                if (score == best && !codes.contains(it.key())) {
+                    codes += it.key();
+                }
+            }
+        }
+        for (const auto &code : codes) {
+            hits += QVariantMap { { "code", code }, { "start", word.capturedStart() },
+                { "length", word.capturedLength() }, { "phonetic", best > 0 } };
+        }
+    }
+    std::sort(hits.begin(), hits.end(), [](const QVariant &a, const QVariant &b) {
+        return a.toMap()["length"].toInt() > b.toMap()["length"].toInt();
+    });
+    QVariantList result;
+    for (const auto &hit : hits) {
+        auto h = hit.toMap();
+        bool overlaps = false;
+        for (auto &accepted : result) {
+            auto a = accepted.toMap();
+            if (h["start"].toInt() < a["start"].toInt() + a["length"].toInt()
+                && a["start"].toInt() < h["start"].toInt() + h["length"].toInt()) {
+                overlaps = true;
+                if (h["start"] == a["start"] && h["length"] == a["length"]
+                    && h["code"] != a["code"]) {
+                    auto codes = a["codes"].toStringList();
+                    if (!codes.contains(h["code"].toString())) {
+                        codes += h["code"].toString();
+                        a["codes"] = codes;
+                        accepted = a;
+                    }
+                }
+                break;
+            }
+        }
+        if (!overlaps) {
+            h["codes"] = QStringList { h["code"].toString() };
+            result.append(h);
+        }
+    }
+    std::sort(result.begin(), result.end(), [](const QVariant &a, const QVariant &b) {
+        return a.toMap()["start"].toInt() < b.toMap()["start"].toInt();
+    });
+    return result;
+}
+
 BookMatcher::Result BookMatcher::resolve(
     const QString &input, const QVariantList &known, const QVariantList &available) {
     const auto text = normalize(input);

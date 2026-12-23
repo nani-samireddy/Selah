@@ -1,0 +1,66 @@
+{
+  "pack": "pexels",
+  "version": 1,
+  "templates": [],
+  "media": [
+    {
+      "file": "pastel-gradient.mp4",
+      "name": "Pexels · Pastel Gradient",
+      "kind": "video",
+      "tags": [
+        "Pexels",
+        "Motion",
+        "Pastel",
+        "Abstract",
+        "Light"
+      ]
+    },
+    {
+      "file": "soft-bokeh.mp4",
+      "name": "Pexels · Soft Bokeh",
+      "kind": "video",
+      "tags": [
+        "Pexels",
+        "Motion",
+        "Bokeh",
+        "Abstract",
+        "Light"
+      ]
+    },
+    {
+      "file": "purple-light.mp4",
+      "name": "Pexels · Purple Light",
+      "kind": "video",
+      "tags": [
+        "Pexels",
+        "Motion",
+        "Abstract",
+        "Dark",
+        "Worship"
+      ]
+    },
+    {
+      "file": "white-flow.mp4",
+      "name": "Pexels · White Flow",
+      "kind": "video",
+      "tags": [
+        "Pexels",
+        "Motion",
+        "Abstract",
+        "Light"
+      ]
+    },
+    {
+      "file": "forest-fog.mp4",
+      "name": "Pexels · Forest Fog",
+      "kind": "video",
+      "tags": [
+        "Pexels",
+        "Motion",
+        "Nature",
+        "Forest",
+        "Prayer"
+      ]
+    }
+  ]
+}

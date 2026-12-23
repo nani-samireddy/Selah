@@ -7,6 +7,10 @@
 int exportBundleExchangeFixture(const QString &path);
 int importBundleExchangeFixture(const QString &path, const QString &folder);
 int runBibleXmlChecks(const QString &realFile);
+int runCompositionChecks();
+int runSpeechChecks();
+int runSpeechAudioCheck(
+    const QString &model, const QString &wav, const QString &language, const QString &expected);
 
 int main(int argc, char **argv) {
     ApplicationSetup::prepareGraphicsEnvironment();
@@ -16,6 +20,18 @@ int main(int argc, char **argv) {
     app.setApplicationName("Church Deck Unit Verification");
     QStandardPaths::setTestModeEnabled(true);
     ApplicationSetup::registerBundledFonts();
+    if (app.arguments().contains("--speech")) {
+        return runSpeechChecks();
+    }
+    const int speechIndex = app.arguments().indexOf("--speech-audio");
+    if (speechIndex >= 0) {
+        return runSpeechAudioCheck(app.arguments().value(speechIndex + 1),
+            app.arguments().value(speechIndex + 2), app.arguments().value(speechIndex + 3, "en"),
+            app.arguments().value(speechIndex + 4, "JHN 3:16"));
+    }
+    if (app.arguments().contains("--composition")) {
+        return runCompositionChecks();
+    }
     if (app.arguments().contains("--template-presets")) {
         return TemplatePresets::selfTest();
     }

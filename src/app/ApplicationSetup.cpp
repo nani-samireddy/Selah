@@ -1,7 +1,9 @@
 #include "ApplicationSetup.h"
 #include <QFontDatabase>
 #include <QGuiApplication>
+#include <QSettings>
 #include <QStandardPaths>
+#include <QStyleHints>
 
 void ApplicationSetup::prepareGraphicsEnvironment() {
     // Grayscale glyph filtering keeps transparent NDI text free of LCD color fringes.
@@ -14,6 +16,10 @@ void ApplicationSetup::configure(QGuiApplication &app) {
     app.setApplicationName("Church Deck");
     app.setApplicationDisplayName("Selah");
     app.setApplicationVersion(SELAH_VERSION);
+    if (app.arguments().contains("--composition-smoke")) {
+        app.setApplicationName("Selah Composition Verification");
+        QStandardPaths::setTestModeEnabled(true);
+    }
     if (app.arguments().contains("--standby-smoke")) {
         app.setApplicationName("Selah Standby Verification");
         QStandardPaths::setTestModeEnabled(true);
@@ -98,6 +104,12 @@ void ApplicationSetup::configure(QGuiApplication &app) {
         app.setApplicationName("Church Deck Bible Import Verification");
         QStandardPaths::setTestModeEnabled(true);
     }
+    // Match native caption controls to the persisted appearance before the first
+    // window is created. QML keeps the scheme in sync for subsequent toggles.
+    const auto appearance = QSettings().value("Appearance/theme", "dark").toString();
+    app.styleHints()->setColorScheme(appearance == "light" ? Qt::ColorScheme::Light
+            : appearance == "system"                       ? Qt::ColorScheme::Unknown
+                                                           : Qt::ColorScheme::Dark);
 }
 
 void ApplicationSetup::registerBundledFonts() {

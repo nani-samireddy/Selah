@@ -13,6 +13,18 @@ ColumnLayout {
         label: record.title + (record.date ? " · " + record.date : "")
     }))
 
+    function loadSelection() {
+        if (selection.currentIndex < 0 || !programs.length)
+            return false;
+        if (host.loadProgramForPresentation(programs[selection.currentIndex].id)) {
+            message = "";
+            return true;
+        }
+        message = host.programs.items.length ? host.programs.status :
+                                               "This program has no slides. Add items in Programs first.";
+        return false;
+    }
+
     Layout.fillWidth: true
     spacing: 6
 
@@ -23,13 +35,10 @@ ColumnLayout {
         Layout.fillWidth: true
         spacing: 8
 
-        LibraryCaption {
-            text: "Program"
-        }
-
         LibraryCombo {
             id: selection
 
+            placeholderText: "Select a program…"
             objectName: "presentProgramSelector"
             Layout.fillWidth: true
             Layout.maximumWidth: 420
@@ -56,19 +65,11 @@ ColumnLayout {
             hint: (picker.host.outputs.audienceEnabled || (picker.host.ndi.active &&
                                                            !picker.host.ndi.diagnostic))
                   ? "Take program live" : "Load program"
-            iconName: "play"
+            iconName: "download"
             accented: true
             enabled: selection.currentIndex >= 0 && picker.programs.length > 0
 
-            onClicked: {
-                if (picker.host.loadProgramForPresentation(
-                            picker.programs[selection.currentIndex].id))
-                    picker.message = "";
-                else
-                    picker.message = picker.host.programs.items.length
-                            ? picker.host.programs.status :
-                              "This program has no slides. Add items in Programs first.";
-            }
+            onClicked: picker.loadSelection()
         }
 
         Item {

@@ -43,7 +43,7 @@ Rectangle {
         anchors.verticalCenter: parent.verticalCenter
         text: field.caption
         color: LibraryStyle.tone("#818181")
-        font.pixelSize: 11
+        font.pixelSize: LibraryStyle.typeMetadata
     }
 
     ToolButton {
@@ -65,7 +65,7 @@ Rectangle {
             Text {
                 text: field.caption
                 color: LibraryStyle.muted
-                font.pixelSize: 11
+                font.pixelSize: LibraryStyle.typeMetadata
                 anchors.verticalCenter: parent.verticalCenter
             }
 
@@ -88,7 +88,7 @@ Rectangle {
         text: field.value
         color: LibraryStyle.tone("#DDDDDD")
         font.weight: Font.Normal
-        font.pixelSize: 12
+        font.pixelSize: LibraryStyle.typeControl
         selectByMouse: true
         horizontalAlignment: field.caption.length ? TextInput.AlignRight : TextInput.AlignLeft
         padding: 5

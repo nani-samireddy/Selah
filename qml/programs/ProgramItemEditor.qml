@@ -17,7 +17,7 @@ ColumnLayout {
     RowLayout {
         Text {
             text: "PREVIEW"
-            font.pixelSize: 10
+            font.pixelSize: LibraryStyle.typeMetadata
             font.letterSpacing: 1
             color: LibraryStyle.tone("#888888")
             Layout.fillWidth: true
@@ -29,7 +29,7 @@ ColumnLayout {
                                                                            + 1) + " / "
                                                                        + itemEditor.programView.store.selectedSlides.length :
                                                                        ""
-            font.pixelSize: 11
+            font.pixelSize: LibraryStyle.typeMetadata
             color: LibraryStyle.tone("#999999")
         }
     }
@@ -70,7 +70,7 @@ ColumnLayout {
             visible: !itemEditor.programView.store.selectedSlides.length
             text: "Select a service item"
             color: LibraryStyle.tone("#777777")
-            font.pixelSize: 13
+            font.pixelSize: LibraryStyle.typeControl
         }
     }
 

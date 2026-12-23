@@ -39,7 +39,7 @@ RowLayout {
             text: editorBar.programView.store.title
             color: LibraryStyle.text
             font.family: LibraryStyle.fontFamily
-            font.pixelSize: 21
+            font.pixelSize: LibraryStyle.typePage
             font.weight: Font.Medium
             elide: Text.ElideRight
         }
@@ -50,7 +50,7 @@ RowLayout {
                       editorBar.programView.store.items.length === 1 ? " item" : " items")
             color: LibraryStyle.muted
             font.family: LibraryStyle.fontFamily
-            font.pixelSize: 12
+            font.pixelSize: LibraryStyle.typeMetadata
         }
     }
 
@@ -130,7 +130,7 @@ RowLayout {
 
     LibraryButton {
         objectName: "presentProgramButton"
-        text: editorBar.programView.workspaceMode ? "Present from here" : "Take slide live"
+        text: editorBar.programView.workspaceMode ? "Open in Present" : "Take slide live"
         iconName: "play"
         accented: true
         enabled: editorBar.programView.store.selectedSlides.length > 0

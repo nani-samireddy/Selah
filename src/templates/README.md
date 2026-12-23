@@ -22,3 +22,12 @@ than using an arbitrary word split. Lyric rows retain their existing word-based
 fallback. Automatic scripture generation also uses this composer. Each box can
 select `textSizing: shrink` with a bounded `minFontSize`; populated snapshots use
 measured fitted fonts without modifying the template definition.
+
+The original `worship` pack adds four reusable SVG canvas backgrounds with Lyrics and Scripture
+variants. The preset installer resolves `backgroundFill` image assets through the same hashed,
+repairable offline resource path as image layers. Background artwork is also available in Media.
+See `assets/template-packs/worship` for usage and provenance.
+
+The media-only `motion` pack installs twelve H.264 background loops with family/intensity names
+into Media and the live background bank. Manifests may list named, typed video assets without
+creating any layouts. Legacy string media entries remain images. See `assets/template-packs/motion`.

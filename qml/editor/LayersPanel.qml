@@ -96,7 +96,7 @@ StudioPanel {
             Text {
                 text: "Layers"
                 color: LibraryStyle.text
-                font.pixelSize: 12
+                font.pixelSize: LibraryStyle.typeMetadata
                 Layout.fillWidth: true
             }
 
@@ -170,21 +170,21 @@ StudioPanel {
 
                 StudioIcon {
                     name: "layers"
-                    tone: LibraryStyle.muted
+                    tone: LibraryStyle.text
                 }
 
                 Text {
                     text: panel.host.doc.slides[panel.host.doc.currentSlide].name
                     textFormat: Text.PlainText
-                    color: LibraryStyle.muted
-                    font.pixelSize: 11
+                    color: LibraryStyle.text
+                    font.pixelSize: LibraryStyle.typeMetadata
                     elide: Text.ElideRight
                     Layout.fillWidth: true
                 }
 
                 StudioMicroLabel {
                     text: "16:9"
-                    font.pixelSize: 9
+                    font.pixelSize: LibraryStyle.typeMetadata
                     font.letterSpacing: 0
                 }
             }
@@ -259,14 +259,15 @@ StudioPanel {
                             StudioIcon {
                                 name: row.modelData.kind === "image" ? "image" : row.modelData.kind
                                                                        === "video" ? "play" : "type"
-                                tone: LibraryStyle.muted
+                                tone: row.modelData.visible ? LibraryStyle.text : LibraryStyle.muted
                             }
 
                             Text {
                                 text: row.modelData.name
                                 textFormat: Text.PlainText
-                                color: row.selected ? LibraryStyle.text : LibraryStyle.muted
-                                font.pixelSize: 11
+                                color: row.modelData.visible ? LibraryStyle.text :
+                                                               LibraryStyle.muted
+                                font.pixelSize: LibraryStyle.typeMetadata
                                 elide: Text.ElideRight
                                 Layout.fillWidth: true
                             }
@@ -321,6 +322,7 @@ StudioPanel {
     }
 
     component LayerAction: StudioButton {
+        highContrast: true
         implicitWidth: 24
         implicitHeight: 26
         quiet: true

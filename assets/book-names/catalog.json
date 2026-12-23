@@ -929,6 +929,479 @@
       "names": [
         "प्रकाशितवाक्य"
       ]
+    },
+    {
+      "code": "GEN",
+      "language": "en",
+      "names": [
+        "Genesis"
+      ]
+    },
+    {
+      "code": "EXO",
+      "language": "en",
+      "names": [
+        "Exodus"
+      ]
+    },
+    {
+      "code": "LEV",
+      "language": "en",
+      "names": [
+        "Leviticus"
+      ]
+    },
+    {
+      "code": "NUM",
+      "language": "en",
+      "names": [
+        "Numbers"
+      ]
+    },
+    {
+      "code": "DEU",
+      "language": "en",
+      "names": [
+        "Deuteronomy"
+      ]
+    },
+    {
+      "code": "JOS",
+      "language": "en",
+      "names": [
+        "Joshua"
+      ]
+    },
+    {
+      "code": "JDG",
+      "language": "en",
+      "names": [
+        "Judges"
+      ]
+    },
+    {
+      "code": "RUT",
+      "language": "en",
+      "names": [
+        "Ruth"
+      ]
+    },
+    {
+      "code": "1SA",
+      "language": "en",
+      "names": [
+        "1 Samuel"
+      ]
+    },
+    {
+      "code": "2SA",
+      "language": "en",
+      "names": [
+        "2 Samuel"
+      ]
+    },
+    {
+      "code": "1KI",
+      "language": "en",
+      "names": [
+        "1 Kings"
+      ]
+    },
+    {
+      "code": "2KI",
+      "language": "en",
+      "names": [
+        "2 Kings"
+      ]
+    },
+    {
+      "code": "1CH",
+      "language": "en",
+      "names": [
+        "1 Chronicles"
+      ]
+    },
+    {
+      "code": "2CH",
+      "language": "en",
+      "names": [
+        "2 Chronicles"
+      ]
+    },
+    {
+      "code": "EZR",
+      "language": "en",
+      "names": [
+        "Ezra"
+      ]
+    },
+    {
+      "code": "NEH",
+      "language": "en",
+      "names": [
+        "Nehemiah"
+      ]
+    },
+    {
+      "code": "EST",
+      "language": "en",
+      "names": [
+        "Esther"
+      ]
+    },
+    {
+      "code": "JOB",
+      "language": "en",
+      "names": [
+        "Job"
+      ]
+    },
+    {
+      "code": "PSA",
+      "language": "en",
+      "names": [
+        "Psalms",
+        "Psalm"
+      ]
+    },
+    {
+      "code": "PRO",
+      "language": "en",
+      "names": [
+        "Proverbs"
+      ]
+    },
+    {
+      "code": "ECC",
+      "language": "en",
+      "names": [
+        "Ecclesiastes"
+      ]
+    },
+    {
+      "code": "SNG",
+      "language": "en",
+      "names": [
+        "Song of Songs"
+      ]
+    },
+    {
+      "code": "ISA",
+      "language": "en",
+      "names": [
+        "Isaiah"
+      ]
+    },
+    {
+      "code": "JER",
+      "language": "en",
+      "names": [
+        "Jeremiah"
+      ]
+    },
+    {
+      "code": "LAM",
+      "language": "en",
+      "names": [
+        "Lamentations"
+      ]
+    },
+    {
+      "code": "EZK",
+      "language": "en",
+      "names": [
+        "Ezekiel"
+      ]
+    },
+    {
+      "code": "DAN",
+      "language": "en",
+      "names": [
+        "Daniel"
+      ]
+    },
+    {
+      "code": "HOS",
+      "language": "en",
+      "names": [
+        "Hosea"
+      ]
+    },
+    {
+      "code": "JOL",
+      "language": "en",
+      "names": [
+        "Joel"
+      ]
+    },
+    {
+      "code": "AMO",
+      "language": "en",
+      "names": [
+        "Amos"
+      ]
+    },
+    {
+      "code": "OBA",
+      "language": "en",
+      "names": [
+        "Obadiah"
+      ]
+    },
+    {
+      "code": "JON",
+      "language": "en",
+      "names": [
+        "Jonah"
+      ]
+    },
+    {
+      "code": "MIC",
+      "language": "en",
+      "names": [
+        "Micah"
+      ]
+    },
+    {
+      "code": "NAM",
+      "language": "en",
+      "names": [
+        "Nahum"
+      ]
+    },
+    {
+      "code": "HAB",
+      "language": "en",
+      "names": [
+        "Habakkuk"
+      ]
+    },
+    {
+      "code": "ZEP",
+      "language": "en",
+      "names": [
+        "Zephaniah"
+      ]
+    },
+    {
+      "code": "HAG",
+      "language": "en",
+      "names": [
+        "Haggai"
+      ]
+    },
+    {
+      "code": "ZEC",
+      "language": "en",
+      "names": [
+        "Zechariah"
+      ]
+    },
+    {
+      "code": "MAL",
+      "language": "en",
+      "names": [
+        "Malachi"
+      ]
+    },
+    {
+      "code": "MAT",
+      "language": "en",
+      "names": [
+        "Matthew"
+      ]
+    },
+    {
+      "code": "MRK",
+      "language": "en",
+      "names": [
+        "Mark"
+      ]
+    },
+    {
+      "code": "LUK",
+      "language": "en",
+      "names": [
+        "Luke"
+      ]
+    },
+    {
+      "code": "JHN",
+      "language": "en",
+      "names": [
+        "John"
+      ]
+    },
+    {
+      "code": "ACT",
+      "language": "en",
+      "names": [
+        "Acts"
+      ]
+    },
+    {
+      "code": "ROM",
+      "language": "en",
+      "names": [
+        "Romans"
+      ]
+    },
+    {
+      "code": "1CO",
+      "language": "en",
+      "names": [
+        "1 Corinthians"
+      ]
+    },
+    {
+      "code": "2CO",
+      "language": "en",
+      "names": [
+        "2 Corinthians"
+      ]
+    },
+    {
+      "code": "GAL",
+      "language": "en",
+      "names": [
+        "Galatians"
+      ]
+    },
+    {
+      "code": "EPH",
+      "language": "en",
+      "names": [
+        "Ephesians"
+      ]
+    },
+    {
+      "code": "PHP",
+      "language": "en",
+      "names": [
+        "Philippians"
+      ]
+    },
+    {
+      "code": "COL",
+      "language": "en",
+      "names": [
+        "Colossians"
+      ]
+    },
+    {
+      "code": "1TH",
+      "language": "en",
+      "names": [
+        "1 Thessalonians"
+      ]
+    },
+    {
+      "code": "2TH",
+      "language": "en",
+      "names": [
+        "2 Thessalonians"
+      ]
+    },
+    {
+      "code": "1TI",
+      "language": "en",
+      "names": [
+        "1 Timothy"
+      ]
+    },
+    {
+      "code": "2TI",
+      "language": "en",
+      "names": [
+        "2 Timothy"
+      ]
+    },
+    {
+      "code": "TIT",
+      "language": "en",
+      "names": [
+        "Titus"
+      ]
+    },
+    {
+      "code": "PHM",
+      "language": "en",
+      "names": [
+        "Philemon"
+      ]
+    },
+    {
+      "code": "HEB",
+      "language": "en",
+      "names": [
+        "Hebrews"
+      ]
+    },
+    {
+      "code": "JAS",
+      "language": "en",
+      "names": [
+        "James"
+      ]
+    },
+    {
+      "code": "1PE",
+      "language": "en",
+      "names": [
+        "1 Peter"
+      ]
+    },
+    {
+      "code": "2PE",
+      "language": "en",
+      "names": [
+        "2 Peter"
+      ]
+    },
+    {
+      "code": "1JN",
+      "language": "en",
+      "names": [
+        "1 John"
+      ]
+    },
+    {
+      "code": "2JN",
+      "language": "en",
+      "names": [
+        "2 John"
+      ]
+    },
+    {
+      "code": "3JN",
+      "language": "en",
+      "names": [
+        "3 John"
+      ]
+    },
+    {
+      "code": "JUD",
+      "language": "en",
+      "names": [
+        "Jude"
+      ]
+    },
+    {
+      "code": "REV",
+      "language": "en",
+      "names": [
+        "Revelation"
+      ]
+    },
+    {
+      "code": "PSA",
+      "language": "te-Latn",
+      "names": [
+        "keerthanalu",
+        "keertanalu",
+        "kirthanalu",
+        "kirtanalu"
+      ]
     }
   ]
 }

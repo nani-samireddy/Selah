@@ -2,6 +2,7 @@
 #include "AiChecks.h"
 #include "BackgroundChecks.h"
 #include "BibleImportChecks.h"
+#include "CompositionChecks.h"
 #include "ContentLibrary.h"
 #include "DualScriptureChecks.h"
 #include "EditorDocument.h"
@@ -133,6 +134,14 @@ int runRequestedDiagnostics(QGuiApplication &app, EditorDocument &document, Medi
         }
         runFontPreviewChecks(
             *fonts, document, outputs, engine, app.arguments()[fontPreviewIndex + 1]);
+    }
+    const int compositionIndex = app.arguments().indexOf("--composition-smoke");
+    if (compositionIndex >= 0) {
+        if (compositionIndex + 2 >= app.arguments().size()) {
+            return 960;
+        }
+        runCompositionOutputChecks(outputs, engine, app.arguments()[compositionIndex + 1],
+            app.arguments()[compositionIndex + 2]);
     }
     const int transitionIndex = app.arguments().indexOf("--transition-smoke");
     if (transitionIndex >= 0) {

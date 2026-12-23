@@ -5,6 +5,9 @@ import QtQuick.Controls
 ComboBox {
     id: control
 
+    property string placeholderText: "Select…"
+
+    Accessible.name: placeholderText
     implicitHeight: LibraryStyle.controlHeight
     implicitWidth: 180
     leftPadding: 10
@@ -13,7 +16,7 @@ ComboBox {
     bottomPadding: 0
     font.family: LibraryStyle.fontFamily
     font.weight: Font.Normal
-    font.pixelSize: 12
+    font.pixelSize: LibraryStyle.typeControl
     hoverEnabled: true
 
     background: Rectangle {
@@ -25,7 +28,8 @@ ComboBox {
     }
     contentItem: Text {
         renderType: Text.QtRendering
-        text: control.displayText
+        text: control.currentIndex < 0 && !control.displayText.length ? control.placeholderText :
+                                                                        control.displayText
         font: control.font
         color: control.enabled ? LibraryStyle.text : LibraryStyle.tone("#686868")
         verticalAlignment: Text.AlignVCenter

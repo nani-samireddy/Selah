@@ -153,7 +153,7 @@ Item {
             anchors.margins: 10
             text: dragState.sourceTitle
             textFormat: Text.PlainText
-            font.pixelSize: 12
+            font.pixelSize: LibraryStyle.typeMetadata
             color: LibraryStyle.tone("#EEEEEE")
             elide: Text.ElideRight
             verticalAlignment: Text.AlignVCenter

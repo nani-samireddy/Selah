@@ -1,0 +1,70 @@
+{
+  "checked": "2026-12-04",
+  "sources": [
+    {
+      "file": "pastel-gradient.mp4",
+      "name": "Pastel Gradient",
+      "creator": "Graphicfresh Studio",
+      "pexelsId": 40020393,
+      "page": "https://www.pexels.com/video/vibrant-abstract-pastel-gradient-background-40020393/",
+      "download": "https://videos.pexels.com/video-files/40020393/17081386_3840_2160_30fps.mp4",
+      "license": "https://www.pexels.com/license/",
+      "sourceSha256": "7651fc270f8ccb9614e5a3d34adb5d523a87ff1dcb2e700aa4f5f619687009a1",
+      "bundledSha256": "07018ca4bd9ac6d548245f73a795ce4feb3be6626d581889a807109629c49e44",
+      "processing": "1920x1080 H.264, 30 fps, silent; one-second tail/head dissolve for looping",
+      "sourceDuration": 20.0
+    },
+    {
+      "file": "soft-bokeh.mp4",
+      "name": "Soft Bokeh",
+      "creator": "Chandresh Uike",
+      "pexelsId": 29077646,
+      "page": "https://www.pexels.com/video/abstract-bokeh-light-video-background-29077646/",
+      "download": "https://videos.pexels.com/video-files/29077646/12566428_3840_2160_30fps.mp4",
+      "license": "https://www.pexels.com/license/",
+      "sourceSha256": "437dd5fc29132208e1b3613f33b545c6ba6ea2bb4cd2b55da1cd745e54b7b648",
+      "bundledSha256": "c978e51d1dd97f98cb717b276957f674d26a47cff44a040fec0c4ac5a8b92e60",
+      "processing": "1920x1080 H.264, 30 fps, silent; one-second tail/head dissolve for looping",
+      "sourceDuration": 20.02
+    },
+    {
+      "file": "purple-light.mp4",
+      "name": "Purple Light",
+      "creator": "Nicola Narracci",
+      "pexelsId": 39931520,
+      "page": "https://www.pexels.com/video/vibrant-abstract-light-streaks-animation-39931520/",
+      "download": "https://videos.pexels.com/video-files/39931520/17038283_1920_1080_30fps.mp4",
+      "license": "https://www.pexels.com/license/",
+      "sourceSha256": "6d9c4ed442f7555092e0fb88cbc5cd2420a36dad036de3bb3653e1a8e9a9f447",
+      "bundledSha256": "23d402f87f4f1e39bf8da46060b59dcb818c3f90bccdeed782d3d89b2346098e",
+      "processing": "1920x1080 H.264, 30 fps, silent; one-second tail/head dissolve for looping",
+      "sourceDuration": 10.0
+    },
+    {
+      "file": "white-flow.mp4",
+      "name": "White Flow",
+      "creator": "Chandresh Uike",
+      "pexelsId": 34645883,
+      "page": "https://www.pexels.com/video/dynamic-white-gradient-abstract-background-34645883/",
+      "download": "https://videos.pexels.com/video-files/34645883/14684393_3840_2160_30fps.mp4",
+      "license": "https://www.pexels.com/license/",
+      "sourceSha256": "3ee582209ec36e4aac55dc8c067e83c3faa295cbc2e9797c84e86beddc498cc9",
+      "bundledSha256": "b9c84eacbc08ace41c8f0315fa624235d61517b2502c49a915c44a4057bbbe6a",
+      "processing": "1920x1080 H.264, 30 fps, silent; one-second tail/head dissolve for looping",
+      "sourceDuration": 20.02
+    },
+    {
+      "file": "forest-fog.mp4",
+      "name": "Forest Fog",
+      "creator": "Dean Diemert",
+      "pexelsId": 14096474,
+      "page": "https://www.pexels.com/video/sunlight-over-fog-in-forest-14096474/",
+      "download": "https://videos.pexels.com/video-files/14096474/14096474-uhd_3840_2160_30fps.mp4",
+      "license": "https://www.pexels.com/license/",
+      "sourceSha256": "d9a095d6b758340f0f1ca3aa40007ae8a16f8e53861fe71ef3593fd209b5f385",
+      "bundledSha256": "8ce2056baaf75b31983744df40d9ab948a1b4b7dea332356cae6e542953850aa",
+      "processing": "1920x1080 H.264, 30 fps, silent; one-second tail/head dissolve for looping",
+      "sourceDuration": 24.426667
+    }
+  ]
+}

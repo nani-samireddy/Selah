@@ -8,6 +8,7 @@ Popup {
     id: panel
 
     property bool workspaceMode: false
+    property bool embeddedLive: false
     required property var library
     required property var templates
     required property var document
@@ -24,6 +25,7 @@ Popup {
                                                 || 1, chapter.first ?? 1, chapter.last ?? 1)
     property var verses: []
     property var selected: []
+    property int selectionAnchor: -1
     property string message: ""
     property var referenceChoices: []
     property var referenceResolution: ({})
@@ -56,8 +58,10 @@ Popup {
     }
     property var sessionController: null
     property var outputs: null
-    property var liveAnchor: ({})
-    property var liveFirstAnchor: ({})
+    readonly property var liveAnchor: sessionController ? sessionController.readingLocation : ({})
+    property string browseBook: ""
+    property int browseChapter: 1
+    property int browseVerse: 1
     property bool takePending: false
     readonly property var sessionPreferences: ({
                                                    bible: version.id || "",
@@ -89,21 +93,18 @@ Popup {
     }
 
     function presentSelection() {
+        const page = stagedPreview.page;
         stageSelection();
-        if (sessionController.presentScripture()) {
-            liveFirstAnchor = verses[selected[0]] || ({});
-            liveAnchor = verses[selected[selected.length - 1]] || ({});
-        }
+        if (sessionController.presentScripture(page, embeddedLive))
+            stagedPreview.page = page;
     }
 
-    // Traverse the installed chapter/book data, including sparse translations.
+    // Reading controls follow the live passage, including recovered sessions.
     function continueReading(delta) {
         if (sessionController.advanceScripture(delta))
             return;
-        const anchor = delta < 0 ? liveFirstAnchor : liveAnchor;
-        if (!anchor.book)
-            return;
-        navigatePassage(anchor, delta, true);
+        if (liveAnchor.book)
+            navigatePassage(liveAnchor, delta, true);
     }
 
     function handleNavigationKey(event) {
@@ -136,18 +137,18 @@ Popup {
 
     // Arrow keys browse; only explicit presentation controls set takeLive.
     function navigatePassage(anchor, delta, takeLive) {
-        const books = library.books(version.id);
+        const translation = takeLive ? (anchor.translation || version.id) : version.id;
+        const books = library.books(translation);
         let b = books.findIndex(row => row.code === anchor.book);
         while (b >= 0 && b < books.length) {
-            const chapters = library.chapters(version.id, books[b].code);
+            const chapters = library.chapters(translation, books[b].code);
             let c = books[b].code === anchor.book ? chapters.findIndex(row => row.chapter
                                                                               === anchor.chapter) : (
                                                         delta > 0 ? 0 : chapters.length - 1);
             while (c >= 0 && c < chapters.length) {
                 const ch = chapters[c];
-                const rows = library.passage(version.id, books[b].code, ch.chapter, ch.first,
+                const rows = library.passage(translation, books[b].code, ch.chapter, ch.first,
                                              ch.last);
-
 
                 const candidates = rows.filter(row => row.book !== anchor.book || row.chapter
                                                       !== anchor.chapter || (delta > 0 ? row.verse
@@ -157,7 +158,7 @@ Popup {
                 if (candidates.length) {
                     const row = candidates[delta > 0 ? 0 : candidates.length - 1];
                     takePending = takeLive;
-                    openPassage(version.id, row.book, row.chapter, row.verse, row.verse);
+                    openPassage(translation, row.book, row.chapter, row.verse, row.verse);
                     return;
                 }
                 c += delta;
@@ -190,9 +191,19 @@ Popup {
         contentAdded(toProgram);
     }
 
+    function chooseChapter(number) {
+        chapterIndex = chapterList.findIndex(chapter => chapter.chapter === number);
+        browseBook = book.code || "";
+        browseChapter = number;
+        browseVerse = 1;
+        search.clear();
+        refresh();
+    }
+
     function refresh() {
         debounce.stop();
         selected = [];
+        selectionAnchor = -1;
         message = "";
         const resolution = searchMode ? library.resolveReference(version.id || "", search.text) : (
                                             {});
@@ -217,6 +228,9 @@ Popup {
         const bookIndex = bookList.findIndex(row => row.code === verse.book);
         if (bookIndex < 0)
             return;
+        browseBook = verse.book;
+        browseChapter = verse.chapter;
+        browseVerse = verse.verse;
         // Programmatic selection preserves the active search and its result indices.
         bookPicker.currentIndex = bookIndex;
         const nextChapter = chapterList.findIndex(row => row.chapter === verse.chapter);
@@ -227,15 +241,36 @@ Popup {
     }
 
     function choose(index) {
+        chooseWithModifiers(index, Qt.NoModifier);
+    }
+
+    function chooseWithModifiers(index, modifiers) {
+        if (index < 0 || index >= verses.length)
+            return;
         let rows = selected.slice();
-        let at = rows.indexOf(index);
-        if (at >= 0)
-            rows.splice(at, 1);
-        else
-            rows.push(index);
+        const range = liveMode && (modifiers & Qt.ShiftModifier);
+        const extend = modifiers & (Qt.ControlModifier | Qt.MetaModifier);
+        if (range) {
+            const anchor = selectionAnchor >= 0 ? selectionAnchor : index;
+            rows = [];
+            for (let i = Math.min(anchor, index); i <= Math.max(anchor, index); ++i)
+                rows.push(i);
+        } else if (liveMode && !extend) {
+            rows = [index];
+            selectionAnchor = index;
+        } else {
+            const at = rows.indexOf(index);
+            if (at >= 0)
+                rows.splice(at, 1);
+            else
+                rows.push(index);
+            selectionAnchor = index;
+        }
         rows.sort((a, b) => a - b);
         selected = rows;
-        syncSidebar(at < 0 ? verses[index] : rows.length ? verses[rows[rows.length - 1]] : null);
+        syncSidebar(rows.includes(index) ? verses[index] : rows.length ? verses[rows[rows.length
+                                                                                     - 1]] : null);
+        verseView.currentIndex = index;
         scriptureContent.forceActiveFocus();
     }
 
@@ -250,8 +285,9 @@ Popup {
         if (index < 0)
             return;
         scriptureContent.forceActiveFocus();
-        highlightedVerse = number;
+        syncSidebar(verses[index]);
         selected = [index];
+        selectionAnchor = index;
         verseView.forceLayout();
         verseView.currentIndex = index;
         verseView.positionViewAtIndex(index, ListView.Center);
@@ -298,7 +334,7 @@ Popup {
     y: workspaceMode ? 0 : (parent.height - height) / 2
     modal: !workspaceMode
     focus: true
-    padding: LibraryStyle.pagePadding
+    padding: embeddedLive ? 12 : LibraryStyle.pagePadding
 
     background: SquircleSurface {
         color: LibraryStyle.panel
@@ -309,8 +345,16 @@ Popup {
 
     onPairedSelectionChanged: if (liveMode)
                                   Qt.callLater(stageSelection)
-    onSelectedChanged: Qt.callLater(stageSelection)
-    onOpened: refresh()
+    onSelectedChanged: {
+        stagedPreview.page = 0;
+        stageSelection();
+    }
+    onOpened: {
+        if (!embeddedLive || !verses.length)
+            refresh();
+        else
+            stageSelection();
+    }
 
     Connections {
         function onBibleImported(translationId) {
@@ -349,13 +393,16 @@ Popup {
     ColumnLayout {
         id: scriptureContent
 
+        clip: panel.embeddedLive
         focus: true
         anchors.fill: parent
-        spacing: 16
+        spacing: panel.embeddedLive ? (panel.availableHeight < 400 ? 6 : 8) : 16
 
         Keys.onPressed: event => panel.handleNavigationKey(event)
 
         RowLayout {
+            visible: !panel.embeddedLive
+
             Column {
                 spacing: 5
 
@@ -363,7 +410,7 @@ Popup {
                     font.family: LibraryStyle.fontFamily
                     text: panel.liveMode ? "Scripture" : "Bible"
                     color: LibraryStyle.tone("#EEEEEE")
-                    font.pixelSize: 22
+                    font.pixelSize: LibraryStyle.typeDialog
                     font.weight: Font.Medium
                 }
 
@@ -373,7 +420,7 @@ Popup {
                           ? "Arrow keys browse verses. Only Present changes the live slide." :
                             "Find a passage. Bring the Word to the screen."
                     color: LibraryStyle.tone("#929292")
-                    font.pixelSize: 12
+                    font.pixelSize: LibraryStyle.typeMetadata
                 }
             }
 
@@ -405,18 +452,20 @@ Popup {
         }
 
         RowLayout {
+            objectName: "bibleTranslationRow"
             Layout.fillWidth: true
-            Layout.fillHeight: true
-            spacing: 24
+            spacing: 12
 
             ColumnLayout {
-                id: scriptureSidebar
+                Layout.fillWidth: true
+                Layout.preferredWidth: 1
+                Layout.minimumWidth: 0
+                spacing: 6
 
-                Layout.preferredWidth: 250
-                Layout.minimumWidth: 220
-                Layout.maximumWidth: 260
-                Layout.fillHeight: true
-                spacing: 12
+                LibraryCaption {
+                    visible: !panel.embeddedLive || panel.availableHeight >= 400
+                    text: "Bible"
+                }
 
                 LibraryCombo {
                     id: versionPicker
@@ -426,18 +475,40 @@ Popup {
                     model: panel.versions
                     textRole: "abbreviation"
                     Accessible.name: "Bible translation"
+                    placeholderText: "Select primary Bible…"
 
                     onActivated: {
-                        panel.liveAnchor = ({});
+                        const code = panel.bookList.some(row => row.code === panel.browseBook)
+                              ? panel.browseBook : (panel.bookList[0] || {}).code;
+                        const chapters = panel.library.chapters(panel.version.id, code || "");
+                        const ch = chapters.find(row => row.chapter === panel.browseChapter)
+                              || chapters[0];
                         secondaryPicker.currentIndex = 0;
-                        bookPicker.currentIndex = 0;
-                        panel.chapterIndex = 0;
-                        search.clear();
-                        panel.refresh();
+                        if (ch) {
+                            const verses = panel.library.passage(panel.version.id, code, ch.chapter, ch.first,
+                                                                 ch.last);
+                            const verse = verses.find(row => row.verse === panel.browseVerse)
+                                  || verses[0];
+
+
+                            if (verse)
+                                panel.openPassage(panel.version.id, code, ch.chapter, verse.verse,
+                                                  verse.verse);
+                        } else {
+                            panel.refresh();
+                        }
                     }
                 }
+            }
+
+            ColumnLayout {
+                Layout.fillWidth: true
+                Layout.preferredWidth: 1
+                Layout.minimumWidth: 0
+                spacing: 6
 
                 LibraryCaption {
+                    visible: !panel.embeddedLive || panel.availableHeight >= 400
                     text: "Second Bible (optional)"
                 }
 
@@ -448,13 +519,41 @@ Popup {
                     Layout.fillWidth: true
                     model: panel.secondaryVersions
                     textRole: "title"
+                    displayText: panel.embeddedLive ? (currentIndex > 0 ? "Second: " + currentText :
+                                                                          "Add a second Bible…") :
+                                                      currentText
                     Accessible.name: "Second Bible translation"
+                    placeholderText: "Select second Bible (optional)…"
 
                     onActivated: {
                         panel.message = "";
                         templateChoice.selectedId = "";
                     }
                 }
+            }
+        }
+
+        RowLayout {
+            id: passageBody
+
+            objectName: "scripturePassageBody"
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+            Layout.minimumHeight: 0
+            Layout.preferredHeight: 1
+            clip: panel.embeddedLive
+            spacing: panel.embeddedLive ? 16 : 24
+
+            ColumnLayout {
+                id: scriptureSidebar
+
+                Layout.minimumHeight: 0
+                clip: panel.embeddedLive
+                Layout.preferredWidth: panel.embeddedLive ? 190 : 250
+                Layout.minimumWidth: panel.embeddedLive ? 170 : 220
+                Layout.maximumWidth: panel.embeddedLive ? 210 : 260
+                Layout.fillHeight: true
+                spacing: panel.embeddedLive ? 6 : 12
 
                 LibraryCombo {
                     id: bookPicker
@@ -464,20 +563,38 @@ Popup {
                     model: panel.bookList
                     textRole: "name"
                     Accessible.name: "Bible book"
+                    placeholderText: "Select a book…"
 
                     onActivated: {
                         panel.chapterIndex = 0;
+                        panel.browseBook = panel.book.code || "";
+                        panel.browseChapter = 1;
+                        panel.browseVerse = 1;
                         search.clear();
                         panel.refresh();
                     }
                 }
 
+                LibraryCombo {
+                    objectName: "liveScriptureChapterPicker"
+                    visible: panel.embeddedLive
+                    Layout.fillWidth: true
+                    model: panel.chapterList.map(chapter => "Chapter " + chapter.chapter)
+                    currentIndex: panel.chapterIndex
+                    placeholderText: "Select a chapter…"
+                    Accessible.name: "Scripture chapter"
+
+                    onActivated: index => panel.chooseChapter(panel.chapterList[index].chapter)
+                }
+
                 LibraryCaption {
+                    visible: !panel.embeddedLive
                     text: "Chapters · " + panel.chapterList.length
                 }
 
                 ScriptureNumberGrid {
                     objectName: "bibleChapterGrid"
+                    visible: !panel.embeddedLive
                     Layout.fillWidth: true
                     Layout.minimumHeight: 32
                     Layout.maximumHeight: Math.max(32, (panel.availableHeight - 250) * 0.4)
@@ -488,12 +605,7 @@ Popup {
                     selectedNumber: panel.chapter.chapter || 1
                     accessiblePrefix: "Chapter"
 
-                    onChosen: number => {
-                        panel.chapterIndex = panel.chapterList.findIndex(chapter => chapter.chapter
-                                                                                    === number);
-                        search.clear();
-                        panel.refresh();
-                    }
+                    onChosen: number => panel.chooseChapter(number)
                 }
 
                 LibraryCaption {
@@ -502,7 +614,7 @@ Popup {
 
                 ScriptureNumberGrid {
                     objectName: "bibleVerseGrid"
-                    Layout.minimumHeight: 69
+                    Layout.minimumHeight: panel.embeddedLive ? 32 : 69
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     numbers: panel.chapterVerses.map(verse => verse.verse)
@@ -510,6 +622,12 @@ Popup {
                     accessiblePrefix: "Go to verse"
 
                     onChosen: number => panel.jumpToVerse(number)
+                    onDoubleChosen: number => {
+                        if (panel.liveMode) {
+                            panel.jumpToVerse(number);
+                            panel.presentSelection();
+                        }
+                    }
                 }
             }
 
@@ -520,9 +638,13 @@ Popup {
             }
 
             ColumnLayout {
+                id: passageResults
+
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                spacing: 12
+                Layout.minimumHeight: 0
+                clip: panel.embeddedLive
+                spacing: panel.embeddedLive ? 6 : 12
 
                 LibraryField {
                     id: search
@@ -530,7 +652,7 @@ Popup {
                     leadingIcon: "search"
                     objectName: "scriptureSearch"
                     Layout.fillWidth: true
-                    placeholderText: "Find a passage or search this translation…"
+                    placeholderText: "Search reference or verse text…"
 
                     onTextChanged: panel.schedule()
                 }
@@ -562,7 +684,7 @@ Popup {
                                                      panel.chapter.chapter || 1) + " · "
                                                  + panel.verses.length + " verses"
                         font.family: LibraryStyle.fontFamily
-                        font.pixelSize: 13
+                        font.pixelSize: LibraryStyle.typeControl
                         color: LibraryStyle.text
                         Layout.fillWidth: true
                     }
@@ -576,8 +698,10 @@ Popup {
                     }
 
                     LibraryButton {
+                        objectName: "scriptureSelectResults"
                         text: panel.selected.length ? "Clear selection (" + panel.selected.length
-                                                      + ")" : "Select chapter"
+                                                      + ")" : panel.searchMode ? "Select results" :
+                                                                                 "Select chapter"
                         quiet: true
                         enabled: panel.verses.length > 0
 
@@ -588,26 +712,37 @@ Popup {
                 }
 
                 LibraryCaption {
-                    visible: panel.liveMode
+                    visible: panel.liveMode && !panel.embeddedLive
+                    text: "PREVIEW · Double-click a verse to present"
+                    color: LibraryStyle.text
                     Layout.fillWidth: true
-                    elide: Text.ElideRight
-                    text: panel.outputs ? "Live: " + (panel.outputs.liveTitle || "No slide") + (
-                                              panel.outputs.audienceEnabled ? " · Audience on" :
-                                                                              " · Audience off") :
-                                          ""
                 }
 
                 ScriptureSessionPreview {
-                    visible: panel.liveMode
+                    id: stagedPreview
+
+                    visible: panel.liveMode && (!panel.embeddedLive || passageResults.height >= 300)
+                    Layout.maximumHeight: visible ? Layout.preferredHeight : 0
+                    Layout.minimumHeight: 0
                     controller: panel.sessionController
+                    textAppearance: panel.embeddedLive && panel.outputs
+                                    ? panel.outputs.compositionTextStyle : ({})
+                    backgroundOverride: panel.embeddedLive && panel.outputs && Object.keys(
+                                            panel.outputs.compositionBackground).length > 0
+                                        ? panel.outputs.compositionBackground : null
                     Layout.fillWidth: true
-                    Layout.preferredHeight: panel.liveMode ? Math.min(220, width * 9 / 16) : 0
+                    Layout.preferredHeight: panel.liveMode ? Math.min(width * 9 / 16, panel.embeddedLive ? Math.max(
+                                                                                                               0, Math.min(
+                                                                                                                   180, passageResults.height
+                                                                                                                   - 200)) : 260) :
+                                                             0
                 }
 
                 ListView {
                     id: verseView
 
                     objectName: "scriptureVerseList"
+                    Layout.minimumHeight: panel.embeddedLive ? 64 : 0
                     keyNavigationEnabled: false
                     Layout.fillWidth: true
                     Layout.fillHeight: true
@@ -665,7 +800,7 @@ Popup {
                                 font.family: LibraryStyle.fontFamily
                                 text: (verseItem.chosen ? "Selected · " : "")
                                       + verseItem.modelData.reference
-                                font.pixelSize: 11
+                                font.pixelSize: LibraryStyle.typeMetadata
                                 color: verseItem.chosen ? LibraryStyle.tone("#E2E2E2") :
                                                           LibraryStyle.tone("#999999")
                             }
@@ -678,7 +813,7 @@ Popup {
                                 width: parent.width
                                 text: verseItem.modelData.text
                                 color: LibraryStyle.tone("#E0E0E0")
-                                font.pixelSize: 19
+                                font.pixelSize: LibraryStyle.typeBody
                                 wrapMode: Text.Wrap
                             }
 
@@ -690,7 +825,7 @@ Popup {
                                           || {}).title || "Second Bible"
                                 color: LibraryStyle.muted
                                 font.family: LibraryStyle.fontFamily
-                                font.pixelSize: 11
+                                font.pixelSize: LibraryStyle.typeMetadata
                             }
 
                             Text {
@@ -703,15 +838,37 @@ Popup {
                                                                             /[\u0900-\u097F]/.test(
                                                                                 text) ? "Noto Sans Devanagari" :
                                                                                         LibraryStyle.fontFamily
-                                font.pixelSize: 19
+                                font.pixelSize: LibraryStyle.typeBody
                                 wrapMode: Text.Wrap
                             }
                         }
 
                         Keys.onPressed: event => panel.handleNavigationKey(event)
                         onClicked: panel.choose(index)
+
+                        MouseArea {
+                            objectName: "scriptureVersePointer_" + verseItem.index
+                            anchors.fill: parent
+                            acceptedButtons: Qt.LeftButton
+                            cursorShape: Qt.PointingHandCursor
+
+                            onClicked: mouse => panel.chooseWithModifiers(verseItem.index,
+                                                                          mouse.modifiers)
+                            onDoubleClicked: {
+                                if (panel.liveMode) {
+                                    panel.choose(verseItem.index);
+                                    panel.presentSelection();
+                                }
+                            }
+                        }
                     }
 
+                    onHeightChanged: {
+                        if (panel.embeddedLive && panel.selected.length)
+                            Qt.callLater(() => verseView.positionViewAtIndex(
+                                                   panel.selected[panel.selected.length - 1],
+                                                   ListView.Contain));
+                    }
                     Keys.onPressed: event => panel.handleNavigationKey(event)
 
                     Text {
@@ -719,7 +876,7 @@ Popup {
                         anchors.centerIn: parent
                         text: "No matching verses. Try another passage or phrase."
                         visible: panel.verses.length === 0
-                        font.pixelSize: 13
+                        font.pixelSize: LibraryStyle.typeControl
                         color: LibraryStyle.tone("#888888")
                     }
                 }
@@ -727,12 +884,7 @@ Popup {
         }
 
         RowLayout {
-            Text {
-                font.family: LibraryStyle.fontFamily
-                text: "Layout"
-                color: LibraryStyle.tone("#999999")
-                font.pixelSize: 11
-            }
+            visible: !panel.liveMode
 
             TemplateSelector {
                 id: templateChoice
@@ -763,7 +915,7 @@ Popup {
                     font.family: LibraryStyle.fontFamily
                     Layout.fillWidth: true
                     text: panel.version.title || ""
-                    font.pixelSize: 11
+                    font.pixelSize: LibraryStyle.typeMetadata
                     color: LibraryStyle.tone("#BBBBBB")
                     elide: Text.ElideRight
                 }
@@ -772,7 +924,7 @@ Popup {
                     font.family: LibraryStyle.fontFamily
                     Layout.fillWidth: true
                     text: (panel.version.copyright || "") + " · " + (panel.version.license || "")
-                    font.pixelSize: 10
+                    font.pixelSize: LibraryStyle.typeMetadata
                     color: LibraryStyle.tone("#888888")
                     wrapMode: Text.Wrap
                 }
@@ -782,7 +934,7 @@ Popup {
                     text: panel.message || panel.pairingError || panel.library.status
                     Layout.maximumWidth: 620
                     wrapMode: Text.Wrap
-                    font.pixelSize: 11
+                    font.pixelSize: LibraryStyle.typeMetadata
                     color: LibraryStyle.tone("#AAAAAA")
                 }
             }
@@ -798,7 +950,7 @@ Popup {
                 font.family: LibraryStyle.fontFamily
                 text: "Lines / slide"
                 color: LibraryStyle.tone("#999999")
-                font.pixelSize: 11
+                font.pixelSize: LibraryStyle.typeMetadata
             }
 
             LibrarySpinBox {
@@ -832,11 +984,19 @@ Popup {
         }
 
         RowLayout {
+            objectName: "scripturePresentationActions"
             visible: panel.liveMode
             Layout.fillWidth: true
+            Layout.fillHeight: false
+            Layout.minimumHeight: LibraryStyle.controlHeight
+            Layout.preferredHeight: LibraryStyle.controlHeight
+            Layout.maximumHeight: LibraryStyle.controlHeight
 
             LibraryButton {
-                text: "Previous"
+                text: panel.embeddedLive ? "" : "Present previous"
+                implicitWidth: panel.embeddedLive ? LibraryStyle.controlHeight :
+                                                    implicitContentWidth + leftPadding
+                                                    + rightPadding
                 iconName: "chevron-left"
                 hint: "Present previous verse or slide"
                 enabled: !!panel.liveAnchor.book
@@ -845,7 +1005,10 @@ Popup {
             }
 
             LibraryButton {
-                text: "Next verse"
+                text: panel.embeddedLive ? "" : "Present next"
+                implicitWidth: panel.embeddedLive ? LibraryStyle.controlHeight :
+                                                    implicitContentWidth + leftPadding
+                                                    + rightPadding
                 iconName: "chevron-right"
                 hint: "Present next verse or the next slide of a split passage"
                 enabled: !!panel.liveAnchor.book
@@ -855,16 +1018,16 @@ Popup {
 
             LibraryCaption {
                 Layout.fillWidth: true
-                wrapMode: Text.Wrap
+                maximumLineCount: 1
+                elide: Text.ElideRight
+                ToolTip.text: text
+                ToolTip.visible: actionMessageHover.hovered && truncated
                 text: panel.message || panel.pairingError || (panel.sessionController
                                                               ? panel.sessionController.status : "")
-            }
 
-            LibraryButton {
-                text: "Resume program"
-                visible: !!panel.outputs && panel.outputs.canResumeProgram
-
-                onClicked: panel.outputs.resumeProgram()
+                HoverHandler {
+                    id: actionMessageHover
+                }
             }
 
             LibraryButton {

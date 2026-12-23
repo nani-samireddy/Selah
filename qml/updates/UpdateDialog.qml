@@ -32,7 +32,7 @@ Dialog {
             Text {
                 text: "Selah updates"
                 font.family: LibraryStyle.fontFamily
-                font.pixelSize: 22
+                font.pixelSize: LibraryStyle.typeDialog
                 color: LibraryStyle.text
                 Layout.fillWidth: true
             }
@@ -88,7 +88,7 @@ Dialog {
                 wrapMode: Text.Wrap
                 color: LibraryStyle.text
                 font.family: LibraryStyle.fontFamily
-                font.pixelSize: 13
+                font.pixelSize: LibraryStyle.typeControl
                 lineHeight: 1.3
             }
         }
@@ -118,13 +118,6 @@ Dialog {
 
             Item {
                 Layout.fillWidth: true
-            }
-
-            LibraryButton {
-                text: "Later"
-                quiet: true
-
-                onClicked: dialog.close()
             }
 
             LibraryButton {

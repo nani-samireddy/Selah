@@ -32,7 +32,7 @@ OutputGroup {
         Text {
             text: card.role === "audience" ? "Audience" : "Stage / speaker"
             font.family: LibraryStyle.fontFamily
-            font.pixelSize: 15
+            font.pixelSize: LibraryStyle.typeBody
             font.weight: Font.Medium
             color: LibraryStyle.text
             Layout.fillWidth: true
@@ -55,7 +55,7 @@ OutputGroup {
                                                        LibraryStyle.dark ? "#A7CFB2" : "#346F48")) :
                                      LibraryStyle.muted
                 font.family: LibraryStyle.fontFamily
-                font.pixelSize: 11
+                font.pixelSize: LibraryStyle.typeMetadata
             }
         }
     }
@@ -64,7 +64,7 @@ OutputGroup {
         text: card.role === "audience" ? "Slides and media for the congregation" :
                                          "Current slide, next slide, notes and timers"
         font.family: LibraryStyle.fontFamily
-        font.pixelSize: 12
+        font.pixelSize: LibraryStyle.typeMetadata
         color: LibraryStyle.muted
         Layout.fillWidth: true
         wrapMode: Text.Wrap
@@ -105,7 +105,7 @@ OutputGroup {
                                                ? "Operator screen · use Preview" :
                                                  "Available for fullscreen output"
         font.family: LibraryStyle.fontFamily
-        font.pixelSize: 11
+        font.pixelSize: LibraryStyle.typeMetadata
         color: LibraryStyle.muted
         wrapMode: Text.Wrap
         Layout.fillWidth: true

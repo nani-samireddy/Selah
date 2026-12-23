@@ -47,7 +47,7 @@ Rectangle {
                                               ? "Program item design" :
                                                 bar.host.customPresentationTitle || "Presentation"
                 color: LibraryStyle.tone("#DEDEDE")
-                font.pixelSize: 12
+                font.pixelSize: LibraryStyle.typeMetadata
             }
 
             Text {
@@ -55,7 +55,7 @@ Rectangle {
                 elide: Text.ElideRight
                 text: bar.host.doc.importing ? "Importing media…" : bar.host.doc.status
                 color: LibraryStyle.tone("#858585")
-                font.pixelSize: 10
+                font.pixelSize: LibraryStyle.typeMetadata
             }
         }
 
@@ -115,6 +115,16 @@ Rectangle {
         }
 
         StudioButton {
+            objectName: "choosePresentationSlideTemplate"
+            text: "Choose template"
+            iconName: "layers"
+            visible: !bar.host.templateMode
+            hint: "Replace the current slide with a template · Undo available"
+
+            onClicked: bar.host.choosePresentationTemplate("replace")
+        }
+
+        StudioButton {
             visible: !bar.host.templateMode
             text: "Save to library"
             hint: bar.host.editingPresentationId ? "Update the saved presentation" :
@@ -136,7 +146,7 @@ Rectangle {
         }
 
         StudioButton {
-            text: bar.host.templateMode ? "Save template" : "Present slide"
+            text: bar.host.templateMode ? "Save template" : "Open in Present"
             accented: true
 
             onClicked: {
@@ -170,7 +180,7 @@ Rectangle {
                 text: fileChoice.text
                 color: LibraryStyle.text
                 font.family: LibraryStyle.fontFamily
-                font.pixelSize: 12
+                font.pixelSize: LibraryStyle.typeMetadata
                 Layout.fillWidth: true
             }
         }

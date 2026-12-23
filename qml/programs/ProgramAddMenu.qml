@@ -111,7 +111,7 @@ Menu {
             Text {
                 text: choice.text
                 font.family: LibraryStyle.fontFamily
-                font.pixelSize: 13
+                font.pixelSize: LibraryStyle.typeControl
                 color: choice.enabled ? LibraryStyle.text : LibraryStyle.muted
                 Layout.fillWidth: true
             }

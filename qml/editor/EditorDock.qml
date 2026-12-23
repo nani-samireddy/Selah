@@ -25,7 +25,7 @@ StudioPanel {
         anchors.centerIn: parent
         spacing: 4
 
-        StudioButton {
+        DockButton {
             iconName: "mouse-pointer-2"
             quiet: true
             checked: !dock.host.handTool
@@ -35,7 +35,7 @@ StudioPanel {
             onClicked: dock.host.handTool = false
         }
 
-        StudioButton {
+        DockButton {
             iconName: "hand"
             quiet: true
             checked: dock.host.handTool
@@ -52,7 +52,7 @@ StudioPanel {
             anchors.verticalCenter: parent.verticalCenter
         }
 
-        StudioButton {
+        DockButton {
             iconName: "type"
             quiet: true
             implicitWidth: 34
@@ -61,7 +61,7 @@ StudioPanel {
             onClicked: dock.host.doc.addText()
         }
 
-        StudioButton {
+        DockButton {
             iconName: "image"
             quiet: true
             implicitWidth: 34
@@ -71,7 +71,7 @@ StudioPanel {
             onClicked: dock.host.showLibrary()
         }
 
-        StudioButton {
+        DockButton {
             id: slidesToggle
 
             objectName: "toggleEditorSlidesPanel"
@@ -87,7 +87,7 @@ StudioPanel {
             onClicked: dock.slidesPanelToggleRequested()
         }
 
-        StudioButton {
+        DockButton {
             text: dock.host.videosPlaying ? "Pause" : "Play"
             quiet: true
             hint: "Play or pause videos in the editor (muted)"
@@ -102,7 +102,7 @@ StudioPanel {
             anchors.verticalCenter: parent.verticalCenter
         }
 
-        StudioButton {
+        DockButton {
             objectName: "editorUndoButton"
             iconName: "undo-2"
             quiet: true
@@ -114,7 +114,7 @@ StudioPanel {
             onClicked: dock.host.undoEditor()
         }
 
-        StudioButton {
+        DockButton {
             objectName: "editorRedoButton"
             iconName: "redo-2"
             quiet: true
@@ -133,7 +133,7 @@ StudioPanel {
             anchors.verticalCenter: parent.verticalCenter
         }
 
-        StudioButton {
+        DockButton {
             iconName: "minus"
             quiet: true
             implicitWidth: 27
@@ -142,7 +142,7 @@ StudioPanel {
             onClicked: dock.host.zoom = Math.max(0.4, dock.host.zoom - 0.1)
         }
 
-        StudioButton {
+        DockButton {
             text: Math.round(dock.host.zoom * 100) + "%"
             quiet: true
             implicitWidth: 47
@@ -155,7 +155,7 @@ StudioPanel {
             }
         }
 
-        StudioButton {
+        DockButton {
             iconName: "plus"
             quiet: true
             implicitWidth: 27
@@ -163,5 +163,9 @@ StudioPanel {
 
             onClicked: dock.host.zoom = Math.min(2.5, dock.host.zoom + 0.1)
         }
+    }
+
+    component DockButton: StudioButton {
+        highContrast: true
     }
 }

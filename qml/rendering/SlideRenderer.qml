@@ -6,6 +6,7 @@ Item {
     id: renderer
 
     property var elements: []
+    property var textAppearance: ({})
     property var backgroundFill: ({})
     property color backgroundColor: "#54435F"
     property real ambientOpacity: 0.85
@@ -24,6 +25,26 @@ Item {
     property bool ready: false
 
     signal mediaProblem(string message)
+
+    function layerStyle(element) {
+        if (element.kind !== "text")
+            return ({});
+        const textLayers = elements.filter(e => e.kind === "text");
+        const ordinal = textLayers.findIndex(e => e.uid === element.uid);
+        const binding = element.binding || "None";
+        const occurrence = textLayers.slice(0, ordinal).filter(e => (e.binding || "None")
+              === binding).length;
+        return (textAppearance.layerStyles || []).find(style => binding !== "None" ? style.binding
+                                                                                     === binding
+                                                                                     && style.occurrence
+                                                                                     === occurrence :
+                                                                                     (!style.binding
+                                                                                      || style.binding
+                                                                                      === "None")
+                                                                                     && style.index
+                                                                                     === ordinal)
+                || ({});
+    }
 
     function probe() {
         let result = [];
@@ -126,8 +147,13 @@ Item {
             delegate: SlideLayer {
                 required property var payload
                 required property int index
+                readonly property var appliedStyle: renderer.layerStyle(payload)
 
-                layerData: payload
+                layerData: Object.assign({}, payload, appliedStyle.attributes || ({}))
+                textAppearance: layerData.kind === "text" ? Object.assign({},
+                                                                          renderer.textAppearance,
+                                                                          appliedStyle.style || (
+                                                                              {})) : ({})
                 visible: layerData.visible !== false && (!renderer.textOnly || layerData.kind
                                                          === "text")
                 x: layerData.uid === renderer.gestureId ? renderer.gestureGeometry.x : layerData.x
@@ -136,7 +162,10 @@ Item {
                                                               layerData.width
                 height: layerData.uid === renderer.gestureId ? renderer.gestureGeometry.height :
                                                                layerData.height
-                z: index
+                z: (renderer.textAppearance.readabilityDim > 0 && (layerData.kind === "text"
+                                                                   || layerData.compositionRole
+                                                                   === "decoration")) ? 10000
+                                                                                        + index : index
                 playing: renderer.playing
                 audible: renderer.audible
                 decodeAudio: renderer.decodeAudio
@@ -148,6 +177,15 @@ Item {
 
                 onMediaProblem: message => renderer.mediaProblem(message)
             }
+        }
+
+        // Keep dimming below text and decorations; media decoder IDs stay unchanged.
+        Rectangle {
+            anchors.fill: parent
+            color: "#000000"
+            opacity: renderer.textAppearance.readabilityDim || 0
+            visible: opacity > 0
+            z: 9999
         }
     }
 }

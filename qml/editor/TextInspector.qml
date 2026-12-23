@@ -218,7 +218,7 @@ ColumnLayout {
                         text: percentOption.text
                         color: LibraryStyle.text
                         font.family: LibraryStyle.fontFamily
-                        font.pixelSize: 12
+                        font.pixelSize: LibraryStyle.typeMetadata
                         leftPadding: 20
                         verticalAlignment: Text.AlignVCenter
                     }
@@ -250,7 +250,7 @@ ColumnLayout {
                         text: pixelsOption.text
                         color: LibraryStyle.text
                         font.family: LibraryStyle.fontFamily
-                        font.pixelSize: 12
+                        font.pixelSize: LibraryStyle.typeMetadata
                         leftPadding: 20
                         verticalAlignment: Text.AlignVCenter
                     }
@@ -474,7 +474,7 @@ ColumnLayout {
 
         LibraryCaption {
             text: "List style"
-            font.pixelSize: 10
+            font.pixelSize: LibraryStyle.typeMetadata
         }
 
         TextOptionGroup {
@@ -508,7 +508,7 @@ ColumnLayout {
 
         LibraryCaption {
             text: "Baseline"
-            font.pixelSize: 10
+            font.pixelSize: LibraryStyle.typeMetadata
         }
 
         TextOptionGroup {
@@ -606,7 +606,7 @@ ColumnLayout {
                     required property var modelData
 
                     text: modelData.label
-                    labelFontSize: 11
+                    labelFontSize: LibraryStyle.typeMetadata
                     implicitHeight: 28
                     selected: (inspector.value("fontFeatures", {})[modelData.tag] ?? (["liga", "kern",
                                                                                        "calt"].includes(
@@ -711,7 +711,7 @@ ColumnLayout {
         Text {
             text: "Available features and axes depend on the font."
             color: LibraryStyle.muted
-            font.pixelSize: 10
+            font.pixelSize: LibraryStyle.typeMetadata
             wrapMode: Text.Wrap
             Layout.fillWidth: true
         }
@@ -773,7 +773,7 @@ ColumnLayout {
                             text: stateButton.modelData.text || ""
                             color: stateButton.checked ? LibraryStyle.text : LibraryStyle.muted
                             font.family: LibraryStyle.fontFamily
-                            font.pixelSize: 12
+                            font.pixelSize: LibraryStyle.typeMetadata
                         }
 
                         StudioIcon {
@@ -812,7 +812,7 @@ ColumnLayout {
 
         LibraryCaption {
             text: typeField.label
-            font.pixelSize: 10
+            font.pixelSize: LibraryStyle.typeMetadata
         }
 
         InspectorField {

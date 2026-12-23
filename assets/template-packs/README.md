@@ -38,6 +38,28 @@ damaged files are repaired, existing user edits are preserved, and program snaps
 independent. Meadow/Garden are no longer included in the resource bundle. Untouched old templates
 are archived in `retired_templates`; edited old templates and their existing media remain intact.
 
+## Original Essentials collection
+
+`essentials/` adds ten original Selah layouts: Orbit Welcome, Linen Message, Linen Parallel Bibles,
+Afterglow Lyrics, Afterglow Bilingual Lyrics, Sanctuary Scripture, plus Lyrics and Scripture variants
+for both Orbit and Linen. These use native editable
+canvas colors/gradients, original SVG ornaments, and existing bundled OFL fonts. They contain no
+Sunday Screens media or template files. See `essentials/README.md` and `essentials/sources.json`.
+
+## Original worship backgrounds
+
+`worship/` contains four original CC0 SVG backgrounds: Stillwater, Firstlight, Quiet Hills and
+Vesper. Each has Lyrics and Scripture variants in Libraries → Templates. The four artworks are
+also available in Media for reuse. They install from Qt resources without a network connection;
+no Sunday Screens artwork or videos are bundled. See `worship/README.md` for intended uses.
+
+## Original motion backgrounds
+
+`motion/` adds twelve original, silent 20-second video loops to Media and the Present background
+bank. Crosslight, Heavenward, Gathering Storm and Stone & Light each have numbered Gentle, Flowing
+and Full intensity levels. They are reusable background cues, independent of text and templates.
+The app embeds the MP4s for offline use. See `motion/README.md` for usage and CC0 provenance.
+
 ## Offline fonts
 
 The collection bundles OFL fonts from Google Fonts with individual license notices and pinned

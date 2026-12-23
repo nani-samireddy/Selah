@@ -10,6 +10,7 @@ Rectangle {
     readonly property bool fullscreen: host.visibility === Window.FullScreen
     readonly property real captionLeft: !fullscreen && Qt.platform.os === "osx" ? 90 : 0
     readonly property real captionRight: !fullscreen && Qt.platform.os === "windows" ? 150 : 0
+    readonly property bool listeningSettingsOpen: listenControl.settingsOpen
 
     implicitHeight: 66
     color: navigation.host.onAir ? navigation.host.liveSurface : LibraryStyle.tone("#191919")
@@ -61,7 +62,7 @@ Rectangle {
             visible: navigation.host.width >= 1240
             text: "Selah"
             color: LibraryStyle.tone("#F2F2F2")
-            font.pixelSize: 15
+            font.pixelSize: LibraryStyle.typeBody
             font.weight: Font.DemiBold
             font.letterSpacing: -0.4
         }
@@ -121,7 +122,7 @@ Rectangle {
                         selected: navigation.host.activeWorkspace === modelData.value
                         quiet: !selected
                         implicitHeight: 32
-                        labelFontSize: 12
+                        labelFontSize: LibraryStyle.typeMetadata
                         hint: modelData.text + " workspace"
 
                         onClicked: navigation.host.switchWorkspace(modelData.value)
@@ -134,64 +135,17 @@ Rectangle {
             Layout.fillWidth: true
         }
 
-        Rectangle {
-            visible: navigation.host.outputs.hasAudienceContent
-            implicitWidth: liveLabel.implicitWidth + 28
-            implicitHeight: 28
-            radius: 14
-            color: navigation.host.onAir ? navigation.host.liveSurface : LibraryStyle.field
+        ScriptureListenControl {
+            id: listenControl
 
-            Text {
-                id: liveLabel
-
-                objectName: "onAirIndicator"
-                anchors.centerIn: parent
-                text: navigation.host.onAir ? (navigation.host.liveBlackout ? "BLACKOUT" : "LIVE") :
-                                              "READY"
-                color: navigation.host.onAir ? navigation.host.liveAccent : LibraryStyle.muted
-                font.pixelSize: 11
-                font.weight: Font.DemiBold
-                font.letterSpacing: 0.8
-
-                SequentialAnimation on opacity {
-                    running: liveLabel.visible && navigation.host.onAir &&
-                             !navigation.host.liveBlackout && !InteractionFeedback.reducedMotion
-                    loops: Animation.Infinite
-
-                    onStopped: liveLabel.opacity = 1
-
-                    NumberAnimation {
-                        from: 1
-                        to: 0.55
-                        duration: 1200
-                        easing.type: Easing.InOutSine
-                    }
-
-                    NumberAnimation {
-                        from: 0.55
-                        to: 1
-                        duration: 1200
-                        easing.type: Easing.InOutSine
-                    }
-                }
-            }
-        }
-
-        LibraryButton {
-            objectName: "userGuideButton"
-            iconName: "book-open"
-            implicitWidth: LibraryStyle.controlHeight
-            implicitHeight: LibraryStyle.controlHeight
-            quiet: true
-            hint: "Getting started and user guides"
-            Accessible.name: "Open user guide"
-
-            onClicked: navigation.host.showUserGuide()
+            host: navigation.host
         }
 
         LibraryButton {
             objectName: "aiAssistantButton"
-            text: "Luma"
+            text: navigation.host.width < 1240 ? "" : "Luma"
+            iconName: "search"
+            implicitHeight: 32
             selected: navigation.host.assistant.enabled
             quiet: !selected
             hint: "Open Luma, your local assistant"
@@ -199,118 +153,164 @@ Rectangle {
             onClicked: navigation.host.showAiAssistant()
         }
 
-        FeedbackButton {
+        Rectangle {
+            implicitWidth: 1
+            implicitHeight: 20
+            color: LibraryStyle.divider
         }
 
-        LibraryButton {
-            id: appearanceButton
+        SquircleSurface {
+            implicitWidth: outputActions.implicitWidth + 8
+            implicitHeight: 36
+            radius: 8
+            color: LibraryStyle.field
+            border.color: LibraryStyle.divider
 
-            readonly property string currentIcon: LibraryStyle.dark ? "sun" : "moon"
-            readonly property string sunSvg:
-                '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#cccccc" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>'
-            readonly property string moonSvg:
-                '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#cccccc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z"/></svg>'
+            RowLayout {
+                id: outputActions
 
-            function setMode(mode) {
-                LibraryStyle.setAppearance(mode);
-            }
+                anchors.centerIn: parent
+                spacing: 2
 
-            objectName: "appearancePicker"
-            implicitWidth: LibraryStyle.controlHeight
-            implicitHeight: LibraryStyle.controlHeight
-            quiet: true
-            hint: (LibraryStyle.dark ? "Switch to light appearance" : "Switch to dark appearance")
-                  + " · Right-click for System"
+                LibraryButton {
+                    text: "Outputs"
+                    iconName: "monitor-play"
+                    quiet: true
+                    implicitHeight: 28
 
-            contentItem: Item {
-                StudioIcon {
-                    anchors.centerIn: parent
-                    width: 18
-                    height: 18
-                    source: "data:image/svg+xml," + encodeURIComponent(appearanceButton.currentIcon
-                                                                       === "sun"
-                                                                       ? appearanceButton.sunSvg :
-                                                                         appearanceButton.moonSvg)
-                    tone: LibraryStyle.text
+                    onClicked: navigation.host.showOutputs()
+                }
+
+                LibraryButton {
+                    objectName: "remoteToolbarButton"
+                    iconName: "smartphone"
+                    implicitWidth: 28
+                    implicitHeight: 28
+                    quiet: true
+                    hint: navigation.host.remote.running ? "Remote control is running" :
+                                                           "Open remote control"
+                    checked: navigation.host.remote.running
+
+                    onClicked: navigation.host.showRemote()
                 }
             }
+        }
 
-            onClicked: setMode(LibraryStyle.dark ? "light" : "dark")
-            onPressAndHold: appearanceMenu.open()
+        Rectangle {
+            implicitWidth: 1
+            implicitHeight: 20
+            color: LibraryStyle.divider
+        }
 
-            MouseArea {
-                anchors.fill: parent
-                acceptedButtons: Qt.RightButton
+        RowLayout {
+            spacing: 2
 
-                onClicked: appearanceMenu.open()
+            LibraryButton {
+                objectName: "userGuideButton"
+                iconName: "book-open"
+                implicitWidth: LibraryStyle.controlHeight
+                implicitHeight: LibraryStyle.controlHeight
+                quiet: true
+                hint: "Getting started and user guides"
+                Accessible.name: "Open user guide"
+
+                onClicked: navigation.host.showUserGuide()
             }
 
-            Popup {
-                id: appearanceMenu
+            FeedbackButton {
+            }
 
-                y: appearanceButton.height + 4
-                x: -140 + appearanceButton.width
-                padding: 4
+            LibraryButton {
+                id: appearanceButton
 
-                background: Rectangle {
-                    color: LibraryStyle.panel
-                    border.color: LibraryStyle.border
-                    radius: 6
+                readonly property string currentIcon: LibraryStyle.dark ? "sun" : "moon"
+                readonly property string sunSvg:
+                    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#cccccc" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>'
+                readonly property string moonSvg:
+                    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#cccccc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z"/></svg>'
+
+                function setMode(mode) {
+                    LibraryStyle.setAppearance(mode);
                 }
-                contentItem: Column {
-                    spacing: 2
 
-                    Repeater {
-                        model: [
-                            {
-                                label: "Light",
-                                value: "light"
-                            },
-                            {
-                                label: "Dark",
-                                value: "dark"
-                            },
-                            {
-                                label: "Use system setting",
-                                value: "system"
-                            }
-                        ]
+                objectName: "appearancePicker"
+                implicitWidth: LibraryStyle.controlHeight
+                implicitHeight: LibraryStyle.controlHeight
+                quiet: true
+                hint: (LibraryStyle.dark ? "Switch to light appearance" :
+                                           "Switch to dark appearance")
+                      + " · Right-click for System"
 
-                        LibraryButton {
-                            required property var modelData
+                contentItem: Item {
+                    StudioIcon {
+                        anchors.centerIn: parent
+                        width: 18
+                        height: 18
+                        source: "data:image/svg+xml," + encodeURIComponent(
+                                    appearanceButton.currentIcon === "sun"
+                                    ? appearanceButton.sunSvg : appearanceButton.moonSvg)
+                        tone: LibraryStyle.text
+                    }
+                }
 
-                            width: 170
-                            text: modelData.label
-                            selected: LibraryStyle.appearance === modelData.value
-                            quiet: !selected
+                onClicked: setMode(LibraryStyle.dark ? "light" : "dark")
+                onPressAndHold: appearanceMenu.open()
 
-                            onClicked: {
-                                appearanceButton.setMode(modelData.value);
-                                appearanceMenu.close();
+                MouseArea {
+                    anchors.fill: parent
+                    acceptedButtons: Qt.RightButton
+
+                    onClicked: appearanceMenu.open()
+                }
+
+                Popup {
+                    id: appearanceMenu
+
+                    y: appearanceButton.height + 4
+                    x: -140 + appearanceButton.width
+                    padding: 4
+
+                    background: Rectangle {
+                        color: LibraryStyle.panel
+                        border.color: LibraryStyle.border
+                        radius: 6
+                    }
+                    contentItem: Column {
+                        spacing: 2
+
+                        Repeater {
+                            model: [
+                                {
+                                    label: "Light",
+                                    value: "light"
+                                },
+                                {
+                                    label: "Dark",
+                                    value: "dark"
+                                },
+                                {
+                                    label: "Use system setting",
+                                    value: "system"
+                                }
+                            ]
+
+                            LibraryButton {
+                                required property var modelData
+
+                                width: 170
+                                text: modelData.label
+                                selected: LibraryStyle.appearance === modelData.value
+                                quiet: !selected
+
+                                onClicked: {
+                                    appearanceButton.setMode(modelData.value);
+                                    appearanceMenu.close();
+                                }
                             }
                         }
                     }
                 }
             }
-        }
-
-        StudioButton {
-            text: "Outputs"
-
-            onClicked: navigation.host.showOutputs()
-        }
-
-        LibraryButton {
-            objectName: "remoteToolbarButton"
-            iconName: "smartphone"
-            implicitWidth: LibraryStyle.controlHeight
-            implicitHeight: LibraryStyle.controlHeight
-            quiet: true
-            hint: navigation.host.remote.running ? "Remote control is running" :
-                                                   "Open remote control"
-            checked: navigation.host.remote.running
-
-            onClicked: navigation.host.showRemote()
         }
     }
 }

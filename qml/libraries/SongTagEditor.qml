@@ -9,6 +9,7 @@ ColumnLayout {
     required property var library
     property var tags: []
     property string objectPrefix: "song"
+    property string accessibleLabel: "Song tags, separated by commas"
     readonly property var suggestions: library.songTags.filter(tag => entry.text.trim() && tag.toLocaleLowerCase(
                                                                           ).includes(entry.text.trim(
                                                                                          ).toLocaleLowerCase(
@@ -67,7 +68,7 @@ ColumnLayout {
 
                     text: chip.text
                     font.family: LibraryStyle.fontFamily
-                    font.pixelSize: 12
+                    font.pixelSize: LibraryStyle.typeMetadata
                     color: LibraryStyle.text
                     verticalAlignment: Text.AlignVCenter
                     horizontalAlignment: Text.AlignHCenter
@@ -87,7 +88,7 @@ ColumnLayout {
             objectName: editor.objectPrefix + "TagInput"
             width: Math.min(180, editor.width)
             placeholderText: "Add a tag…"
-            Accessible.name: "Song tags, separated by commas"
+            Accessible.name: editor.accessibleLabel
 
             onTextEdited: editor.edited()
             onAccepted: editor.commit()

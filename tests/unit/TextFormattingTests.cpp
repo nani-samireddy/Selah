@@ -32,6 +32,20 @@ int TextFormatting::selfTest() {
             "Selected words have independent formatting")) {
         return 2;
     }
+    auto liveStyle = result;
+    liveStyle["readabilityColor"] = "#181818";
+    QTextDocument liveDocument;
+    liveDocument.setHtml(formatter.html(liveStyle));
+    QTextCursor styled(&liveDocument);
+    styled.setPosition(7);
+    if (!check(liveDocument.toPlainText() == element["text"].toString()
+                && styled.charFormat().foreground().color() == QColor("#181818")
+                && styled.charFormat().fontItalic()
+                && formatter.styleAt(result, 6, 11)["color"] != "#181818",
+            "Live readability recolours rich text without losing emphasis or changing the "
+            "source")) {
+        return 20;
+    }
     result = formatter.apply(result, { { "underline", true }, { "letterSpacing", 2.5 } });
     if (!check(formatter.styleAt(result, 6, 11)["fontWeight"].toInt() == 700
                 && formatter.styleAt(result, 0, 5)["underline"].toBool(),

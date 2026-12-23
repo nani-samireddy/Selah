@@ -153,7 +153,7 @@ Item {
             text: gesture.sourceName
             textFormat: Text.PlainText
             color: LibraryStyle.text
-            font.pixelSize: 11
+            font.pixelSize: LibraryStyle.typeMetadata
             verticalAlignment: Text.AlignVCenter
             elide: Text.ElideRight
         }

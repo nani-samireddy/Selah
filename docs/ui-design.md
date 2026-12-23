@@ -21,7 +21,7 @@ Libraries use a shared Toolcraft-inspired component layer with bundled Inter typ
 
 ## Type and assets
 
-- Interface type uses Arial as a cross-platform starting point, 11–12 px for controls, 10 px for secondary labels. Increase contrast before making labels smaller.
+- Interface type uses bundled Inter and shared LibraryStyle type tokens: metadata 12, controls 13, body 14, panel titles 16, dialog titles 20, page titles 24, and functional metrics 32 logical pixels. Do not scale these by devicePixelRatio; Qt handles system display scaling. Preserve authored slide and stage typography separately.
 - Slide typography is independent from interface typography. The initial artwork pairs an editorial serif headline with quiet sans-serif details.
 - Use one consistent SVG icon family (Lucide), with explicit tooltips and accessible names on icon-only actions.
 - Treat Telugu, Devanagari, other Indian scripts, and English as first-class document content. Bundle and test appropriate fonts before promising portable rendering.
@@ -41,3 +41,7 @@ Libraries use a shared Toolcraft-inspired component layer with bundled Inter typ
 3. Shared rendering, image/video layers, a reusable media library, and audience/stage routing are implemented. Sequential audience/stage fullscreen and concurrent offscreen capture passed on this Mac. NDI offscreen capture now passes video/straight-alpha checks; install the official SDK/runtime to compile and validate the network sender. Physical hot-plug and Windows remain untested.
 4. Benchmark multiple outputs plus video on modest hardware.
 5. Refine accessibility, font portability, reduced-motion behavior, and native application menus before release.
+
+## Input copy
+
+Use a task-specific placeholder when a field is empty and keep its accessible name. Retain real selected defaults. Use a short in-field role for ambiguous populated selectors (for example Template or Arrangement), not a repeated preceding label. Keep warnings and live/staged distinctions. Document-wide file commands belong in File, not layer Properties.

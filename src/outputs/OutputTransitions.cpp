@@ -27,8 +27,10 @@ void OutputManager::finishTransition() {
 void OutputManager::prepareTransition(const QVariantMap &target) {
     const bool interrupted = transitioning();
     finishTransition();
-    const auto transition
-        = m_cueTransition.isEmpty() ? SlideTransition::resolve(target) : m_cueTransition;
+    const auto transition = m_compositionEnabled
+        ? QVariantMap { { "type", m_compositionMotion }, { "durationMs", m_compositionDuration } }
+        : m_cueTransition.isEmpty() ? SlideTransition::resolve(target)
+                                    : m_cueTransition;
     // Rapid navigation takes the latest requested slide immediately. It must not
     // queue fades or revive an older frozen frame. Safety/standby actions also cut.
     if (interrupted || !hasAudienceContent() || m_audienceBlack || defaultImageShowing()

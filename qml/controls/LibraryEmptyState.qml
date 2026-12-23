@@ -31,7 +31,7 @@ Item {
             text: emptyState.title
             color: LibraryStyle.text
             font.family: LibraryStyle.fontFamily
-            font.pixelSize: 14
+            font.pixelSize: LibraryStyle.typeBody
             font.weight: Font.Medium
             horizontalAlignment: Text.AlignHCenter
             wrapMode: Text.Wrap
@@ -43,7 +43,7 @@ Item {
             text: emptyState.description
             color: LibraryStyle.muted
             font.family: LibraryStyle.fontFamily
-            font.pixelSize: 12
+            font.pixelSize: LibraryStyle.typeMetadata
             horizontalAlignment: Text.AlignHCenter
             wrapMode: Text.Wrap
             lineHeight: 1.4

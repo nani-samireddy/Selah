@@ -14,7 +14,7 @@ ColumnLayout {
         text: "Messages and timers are visible only to the speaker."
         color: LibraryStyle.muted
         font.family: LibraryStyle.fontFamily
-        font.pixelSize: 12
+        font.pixelSize: LibraryStyle.typeMetadata
     }
 
     RowLayout {
@@ -45,7 +45,7 @@ ColumnLayout {
             Text {
                 text: "Speaker notes"
                 color: LibraryStyle.text
-                font.pixelSize: 15
+                font.pixelSize: LibraryStyle.typeBody
                 font.weight: Font.Medium
                 Layout.fillWidth: true
             }
@@ -66,7 +66,7 @@ ColumnLayout {
             text: speaker.controller.liveNotes || "No notes for this slide"
             textFormat: Text.PlainText
             color: LibraryStyle.muted
-            font.pixelSize: 12
+            font.pixelSize: LibraryStyle.typeMetadata
             wrapMode: Text.Wrap
         }
     }
@@ -76,7 +76,7 @@ ColumnLayout {
             text: "Speaker message"
             color: LibraryStyle.text
             font.family: LibraryStyle.fontFamily
-            font.pixelSize: 15
+            font.pixelSize: LibraryStyle.typeBody
             font.weight: Font.Medium
         }
 
@@ -126,7 +126,7 @@ ColumnLayout {
                     text: "Countdown"
                     color: LibraryStyle.text
                     font.family: LibraryStyle.fontFamily
-                    font.pixelSize: 15
+                    font.pixelSize: LibraryStyle.typeBody
                     font.weight: Font.Medium
                 }
 
@@ -134,7 +134,7 @@ ColumnLayout {
                     text: "Set the speaking time in minutes."
                     color: LibraryStyle.muted
                     font.family: LibraryStyle.fontFamily
-                    font.pixelSize: 12
+                    font.pixelSize: LibraryStyle.typeMetadata
                 }
             }
 
@@ -146,7 +146,7 @@ ColumnLayout {
                 text: speaker.controller.countdown
                 color: LibraryStyle.text
                 font.family: LibraryStyle.fontFamily
-                font.pixelSize: 32
+                font.pixelSize: LibraryStyle.typeMetric
             }
         }
 
@@ -164,7 +164,7 @@ ColumnLayout {
             Text {
                 text: "min"
                 color: LibraryStyle.muted
-                font.pixelSize: 12
+                font.pixelSize: LibraryStyle.typeMetadata
             }
 
             Item {

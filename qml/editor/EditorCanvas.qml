@@ -102,7 +102,7 @@ Item {
             text: String(viewport.host.doc.currentSlide + 1).padStart(2, "0") + "  /  "
                   + viewport.host.doc.slides[viewport.host.doc.currentSlide].name
             color: LibraryStyle.tone("#949494")
-            font.pixelSize: 10
+            font.pixelSize: LibraryStyle.typeMetadata
 
             anchors {
                 left: parent.left
@@ -114,7 +114,7 @@ Item {
         Text {
             text: "1920 × 1080"
             color: LibraryStyle.tone("#686868")
-            font.pixelSize: 10
+            font.pixelSize: LibraryStyle.typeMetadata
 
             anchors {
                 right: parent.right

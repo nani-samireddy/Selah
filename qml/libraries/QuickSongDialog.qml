@@ -25,7 +25,7 @@ Dialog {
     }
 
     objectName: "quickSongDialog"
-    title: "Quick Song"
+    title: "Quick song"
     modal: true
     focus: true
     z: 10
@@ -92,7 +92,7 @@ Dialog {
             text: dialog.errorMessage
             color: LibraryStyle.text
             wrapMode: Text.Wrap
-            font.pixelSize: 12
+            font.pixelSize: LibraryStyle.typeMetadata
         }
 
         RowLayout {

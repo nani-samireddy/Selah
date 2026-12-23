@@ -1,0 +1,41 @@
+{
+  "description": "Four original Selah vector backgrounds, authored for this repository. No third-party artwork, images, video, or fonts are embedded.",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "reference": {
+    "url": "https://sundayscreens.com/worship-backgrounds/",
+    "reviewed": "2026-12-04",
+    "collections": [
+      "Horizon Gradients",
+      "Light Refractions",
+      "Dawn Gradients",
+      "Rolling Hills",
+      "Atmos"
+    ],
+    "influence": "Broad visual vocabulary only: quiet gradients, peripheral light, low landscape contours. Source thumbnails were reviewed locally and are not included."
+  },
+  "assets": [
+    {
+      "file": "media/Stillwater.svg",
+      "origin": "Original hand-authored SVG paths and gradients; no external dependencies",
+      "creator": "Selah contributors"
+    },
+    {
+      "file": "media/Firstlight.svg",
+      "origin": "Original hand-authored SVG paths and gradients; no external dependencies",
+      "creator": "Selah contributors"
+    },
+    {
+      "file": "media/Quiet Hills.svg",
+      "origin": "Original hand-authored SVG paths and gradients; no external dependencies",
+      "creator": "Selah contributors"
+    },
+    {
+      "file": "media/Vesper.svg",
+      "origin": "Original hand-authored SVG paths and gradients; no external dependencies",
+      "creator": "Selah contributors"
+    }
+  ],
+  "motion": "Static backgrounds; no loop video.",
+  "fonts": "Uses existing bundled Public Sans (SIL OFL); see assets/fonts."
+}

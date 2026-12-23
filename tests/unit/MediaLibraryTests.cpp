@@ -39,6 +39,20 @@ int MediaLibrary::selfTest() {
         if (count != 1) {
             return 2;
         }
+        if (!lib.setTags(source, " Worship, nature, worship,  Telugu  lyrics , ")
+            || !lib.tags().contains("Worship")) {
+            return 6;
+        }
+        lib.registerAsset({ { "source", source }, { "kind", "image" }, { "name", "Reusable asset" },
+            { "tags", QStringList { "Preset" } } });
+        for (const auto &v : lib.assets()) {
+            const auto entry = v.toMap();
+            if (entry["source"] == source
+                && lib.parseTags(entry["tags"])
+                    != QStringList { "Worship", "nature", "Telugu lyrics" }) {
+                return 7;
+            }
+        }
         QEventLoop loop;
         QTimer timeout;
         timeout.setSingleShot(true);
@@ -69,10 +83,24 @@ int MediaLibrary::selfTest() {
         for (const auto &v : lib.assets()) {
             if (v.toMap()["source"] == source) {
                 found = true;
+                if (lib.parseTags(v.toMap()["tags"])
+                    != QStringList { "Worship", "nature", "Telugu lyrics" }) {
+                    return 8;
+                }
             }
         }
         if (!found) {
             return 3;
+        }
+        if (!lib.setTags(source, QStringList {})) {
+            return 9;
+        }
+        lib.registerAsset(
+            { { "source", source }, { "kind", "image" }, { "tags", QStringList { "Preset" } } });
+        for (const auto &v : lib.assets()) {
+            if (v.toMap()["source"] == source && !lib.parseTags(v.toMap()["tags"]).isEmpty()) {
+                return 10;
+            }
         }
         QFile::remove(path);
         lib.refresh();

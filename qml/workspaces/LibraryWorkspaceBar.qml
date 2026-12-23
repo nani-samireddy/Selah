@@ -55,15 +55,6 @@ Rectangle {
             Layout.fillWidth: true
         }
 
-        Text {
-            text: "Add content to"
-            color: LibraryStyle.tone("#909090")
-            font.family: LibraryStyle.fontFamily
-            font.pixelSize: 12
-            font.letterSpacing: 0
-            visible: !["templates", "custom"].includes(bar.host.librarySection)
-        }
-
         LibraryCombo {
             visible: !["templates", "custom"].includes(bar.host.librarySection)
             Layout.preferredWidth: Math.min(300, bar.width * 0.29)
@@ -82,6 +73,8 @@ Rectangle {
                                                   value: "design"
                                               }
                                           ]
+            placeholderText: "Choose destination…"
+            Accessible.name: "Add content destination"
             textRole: "label"
             currentIndex: Math.max(0, model.findIndex(item => item.value
                                                               === bar.host.libraryDestination))
@@ -90,14 +83,6 @@ Rectangle {
                 bar.host.libraryDestination = model[index].value;
                 bar.host.refreshLibraryTarget();
             }
-        }
-
-        Text {
-            visible: ["templates", "custom"].includes(bar.host.librarySection)
-            text: bar.host.librarySection === "custom" ? "Saved presentations · Edit in Design" :
-                                                         "Reusable layouts for songs and scripture"
-            color: LibraryStyle.tone("#929292")
-            font.pixelSize: 12
         }
     }
 }

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <title>Vesper — original Selah worship background</title>
+  <defs>
+    <linearGradient id="base" x2="1" y2="1"><stop stop-color="#142D49"/><stop offset=".4" stop-color="#111D35"/><stop offset="1" stop-color="#27223F"/></linearGradient>
+    <radialGradient id="blue" cx="0" cy=".15" r=".6"><stop stop-color="#6396BC" stop-opacity=".32"/><stop offset="1" stop-color="#6396BC" stop-opacity="0"/></radialGradient>
+    <radialGradient id="violet" cx="1" cy="1" r=".65"><stop stop-color="#88729D" stop-opacity=".32"/><stop offset="1" stop-color="#88729D" stop-opacity="0"/></radialGradient>
+    <linearGradient id="veil" x2="1" y2=".4"><stop stop-color="#8AAEC7" stop-opacity=".16"/><stop offset=".5" stop-color="#8AAEC7" stop-opacity=".025"/><stop offset="1" stop-color="#8AAEC7" stop-opacity="0"/></linearGradient></defs>
+  <path fill="url(#base)" d="M0 0h1920v1080H0z"/>
+  <path fill="url(#blue)" d="M0 0h1920v1080H0z"/>
+  <path fill="url(#violet)" d="M0 0h1920v1080H0z"/>
+  <path fill="url(#veil)" d="M0 0H436C186 197 120 501 0 735z"/>
+  <path fill="none" stroke="#98BAD0" stroke-opacity=".19" stroke-width="1.5" d="M390-80C126 182 143 521-80 799"/>
+  <path fill="none" stroke="#98BAD0" stroke-opacity=".08" d="M453-80C189 182 206 521-17 799"/>
+  <path fill="#A48AA9" opacity=".055" d="M1920 287C1778 589 1678 817 1463 1080H1920z"/>
+  <path fill="none" stroke="#C3ADC9" stroke-opacity=".16" d="M1980 284C1838 586 1738 814 1523 1120"/>
+</svg>

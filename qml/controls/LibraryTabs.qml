@@ -32,7 +32,7 @@ Rectangle {
                 selected: tabs.currentValue === modelData.value
                 quiet: !selected
                 implicitHeight: 28
-                labelFontSize: 12
+                labelFontSize: LibraryStyle.typeMetadata
 
                 onClicked: tabs.chosen(modelData.value)
             }

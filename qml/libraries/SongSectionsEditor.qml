@@ -114,7 +114,7 @@ GridLayout {
                     visible: !editor.showDetails
                     text: card.payload.label
                     font.family: LibraryStyle.fontFamily
-                    font.pixelSize: 13
+                    font.pixelSize: LibraryStyle.typeControl
                     font.weight: Font.Medium
                     color: LibraryStyle.text
                 }
@@ -138,11 +138,11 @@ GridLayout {
                 }
 
                 Text {
-                    visible: editor.chordsMode
+                    visible: editor.chordsMode && !(card.payload.primary || "").trim().length
                     Layout.fillWidth: true
                     text: "Add chords before words: [C]Amazing [G]grace"
                     color: LibraryStyle.muted
-                    font.pixelSize: 11
+                    font.pixelSize: LibraryStyle.typeMetadata
                     wrapMode: Text.Wrap
                 }
 
@@ -170,7 +170,7 @@ GridLayout {
                             text: editor.primaryLanguage
                             color: LibraryStyle.muted
                             font.family: LibraryStyle.fontFamily
-                            font.pixelSize: 11
+                            font.pixelSize: LibraryStyle.typeMetadata
                         }
 
                         LibraryTextArea {
@@ -184,7 +184,7 @@ GridLayout {
                             placeholderText: "Write the lyrics for "
                                              + card.payload.label.toLowerCase() + "…"
                             font.family: editor.fontForText(text)
-                            font.pixelSize: 15
+                            font.pixelSize: LibraryStyle.typeBody
                             padding: 0
 
                             background: Item {
@@ -205,7 +205,7 @@ GridLayout {
                             text: editor.secondaryLanguage || "Translation"
                             color: LibraryStyle.muted
                             font.family: LibraryStyle.fontFamily
-                            font.pixelSize: 11
+                            font.pixelSize: LibraryStyle.typeMetadata
                         }
 
                         LibraryTextArea {
@@ -218,7 +218,7 @@ GridLayout {
                             text: card.payload.secondary || ""
                             placeholderText: "Matching translation…"
                             font.family: editor.fontForText(text)
-                            font.pixelSize: 15
+                            font.pixelSize: LibraryStyle.typeBody
                             padding: 0
 
                             background: Item {

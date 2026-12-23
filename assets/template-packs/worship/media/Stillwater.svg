@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <title>Stillwater — original Selah worship background</title>
+  <defs>
+    <linearGradient id="base" x2="0.7" y2="1"><stop stop-color="#091623"/><stop offset=".55" stop-color="#102A38"/><stop offset="1" stop-color="#163D48"/></linearGradient>
+    <radialGradient id="glow" cx=".95" cy="1" r=".85"><stop stop-color="#578D87" stop-opacity=".55"/><stop offset="1" stop-color="#578D87" stop-opacity="0"/></radialGradient>
+    <linearGradient id="water" x2="0" y2="1"><stop stop-color="#5D9A9B" stop-opacity=".2"/><stop offset="1" stop-color="#091D2B" stop-opacity=".1"/></linearGradient></defs>
+  <path fill="url(#base)" d="M0 0h1920v1080H0z"/>
+  <path fill="url(#glow)" d="M0 0h1920v1080H0z"/>
+  <path fill="url(#water)" d="M0 873C410 755 660 982 1080 891S1650 807 1920 904V1080H0z"/>
+  <g fill="none" stroke="#8EB7AD" stroke-width="1.5">
+    <path opacity=".18" d="M-80 909C300 810 640 1001 1110 923S1690 857 2000 935"/>
+    <path opacity=".12" d="M-80 949C330 861 670 1040 1160 956S1740 905 2000 978"/>
+    <path opacity=".08" d="M-80 999C360 921 730 1081 1200 1001S1790 964 2000 1021"/>
+  </g>
+</svg>

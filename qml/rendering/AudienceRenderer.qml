@@ -15,9 +15,11 @@ Item {
     property bool frontIsA: true
     property bool participating: false
     readonly property bool shadersAvailable: GraphicsInfo.api !== GraphicsInfo.Software
+    readonly property bool composing: controller.compositionEnabled &&
+                                      !controller.defaultImageShowing
 
     function probe() {
-        return content.probe();
+        return composing ? backdrop.probe().concat(content.probe()) : content.probe();
     }
 
     width: 1920
@@ -41,15 +43,45 @@ Item {
         target: audience.controller
     }
 
+    // The background is outside the lyric transition buffers, so neither a
+    // text cue nor a clear-text animation freezes/recreates its video player.
+    SlideRenderer {
+        id: backdrop
+
+        textAppearance: audience.composing ? audience.controller.compositionTextStyle : ({})
+        visible: audience.composing
+        elements: audience.composing ? audience.controller.compositionBackground.elements || [] : []
+        backgroundColor: audience.controller.audienceBackground
+        backgroundFill: audience.controller.audienceFill
+        ambientOpacity: audience.controller.audienceAmbientOpacity
+        transparentBackground: audience.transparentBackground
+        playing: audience.active && audience.playing
+        videoEnabled: audience.videoEnabled
+        decodeAudio: false
+        audible: false
+        showErrors: false
+    }
+
     SlideRenderer {
         id: content
 
-        elements: audience.controller.audienceElements
+        textAppearance: audience.composing ? Object.assign({},
+                                                           audience.controller.compositionTextStyle,
+                                                           {
+                                                               readabilityDim: 0
+                                                           }) : ({})
+        elements: audience.composing ? audience.controller.audienceElements.filter(layer => !(
+                                                                                                audience.controller.compositionBackground.elements
+                                                                                                || []).some(
+                                                                                                background
+                                                                                                => background.uid
+                                                                                                   === layer.uid)) :
+                                       audience.controller.audienceElements
         backgroundColor: audience.controller.audienceBackground
         backgroundFill: audience.controller.audienceFill
         ambientOpacity: audience.controller.audienceAmbientOpacity
         clearText: audience.controller.textCleared
-        transparentBackground: audience.transparentBackground
+        transparentBackground: audience.transparentBackground || audience.composing
         playing: audience.active && audience.playing
         audible: audience.active && audience.audible
         videoEnabled: audience.videoEnabled
@@ -83,6 +115,7 @@ Item {
         property var outgoing: audience.frontIsA ? bufferB : bufferA
         property var incoming: audience.frontIsA ? bufferA : bufferB
         property int effect: audience.controller.transitionEffect
+        property int foregroundOnly: audience.composing ? 1 : 0
         property real progress: audience.participating ? audience.controller.transitionProgress : 1
 
         anchors.fill: parent

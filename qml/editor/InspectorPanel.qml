@@ -51,7 +51,7 @@ StudioPanel {
             Text {
                 text: "Properties"
                 color: LibraryStyle.tone("#E0E0E0")
-                font.pixelSize: 12
+                font.pixelSize: LibraryStyle.typeMetadata
                 Layout.fillWidth: true
             }
 
@@ -59,7 +59,7 @@ StudioPanel {
                 text: inspector.host.doc.selected < 0 ? "Canvas" : inspector.host.selectedValue(
                                                             "kind", "text") + " layer"
                 color: LibraryStyle.tone("#777777")
-                font.pixelSize: 10
+                font.pixelSize: LibraryStyle.typeMetadata
             }
 
             StudioButton {
@@ -83,30 +83,6 @@ StudioPanel {
             spacing: 0
 
             StudioRule {
-            }
-
-            RowLayout {
-                Layout.fillWidth: true
-                Layout.margins: 10
-                spacing: 7
-
-                StudioButton {
-                    text: "Import"
-                    iconName: "download"
-                    Layout.fillWidth: true
-                    implicitHeight: 30
-
-                    onClicked: inspector.host.openPresentation()
-                }
-
-                StudioButton {
-                    text: "Export"
-                    iconName: "upload"
-                    Layout.fillWidth: true
-                    implicitHeight: 30
-
-                    onClicked: inspector.host.exportPresentation()
-                }
             }
 
             StudioRule {
@@ -219,7 +195,7 @@ StudioPanel {
                             Text {
                                 text: "Rotation"
                                 color: LibraryStyle.tone("#929292")
-                                font.pixelSize: 11
+                                font.pixelSize: LibraryStyle.typeMetadata
                                 Layout.fillWidth: true
                             }
 
@@ -242,7 +218,7 @@ StudioPanel {
                             Text {
                                 text: "Snap to grid"
                                 color: LibraryStyle.tone("#929292")
-                                font.pixelSize: 11
+                                font.pixelSize: LibraryStyle.typeMetadata
                                 Layout.fillWidth: true
                             }
 
@@ -303,7 +279,7 @@ StudioPanel {
                         Text {
                             text: inspector.host.selectedValue("name", "")
                             color: LibraryStyle.tone("#AAAAAA")
-                            font.pixelSize: 11
+                            font.pixelSize: LibraryStyle.typeMetadata
                             elide: Text.ElideMiddle
                             Layout.fillWidth: true
                         }
@@ -315,6 +291,21 @@ StudioPanel {
                                 inspector.host.selectedValue("fit", "contain"))
 
                             onActivated: inspector.host.update("fit", currentText.toLowerCase())
+                        }
+
+                        StudioSelect {
+                            Layout.fillWidth: true
+                            visible: inspector.host.selectedValue("kind", "text") !== "audio"
+                            model: ["Automatic layer role", "Background layer",
+                                "Decoration / overlay"]
+                            currentIndex: Math.max(0, ["auto", "background", "decoration"].indexOf(
+                                                       inspector.host.selectedValue(
+                                                           "compositionRole", "auto")))
+                            Accessible.name: "Layer role during live composition"
+
+                            onActivated: index => inspector.host.update("compositionRole", ["auto",
+                                                                                            "background",
+                                                                                            "decoration"][index])
                         }
 
                         StudioButton {
@@ -362,7 +353,7 @@ StudioPanel {
                             visible: ["video", "audio"].includes(inspector.host.selectedValue("kind",
                                                                                               ""))
                             color: LibraryStyle.tone("#888888")
-                            font.pixelSize: 10
+                            font.pixelSize: LibraryStyle.typeMetadata
                             Layout.fillWidth: true
                             wrapMode: Text.Wrap
                         }
@@ -427,14 +418,14 @@ StudioPanel {
                             Text {
                                 text: "Opacity"
                                 color: LibraryStyle.tone("#929292")
-                                font.pixelSize: 11
+                                font.pixelSize: LibraryStyle.typeMetadata
                                 Layout.fillWidth: true
                             }
 
                             Text {
                                 text: Math.round(opacitySlider.value) + "%"
                                 color: LibraryStyle.tone("#AEAEAE")
-                                font.pixelSize: 11
+                                font.pixelSize: LibraryStyle.typeMetadata
                             }
                         }
 
@@ -515,7 +506,7 @@ StudioPanel {
                         Text {
                             text: "Save this slide as a template.\nBound text is filled and split automatically."
                             color: LibraryStyle.tone("#777777")
-                            font.pixelSize: 10
+                            font.pixelSize: LibraryStyle.typeMetadata
                             wrapMode: Text.WordWrap
                             Layout.fillWidth: true
                         }
@@ -528,31 +519,6 @@ StudioPanel {
             }
 
             StudioRule {
-            }
-
-            RowLayout {
-                Layout.fillWidth: true
-                Layout.margins: 12
-
-                Rectangle {
-                    implicitWidth: 5
-                    implicitHeight: 5
-                    radius: 3
-                    color: LibraryStyle.tone("#AFAFAF")
-                }
-
-                Text {
-                    text: "Local project"
-                    color: LibraryStyle.tone("#888888")
-                    font.pixelSize: 10
-                    Layout.fillWidth: true
-                }
-
-                Text {
-                    text: "Draft"
-                    color: LibraryStyle.tone("#B7B7B7")
-                    font.pixelSize: 10
-                }
             }
         }
     }

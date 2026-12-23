@@ -4,6 +4,7 @@
 #include <cmath>
 #include <QColor>
 #include <QFont>
+#include <QPen>
 #include <QQuickTextDocument>
 #include <QTextBlock>
 #include <QTextBoundaryFinder>
@@ -15,6 +16,41 @@
 #include <QUrl>
 
 namespace {
+// A live-session override. Source text, rich formatting and saved slides stay intact.
+void readability(QTextDocument &document, const QVariantMap &element) {
+    const auto color = QColor(element.value("readabilityColor").toString());
+    if (!color.isValid() && !document.property("_selahReadability").toBool()) {
+        return;
+    }
+    QTextCursor cursor(&document);
+    cursor.select(QTextCursor::Document);
+    QTextCharFormat format;
+    if (color.isValid()) {
+        format.setForeground(color);
+    }
+    if (element.contains("readabilityFontSize")) {
+        format.setProperty(QTextFormat::FontPixelSize, element["readabilityFontSize"]);
+    }
+    if (element.contains("readabilityFontFamily")) {
+        format.setFontFamilies({ element["readabilityFontFamily"].toString() });
+    }
+    if (element.contains("readabilityBold")) {
+        format.setFontWeight(element["readabilityBold"].toBool() ? QFont::Bold : QFont::Normal);
+    }
+    if (element.contains("readabilityItalic")) {
+        format.setFontItalic(element["readabilityItalic"].toBool());
+    }
+    if (element.contains("readabilityUnderline")) {
+        format.setFontUnderline(element["readabilityUnderline"].toBool());
+    }
+    const double width = qBound(0.0, element.value("readabilityOutlineWidth").toDouble(), 12.0);
+    format.setTextOutline(width > 0
+            ? QPen(QColor(element.value("readabilityOutlineColor", "#101010").toString()), width)
+            : QPen(Qt::NoPen));
+    cursor.mergeCharFormat(format);
+    document.setProperty("_selahReadability", color.isValid());
+}
+
 // Rich text is a local formatting representation, never a source of remote resources.
 class LocalDocument : public QTextDocument {
     QVariant loadResource(int, const QUrl &) override { return {}; }
@@ -292,6 +328,7 @@ QVariantMap TextFormatting::normalize(const QVariantMap &input) {
 QString TextFormatting::html(const QVariantMap &element) const {
     LocalDocument document;
     load(document, normalize(element));
+    readability(document, element);
     return document.toHtml();
 }
 
@@ -515,6 +552,7 @@ void TextFormatting::hydrate(QQuickTextDocument *document, const QVariantMap &el
         return;
     }
     restoreRuns(*document->textDocument(), normalize(element));
+    readability(*document->textDocument(), element);
 }
 
 QVariantMap TextFormatting::captureDocument(

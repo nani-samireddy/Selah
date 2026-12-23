@@ -41,7 +41,7 @@ SquircleSurface {
             Text {
                 text: (card.index + 1).toString().padStart(2, "0")
                 color: LibraryStyle.muted
-                font.pixelSize: 11
+                font.pixelSize: LibraryStyle.typeMetadata
             }
 
             Text {
@@ -99,7 +99,7 @@ SquircleSurface {
                     text: field.modelData.label
                     color: LibraryStyle.muted
                     Layout.preferredWidth: 150
-                    font.pixelSize: 12
+                    font.pixelSize: LibraryStyle.typeMetadata
                     wrapMode: Text.Wrap
                 }
 
@@ -154,7 +154,7 @@ SquircleSurface {
                   ? "Runs an HTTP request when this cue is executed. Redirects are not followed." :
                     "Sends one OSC message. Arguments example: [1, \"go\", 0.5]"
             color: LibraryStyle.muted
-            font.pixelSize: 11
+            font.pixelSize: LibraryStyle.typeMetadata
             wrapMode: Text.Wrap
             Layout.fillWidth: true
         }

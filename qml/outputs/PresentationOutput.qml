@@ -25,6 +25,7 @@ Window {
         y: (output.height - height * scale) / 2
 
         AudienceRenderer {
+            objectName: "physicalAudienceRenderer"
             visible: output.role === "audience"
             active: output.visible && output.role === "audience"
             controller: output.controller

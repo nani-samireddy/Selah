@@ -73,7 +73,7 @@ Dialog {
                   ? "Keep the wording, media and graphics editable for future presentations." :
                     "Bind the content boxes in the inspector. Static layers, media, colors and fonts are kept."
             color: LibraryStyle.tone("#999999")
-            font.pixelSize: 12
+            font.pixelSize: LibraryStyle.typeMetadata
             wrapMode: Text.Wrap
         }
 
@@ -81,7 +81,7 @@ Dialog {
             Layout.fillWidth: true
             text: dialog.library.status
             color: LibraryStyle.tone("#BBBBBB")
-            font.pixelSize: 11
+            font.pixelSize: LibraryStyle.typeMetadata
             wrapMode: Text.Wrap
         }
 

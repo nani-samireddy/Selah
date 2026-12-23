@@ -20,10 +20,11 @@ LibraryCombo {
                                                                                        > 0));
     }
 
+    placeholderText: "Select a template…"
     model: [
         {
             id: "",
-            name: "Automatic layout"
+            name: "Automatic template"
         }
     ].concat(records.filter(record => kind === "scripture" ? record.kind === "scripture" && (
                                                                  !dualScripture || supportsDual(
@@ -35,6 +36,8 @@ LibraryCombo {
                                                                                    || record.kind
                                                                                    === "bilingual")))
     textRole: "name"
+    Accessible.name: "Template"
+    displayText: currentIndex >= 0 ? "Template: " + currentText : placeholderText
     currentIndex: Math.max(0, model.findIndex(record => record.id === selectedId))
 
     onDualScriptureChanged: selectedId = ""

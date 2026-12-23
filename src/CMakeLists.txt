@@ -1,5 +1,11 @@
 # The shared runtime is independent of the application entry point and test cases.
+include("${PROJECT_SOURCE_DIR}/cmake/SpeechRecognition.cmake")
 qt_add_library(church-deck-core STATIC
+    speech/SpokenReference.cpp speech/SpokenReference.h
+    speech/SpeechAudioBuffer.cpp speech/SpeechAudioBuffer.h
+    speech/ScriptureListener.cpp speech/ScriptureListener.h
+    speech/SpeechModel.cpp speech/SpeechModel.h
+    speech/SpeechRecognizer.cpp speech/SpeechRecognizer.h
     app/ApplicationSetup.cpp app/ApplicationSetup.h
     backup/AppBackup.cpp backup/AppBackup.h
     downloads/VerifiedDownload.cpp downloads/VerifiedDownload.h
@@ -41,7 +47,7 @@ qt_add_library(church-deck-core STATIC
     outputs/OutputManager.cpp outputs/OutputManager.h outputs/OutputTransitions.cpp
     outputs/DefaultImage.cpp outputs/DefaultImage.h
     outputs/LiveAudio.cpp outputs/LiveAudio.h
-    outputs/OutputSession.cpp outputs/LiveSessionStore.cpp outputs/LiveSessionStore.h
+    outputs/OutputSession.cpp outputs/OutputComposition.cpp outputs/LiveSessionStore.cpp outputs/LiveSessionStore.h
     outputs/ServiceCues.cpp outputs/ServiceCues.h
     outputs/ServiceCueActions.cpp outputs/ServiceCueActions.h outputs/ServiceCueExecution.cpp
     outputs/QuickAddController.cpp outputs/QuickAddController.h
@@ -54,18 +60,27 @@ file(GLOB_RECURSE TEMPLATE_PRESET_ASSETS CONFIGURE_DEPENDS
     "${PROJECT_SOURCE_DIR}/assets/template-packs/selected/*.jpg"
     "${PROJECT_SOURCE_DIR}/assets/template-packs/selected/*.png"
     "${PROJECT_SOURCE_DIR}/assets/template-packs/selected/*.svg"
+    "${PROJECT_SOURCE_DIR}/assets/template-packs/essentials/*.json"
+    "${PROJECT_SOURCE_DIR}/assets/template-packs/essentials/*.svg"
+    "${PROJECT_SOURCE_DIR}/assets/template-packs/worship/*.json"
+    "${PROJECT_SOURCE_DIR}/assets/template-packs/worship/*.svg"
+    "${PROJECT_SOURCE_DIR}/assets/template-packs/motion/*.json"
+    "${PROJECT_SOURCE_DIR}/assets/template-packs/motion/*.mp4"
+    "${PROJECT_SOURCE_DIR}/assets/template-packs/pexels/*.json"
+    "${PROJECT_SOURCE_DIR}/assets/template-packs/pexels/*.mp4"
 )
-qt_add_resources(church-deck-core template_presets PREFIX "/template-presets"
+# Video resources go directly into object files instead of expanding into large C++ arrays.
+qt_add_resources(church-deck-core template_presets BIG_RESOURCES PREFIX "/template-presets"
     BASE "${PROJECT_SOURCE_DIR}/assets/template-packs" FILES ${TEMPLATE_PRESET_ASSETS})
 target_include_directories(church-deck-core PUBLIC
     presentations
-    app document content media programs outputs broadcast templates remote fonts ai updates downloads songs backup
+    app document content media programs outputs broadcast templates remote fonts ai updates downloads songs backup speech
     "${PROJECT_SOURCE_DIR}/third_party/qrcodegen"
 )
 target_link_libraries(church-deck-core PUBLIC
     church-deck-formatting
     Qt6::Quick Qt6::QuickControls2 Qt6::Multimedia Qt6::Concurrent Qt6::Sql Qt6::Network
-    PRIVATE Qt6::GuiPrivate
+    PRIVATE Qt6::GuiPrivate whisper
 )
 
 set(NDI_SDK_DIR "" CACHE PATH "Official NDI SDK root; runtime is loaded dynamically")

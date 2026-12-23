@@ -234,7 +234,7 @@ Item {
             anchors.centerIn: parent
             text: workspace.host.toast
             color: LibraryStyle.tone("#F0F0F0")
-            font.pixelSize: 12
+            font.pixelSize: LibraryStyle.typeMetadata
         }
     }
 }

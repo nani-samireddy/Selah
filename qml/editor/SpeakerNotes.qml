@@ -24,7 +24,7 @@ Rectangle {
         y: 10
         text: "SPEAKER NOTES"
         color: LibraryStyle.tone("#747474")
-        font.pixelSize: 9
+        font.pixelSize: LibraryStyle.typeMetadata
         font.letterSpacing: 1
     }
 
@@ -46,7 +46,7 @@ Rectangle {
         text: notesBox.host.doc.notes
         placeholderText: "Add a note for the speaker…"
         placeholderTextColor: LibraryStyle.tone("#626262")
-        font.pixelSize: 11
+        font.pixelSize: LibraryStyle.typeMetadata
         color: LibraryStyle.tone("#BBBBBB")
         selectByMouse: true
 

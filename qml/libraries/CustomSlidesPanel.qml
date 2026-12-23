@@ -57,14 +57,9 @@ Popup {
                 Text {
                     text: "Presentations"
                     color: LibraryStyle.text
-                    font.pixelSize: 22
+                    font.pixelSize: panel.workspaceMode ? LibraryStyle.typePage :
+                                                          LibraryStyle.typeDialog
                     font.family: LibraryStyle.fontFamily
-                }
-
-                Text {
-                    text: "Your saved presentations. Open in Design or add a copy to a program."
-                    color: LibraryStyle.muted
-                    font.pixelSize: 12
                 }
             }
 
@@ -148,7 +143,7 @@ Popup {
                         text: card.modelData.title
                         textFormat: Text.PlainText
                         color: LibraryStyle.text
-                        font.pixelSize: 13
+                        font.pixelSize: LibraryStyle.typeControl
                         elide: Text.ElideRight
                     }
 
@@ -158,7 +153,7 @@ Popup {
                         Text {
                             text: card.modelData.slides.length + " slides"
                             color: LibraryStyle.muted
-                            font.pixelSize: 11
+                            font.pixelSize: LibraryStyle.typeMetadata
                         }
 
                         Item {
@@ -191,7 +186,7 @@ Popup {
                 text: search.text ? "No matching presentations" :
                                     "Create your first presentation.\nIt will open in Design."
                 color: LibraryStyle.muted
-                font.pixelSize: 14
+                font.pixelSize: LibraryStyle.typeBody
                 horizontalAlignment: Text.AlignHCenter
             }
         }
@@ -199,7 +194,7 @@ Popup {
         Text {
             text: panel.message || panel.library.status
             color: LibraryStyle.muted
-            font.pixelSize: 11
+            font.pixelSize: LibraryStyle.typeMetadata
         }
     }
 }

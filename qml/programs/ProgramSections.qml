@@ -49,7 +49,7 @@ Item {
                 visible: editor.problem.length > 0
                 text: editor.problem
                 color: LibraryStyle.muted
-                font.pixelSize: 12
+                font.pixelSize: LibraryStyle.typeMetadata
                 wrapMode: Text.Wrap
                 Layout.fillWidth: true
             }
@@ -107,10 +107,6 @@ Item {
 
         anchors.fill: parent
 
-        LibraryCaption {
-            text: "Section for selected item"
-        }
-
         RowLayout {
             spacing: 4
 
@@ -121,6 +117,8 @@ Item {
                 currentIndex: controls.store.sections.indexOf(controls.selectedSection) + 1
                 enabled: controls.store.selected >= 0
                 Accessible.name: "Section for selected service item"
+                placeholderText: "Select a section…"
+                displayText: currentIndex > 0 ? "Section: " + currentText : "No section"
 
                 onActivated: {
                     controls.programView.flushItem();

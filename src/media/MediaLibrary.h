@@ -12,6 +12,7 @@ class MediaLibrary final : public QObject {
     Q_OBJECT
     Q_PROPERTY(QVariantList assets READ assets NOTIFY changed)
     Q_PROPERTY(QString error READ error NOTIFY changed)
+    Q_PROPERTY(QStringList tags READ tags NOTIFY changed)
 public:
     explicit MediaLibrary(QObject *parent = nullptr);
     ~MediaLibrary() override;
@@ -19,6 +20,10 @@ public:
     QVariantList assets() const { return m_assets; }
 
     QString error() const { return m_error; }
+
+    QStringList tags() const;
+    Q_INVOKABLE QStringList parseTags(const QVariant &value) const;
+    Q_INVOKABLE bool setTags(const QString &source, const QVariant &value);
 
     Q_INVOKABLE void refresh();
     void registerAsset(const QVariantMap &element);

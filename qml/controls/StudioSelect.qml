@@ -7,7 +7,7 @@ ComboBox {
 
     implicitHeight: LibraryStyle.controlHeight
     font.weight: Font.Normal
-    font.pixelSize: 12
+    font.pixelSize: LibraryStyle.typeControl
 
     background: Rectangle {
         radius: 5
@@ -19,7 +19,7 @@ ComboBox {
         leftPadding: 10
         rightPadding: 26
         text: box.displayText
-        color: LibraryStyle.tone("#D6D6D6")
+        color: LibraryStyle.text
         font: box.font
         verticalAlignment: Text.AlignVCenter
         elide: Text.ElideRight
@@ -28,7 +28,7 @@ ComboBox {
         name: "chevron-down"
         x: box.width - 24
         y: (box.height - height) / 2
-        tone: LibraryStyle.tone("#8B8B8B")
+        tone: LibraryStyle.muted
     }
     delegate: ItemDelegate {
         id: optionDelegate
@@ -42,7 +42,7 @@ ComboBox {
             renderType: Text.QtRendering
             text: optionDelegate.modelData
             color: LibraryStyle.tone("#DEDEDE")
-            font.pixelSize: 12
+            font.pixelSize: LibraryStyle.typeControl
             verticalAlignment: Text.AlignVCenter
         }
         background: Rectangle {

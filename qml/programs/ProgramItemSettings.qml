@@ -12,7 +12,7 @@ ColumnLayout {
     readonly property bool song: programView.store.selectedItem.kind === "song"
     readonly property bool hasLayout: programView.store.layoutKind.length > 0
     readonly property string templateName: programView.store.selectedItem.layoutTemplate?.name
-                                           || "Automatic layout"
+                                           || "Automatic template"
 
     Layout.fillWidth: true
     spacing: 12
@@ -82,10 +82,6 @@ ColumnLayout {
                     Layout.alignment: Qt.AlignTop
                     spacing: 6
 
-                    LibraryCaption {
-                        text: "Arrangement"
-                    }
-
                     LibraryCombo {
                         Layout.fillWidth: true
                         model: settings.programView.store.selectedItem.song?.arrangements || []
@@ -93,6 +89,9 @@ ColumnLayout {
                         currentIndex: settings.programView.store.selectedItem.song
                                       ?.activeArrangement || 0
                         Accessible.name: "Song arrangement"
+                        placeholderText: "Select an arrangement…"
+                        displayText: currentIndex >= 0 ? "Arrangement: " + currentText :
+                                                         placeholderText
 
                         onActivated: index => {
                             settings.programView.flushItem();
@@ -139,7 +138,7 @@ ColumnLayout {
                                     textFormat: Text.PlainText
                                     elide: Text.ElideRight
                                     font.family: LibraryStyle.fontFamily
-                                    font.pixelSize: 12
+                                    font.pixelSize: LibraryStyle.typeMetadata
                                     color: LibraryStyle.text
                                 }
 
@@ -206,13 +205,6 @@ ColumnLayout {
             text: "Speaker notes"
             Layout.fillWidth: true
         }
-
-        Text {
-            text: "Not shown to the audience"
-            font.family: LibraryStyle.fontFamily
-            font.pixelSize: 10
-            color: LibraryStyle.muted
-        }
     }
 
     ScrollView {
@@ -230,7 +222,7 @@ ColumnLayout {
             placeholderTextColor: LibraryStyle.muted
             color: LibraryStyle.text
             font.family: LibraryStyle.fontFamily
-            font.pixelSize: 12
+            font.pixelSize: LibraryStyle.typeMetadata
             padding: 10
             wrapMode: TextEdit.Wrap
             selectByMouse: true

@@ -10,6 +10,8 @@ Popup {
     property bool workspaceMode: false
     required property var library
     property var programTarget: null
+    property bool presentationPicker: false
+    property bool replacingSlide: false
     property string selectedId: ""
     property string filter: "all"
     property int previewIndex: 0
@@ -22,7 +24,8 @@ Popup {
     readonly property var records: library.layouts.filter(record => {
         const kindMatches = filter === "all" || record.kind === filter || filter === "song"
               && record.kind === "bilingual";
-        return kindMatches && record.name.toLowerCase().includes(searchQuery.trim().toLowerCase());
+        return kindMatches && (!presentationPicker || record.kind === "presentation")
+                && record.name.toLowerCase().includes(searchQuery.trim().toLowerCase());
     })
     readonly property var definition: library.layouts.find(record => record.id === selectedId) || (
                                           {})
@@ -30,6 +33,16 @@ Popup {
 
     signal editRequested(var definition)
     signal useRequested(var definition)
+    signal presentationChosen(var definition)
+
+    function duplicateAndEdit(id) {
+        const copyId = library.duplicateTemplate(id);
+        if (!copyId)
+            return;
+        selectedId = copyId;
+        editRequested(library.layout(copyId));
+        close();
+    }
 
     function refreshPreview() {
         if (!opened)
@@ -64,7 +77,8 @@ Popup {
     }
 
     onOpened: {
-        filter = programTarget ? programTarget.layoutKind : "all";
+        filter = presentationPicker ? "presentation" : programTarget ? programTarget.layoutKind :
+                                                                       "all";
         searchQuery = "";
         inspecting = false;
         refreshPreview();
@@ -72,6 +86,7 @@ Popup {
     onSelectedIdChanged: refreshPreview()
     onFilterChanged: refreshPreview()
     onSearchQueryChanged: refreshPreview()
+    onClosed: presentationPicker = false
 
     Connections {
         function onChanged() {
@@ -151,7 +166,7 @@ Popup {
                 font.family: LibraryStyle.fontFamily
                 text: panel.library.status
                 color: LibraryStyle.tone("#AAAAAA")
-                font.pixelSize: 11
+                font.pixelSize: LibraryStyle.typeMetadata
                 wrapMode: Text.Wrap
                 Layout.fillWidth: true
             }
@@ -201,19 +216,12 @@ Popup {
 
                 Text {
                     font.family: LibraryStyle.fontFamily
-                    text: panel.programTarget ? "Choose a layout" : "Templates"
+                    text: panel.presentationPicker ? "Choose a slide template" :
+                                                     panel.programTarget ? "Choose a template" :
+                                                                           "Templates"
                     color: LibraryStyle.tone("#EEEEEE")
-                    font.pixelSize: 22
+                    font.pixelSize: LibraryStyle.typeDialog
                     font.weight: Font.Medium
-                }
-
-                Text {
-                    font.family: LibraryStyle.fontFamily
-                    text: panel.programTarget
-                          ? "Preview this service item before applying a new layout." :
-                            "Reusable layouts for worship, messages, lyrics, and scripture."
-                    color: LibraryStyle.tone("#929292")
-                    font.pixelSize: 12
                 }
             }
 
@@ -222,7 +230,19 @@ Popup {
             }
 
             LibraryButton {
+                visible: panel.presentationPicker
+                text: "Blank slide"
+                objectName: "chooseBlankPresentationSlide"
+
+                onClicked: {
+                    panel.presentationChosen({});
+                    panel.close();
+                }
+            }
+
+            LibraryButton {
                 text: "New template"
+                visible: !panel.presentationPicker
                 iconName: "plus"
 
                 onClicked: createDialog.open()
@@ -230,6 +250,7 @@ Popup {
 
             LibraryButton {
                 text: "Import"
+                visible: !panel.presentationPicker
 
                 onClicked: importFile.open()
             }
@@ -247,7 +268,7 @@ Popup {
             Layout.fillWidth: true
 
             LibraryButton {
-                text: "All layouts"
+                text: "All templates"
                 iconName: "chevron-left"
                 visible: panel.inspecting
 
@@ -267,10 +288,39 @@ Popup {
                 }
             }
 
+            LibraryTabs {
+                visible: !panel.programTarget && !panel.presentationPicker
+                options: [
+                    {
+                        text: "All",
+                        value: "all"
+                    },
+                    {
+                        text: "Presentation",
+                        value: "presentation"
+                    },
+                    {
+                        text: "Lyrics",
+                        value: "song"
+                    },
+                    {
+                        text: "Bilingual",
+                        value: "bilingual"
+                    },
+                    {
+                        text: "Scripture",
+                        value: "scripture"
+                    }
+                ]
+                currentValue: panel.filter
+
+                onChosen: value => panel.filter = value
+            }
+
             Text {
                 text: panel.records.length + " templates"
                 color: LibraryStyle.muted
-                font.pixelSize: 11
+                font.pixelSize: LibraryStyle.typeMetadata
             }
         }
 
@@ -280,35 +330,6 @@ Popup {
             title: "No matching templates"
             description: "Try another name or choose a different category."
             iconName: "search"
-        }
-
-        LibraryTabs {
-            visible: !panel.programTarget
-            options: [
-                {
-                    text: "All",
-                    value: "all"
-                },
-                {
-                    text: "Presentation",
-                    value: "presentation"
-                },
-                {
-                    text: "Lyrics",
-                    value: "song"
-                },
-                {
-                    text: "Bilingual",
-                    value: "bilingual"
-                },
-                {
-                    text: "Scripture",
-                    value: "scripture"
-                }
-            ]
-            currentValue: panel.filter
-
-            onChosen: value => panel.filter = value
         }
 
         RowLayout {
@@ -390,22 +411,22 @@ Popup {
                                     text: card.modelData.name
                                     elide: Text.ElideRight
                                     font.family: LibraryStyle.fontFamily
-                                    font.pixelSize: 12
+                                    font.pixelSize: LibraryStyle.typeMetadata
                                     color: LibraryStyle.text
                                 }
 
                                 Text {
-                                    text: card.modelData.kind + " · revision "
-                                          + card.modelData.revision
+                                    visible: panel.filter === "all"
+                                    text: card.modelData.kind
                                     font.family: LibraryStyle.fontFamily
-                                    font.pixelSize: 10
+                                    font.pixelSize: LibraryStyle.typeMetadata
                                     color: LibraryStyle.muted
                                 }
                             }
 
                             onClicked: {
                                 panel.selectedId = modelData.id;
-                                if (panel.programTarget) {
+                                if (panel.programTarget || panel.presentationPicker) {
                                     panel.inspecting = true;
                                 } else {
                                     panel.editRequested(modelData);
@@ -415,6 +436,22 @@ Popup {
 
                             HoverHandler {
                                 cursorShape: Qt.PointingHandCursor
+                            }
+
+                            LibraryButton {
+                                objectName: "duplicateTemplate_" + card.modelData.id
+                                parent: card
+                                anchors.right: parent.right
+                                anchors.bottom: parent.bottom
+                                anchors.margins: 6
+                                width: 28
+                                height: 28
+                                iconName: "copy"
+                                visible: !panel.presentationPicker
+                                hint: "Duplicate " + card.modelData.name
+                                quiet: true
+
+                                onClicked: panel.duplicateAndEdit(card.modelData.id)
                             }
                         }
                     }
@@ -432,31 +469,46 @@ Popup {
                         font.family: LibraryStyle.fontFamily
                         text: panel.definition.name || "No template selected"
                         color: LibraryStyle.tone("#DDDDDD")
-                        font.pixelSize: 16
+                        font.pixelSize: LibraryStyle.typePanel
                         Layout.fillWidth: true
                         elide: Text.ElideRight
                     }
 
                     LibraryButton {
                         text: "Use template"
-                        visible: !panel.programTarget && panel.definition.kind === "presentation"
+                        visible: panel.presentationPicker || (!panel.programTarget
+                                                              && panel.definition.kind
+                                                              === "presentation")
                         enabled: !!panel.selectedId
                         accented: true
 
                         onClicked: {
-                            panel.useRequested(panel.definition);
+                            if (panel.presentationPicker)
+                                panel.presentationChosen(panel.library.layout(panel.selectedId));
+                            else
+                                panel.useRequested(panel.definition);
                             panel.close();
                         }
                     }
 
                     LibraryButton {
-                        text: "Edit layout"
+                        text: "Edit template"
+                        visible: !panel.presentationPicker
                         enabled: !!panel.selectedId
 
                         onClicked: {
                             panel.editRequested(panel.definition);
                             panel.close();
                         }
+                    }
+
+                    LibraryButton {
+                        text: "Duplicate"
+                        visible: !panel.presentationPicker
+                        iconName: "copy"
+                        enabled: !!panel.selectedId
+
+                        onClicked: panel.duplicateAndEdit(panel.selectedId)
                     }
                 }
 
@@ -494,7 +546,7 @@ Popup {
                         visible: !panel.result.slides.length
                         text: "No preview available"
                         color: LibraryStyle.tone("#777777")
-                        font.pixelSize: 13
+                        font.pixelSize: LibraryStyle.typeControl
                     }
                 }
 
@@ -506,7 +558,7 @@ Popup {
                                                     ? "Editable layout preview" :
                                                       "Sample content preview"
                         color: LibraryStyle.tone("#888888")
-                        font.pixelSize: 11
+                        font.pixelSize: LibraryStyle.typeMetadata
                         Layout.fillWidth: true
                     }
 
@@ -522,7 +574,7 @@ Popup {
                         text: panel.result.slides.length ? (panel.previewIndex + 1) + " / "
                                                            + panel.result.slides.length : "0 / 0"
                         color: LibraryStyle.tone("#AAAAAA")
-                        font.pixelSize: 11
+                        font.pixelSize: LibraryStyle.typeMetadata
                     }
 
                     LibraryButton {
@@ -540,7 +592,7 @@ Popup {
                                                  ? "Use this layout to start a slide. Edit layout updates the reusable template." :
                                                    "Text splits to fit the template's boxes, fonts, and selected line limit.")
                     color: panel.result.error ? "#E1AD80" : LibraryStyle.tone("#999999")
-                    font.pixelSize: 12
+                    font.pixelSize: LibraryStyle.typeMetadata
                     wrapMode: Text.Wrap
                 }
 
@@ -550,7 +602,7 @@ Popup {
                     visible: !!panel.result.missingMedia?.length
                     text: "Missing media: " + (panel.result.missingMedia || []).join(", ")
                     color: "#E1AD80"
-                    font.pixelSize: 11
+                    font.pixelSize: LibraryStyle.typeMetadata
                     wrapMode: Text.Wrap
                 }
             }
@@ -567,14 +619,14 @@ Popup {
                 font.family: LibraryStyle.fontFamily
                 text: panel.library.status
                 color: LibraryStyle.tone("#999999")
-                font.pixelSize: 11
+                font.pixelSize: LibraryStyle.typeMetadata
                 Layout.fillWidth: true
                 elide: Text.ElideRight
             }
 
             LibraryButton {
                 text: "Export"
-                visible: panel.inspecting
+                visible: panel.inspecting && !panel.presentationPicker
                 enabled: !!panel.selectedId
 
                 onClicked: exportFile.open()
@@ -582,7 +634,7 @@ Popup {
 
             LibraryButton {
                 objectName: "applyLayoutButton"
-                text: "Apply layout"
+                text: "Apply template"
                 accented: true
                 visible: !!panel.programTarget && panel.inspecting
                 enabled: panel.result.slides.length > 0 && !panel.result.error

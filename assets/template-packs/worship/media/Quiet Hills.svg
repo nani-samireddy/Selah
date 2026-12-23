@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <title>Quiet Hills — original Selah worship background</title>
+  <defs>
+    <linearGradient id="base" x2=".8" y2="1"><stop stop-color="#101D25"/><stop offset=".65" stop-color="#203B3A"/><stop offset="1" stop-color="#476257"/></linearGradient>
+    <radialGradient id="mist" cx=".12" cy=".85" r=".95"><stop stop-color="#8B9C78" stop-opacity=".24"/><stop offset="1" stop-color="#8B9C78" stop-opacity="0"/></radialGradient>
+    <linearGradient id="near" x2="0" y2="1"><stop stop-color="#24413B"/><stop offset="1" stop-color="#112C2C"/></linearGradient></defs>
+  <path fill="url(#base)" d="M0 0h1920v1080H0z"/>
+  <path fill="url(#mist)" d="M0 0h1920v1080H0z"/>
+  <path fill="#718573" opacity=".2" d="M0 873C224 829 351 963 652 929S1134 793 1451 878S1798 942 1920 889V1080H0z"/>
+  <path fill="#385A4D" opacity=".7" d="M0 990C271 945 409 860 693 956S1153 1033 1427 937S1720 898 1920 949V1080H0z"/>
+  <path fill="url(#near)" d="M0 1028C290 981 516 1063 812 1030S1325 963 1570 1023S1780 1043 1920 1015V1080H0z"/>
+  <path fill="none" stroke="#BBC6A3" stroke-opacity=".12" d="M0 989C271 944 409 859 693 955S1153 1032 1427 936S1720 897 1920 948"/>
+</svg>

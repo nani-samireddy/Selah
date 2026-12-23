@@ -204,7 +204,38 @@ int EditorDocument::selfTest() {
             "Invalid layer drops are ignored")) {
         return 1;
     }
-    qInfo() << "Document checks passed: edits, bounds, undo/redo, Unicode, duplicate/delete, "
+    EditorDocument templated(nullptr, false);
+    const auto beforeTemplate = templated.slides();
+    auto templateSlide = beforeTemplate.first().toMap();
+    templateSlide["background"] = "#123456";
+    if (!check(templated.insertTemplateSlide(templateSlide)
+                && templated.slides().size() == beforeTemplate.size() + 1
+                && templated.slides().first() == beforeTemplate.first()
+                && templated.elements().first().toMap()["uid"]
+                    != templateSlide["elements"].toList().first().toMap()["uid"],
+            "Insert template with fresh layer identities and preserve existing slides")) {
+        return 1;
+    }
+    templated.setNotes("Keep speaker notes");
+    const auto beforeReplace = templated.slides();
+    templateSlide["background"] = "#654321";
+    if (!check(templated.insertTemplateSlide(templateSlide, true)
+                && templated.slides().size() == beforeReplace.size()
+                && templated.notes() == "Keep speaker notes" && templated.background() == "#654321",
+            "Replace current slide from template without losing notes")) {
+        return 1;
+    }
+    templated.undo();
+    if (!check(templated.slides() == beforeReplace, "Template replacement is undoable")) {
+        return 1;
+    }
+    const auto beforeInvalid = templated.slides();
+    if (!check(!templated.insertTemplateSlide({}) && templated.slides() == beforeInvalid,
+            "Invalid templates leave the presentation untouched")) {
+        return 1;
+    }
+    qInfo() << "Document checks passed: slide templates, edits, bounds, undo/redo, Unicode, "
+               "duplicate/delete, "
                "notes, slides, save/load, invalid input.";
     return 0;
 }

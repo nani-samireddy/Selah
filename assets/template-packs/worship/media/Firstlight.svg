@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <title>Firstlight — original Selah worship background</title>
+  <defs>
+    <linearGradient id="base" x2="0" y2="1"><stop stop-color="#141A30"/><stop offset=".55" stop-color="#292438"/><stop offset=".82" stop-color="#503345"/><stop offset="1" stop-color="#875349"/></linearGradient>
+    <radialGradient id="dawn" cx=".38" cy="1.2" r=".77"><stop stop-color="#E7AF72" stop-opacity=".55"/><stop offset=".45" stop-color="#C37A60" stop-opacity=".12"/><stop offset="1" stop-color="#BA775F" stop-opacity="0"/></radialGradient>
+    <linearGradient id="ridge" x2="0" y2="1"><stop stop-color="#151D30" stop-opacity="0"/><stop offset="1" stop-color="#151D30" stop-opacity=".65"/></linearGradient></defs>
+  <path fill="url(#base)" d="M0 0h1920v1080H0z"/>
+  <path fill="url(#dawn)" d="M0 0h1920v1080H0z"/>
+  <path fill="url(#ridge)" d="M0 932Q450 899 960 953T1920 930V1080H0z"/>
+  <path fill="none" stroke="#E9BD8A" stroke-opacity=".15" d="M0 1008Q520 972 1040 1011T1920 1000"/>
+</svg>

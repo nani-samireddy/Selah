@@ -1,0 +1,198 @@
+[
+  {
+    "file": "qml/workspaces/PresentProgramPicker.qml",
+    "line": 57,
+    "current": "Accessible.name: \"Program to present\"",
+    "proposedPrompt": "Select a program…",
+    "labelPolicy": "Remove the preceding Program label only if the field retains a compact Program role when populated; keep selected name/date."
+  },
+  {
+    "file": "qml/workspaces/LibraryWorkspaceBar.qml",
+    "line": 59,
+    "current": "text: \"Add content to\"",
+    "proposedPrompt": "Choose destination…",
+    "labelPolicy": "One destination selector; selected value includes target type and program title. Do not repeat it on every card."
+  },
+  {
+    "file": "qml/templates/TemplateSelector.qml",
+    "line": 26,
+    "current": "name: \"Automatic layout\"",
+    "proposedPrompt": "Select a template…",
+    "labelPolicy": "Only if no template/default is selected. Rename valid Automatic layout to Automatic template; do not replace a real default with a fake prompt."
+  },
+  {
+    "file": "qml/workspaces/LiveCompositionPanel.qml",
+    "line": 339,
+    "current": "Accessible.name: \"Live layer style\"",
+    "proposedPrompt": "Select a layer style…",
+    "labelPolicy": "Only for empty selection. Original is a real selected style; preserve it. Keep the style group heading once."
+  },
+  {
+    "file": "qml/workspaces/LiveCompositionPanel.qml",
+    "line": 297,
+    "current": "\"Filter lyric cues by service item\"",
+    "proposedPrompt": "Filter by service item…",
+    "labelPolicy": "All lyric cues / All slides are real filter states and remain visible; no extra preceding label."
+  },
+  {
+    "file": "qml/programs/ProgramSections.qml",
+    "line": 111,
+    "current": "text: \"Section for selected item\"",
+    "proposedPrompt": "Select a section…",
+    "labelPolicy": "No section remains a valid state. Use an in-field Section role after selection."
+  },
+  {
+    "file": "qml/programs/ProgramItemSettings.qml",
+    "line": 95,
+    "current": "Accessible.name: \"Song arrangement\"",
+    "proposedPrompt": "Select an arrangement…",
+    "labelPolicy": "Preserve the As supplied default. Label once as Arrangement or use an in-field role."
+  },
+  {
+    "file": "qml/libraries/BibleLibraryPanel.qml",
+    "line": 465,
+    "current": "Accessible.name: \"Bible translation\"",
+    "proposedPrompt": "Select primary Bible…",
+    "labelPolicy": "Use a compact persistent/in-field Primary role after selection, because both Bible fields otherwise display edition names."
+  },
+  {
+    "file": "qml/libraries/BibleLibraryPanel.qml",
+    "line": 502,
+    "current": "Accessible.name: \"Second Bible translation\"",
+    "proposedPrompt": "Select second Bible (optional)…",
+    "labelPolicy": "Keep a Secondary role once selected; preserve None / single Bible as the valid off state."
+  },
+  {
+    "file": "qml/libraries/BibleLibraryPanel.qml",
+    "line": 517,
+    "current": "Accessible.name: \"Bible book\"",
+    "proposedPrompt": "Select a book…",
+    "labelPolicy": "Book picker sits beside chapter/verse navigation; selected book remains visible."
+  },
+  {
+    "file": "qml/libraries/BibleLibraryPanel.qml",
+    "line": 596,
+    "current": "Find a passage or search this translation…",
+    "proposedPrompt": "Search reference or verse text…",
+    "labelPolicy": "No preceding Search label; keep an accessible name and suggestion/error states."
+  },
+  {
+    "file": "qml/libraries/BibleImportDialog.qml",
+    "line": 62,
+    "current": "Search languages or translations…",
+    "proposedPrompt": "Search Bibles or languages…",
+    "labelPolicy": "No separate search label."
+  },
+  {
+    "file": "qml/libraries/SongLibraryPanel.qml",
+    "line": 404,
+    "current": "Search title, lyrics or tags…",
+    "proposedPrompt": "Search songs, lyrics or tags…",
+    "labelPolicy": "No separate search label."
+  },
+  {
+    "file": "qml/libraries/MediaLibraryPanel.qml",
+    "line": 135,
+    "current": "Search names or tags…",
+    "proposedPrompt": "Search media or tags…",
+    "labelPolicy": "No separate search label; retain tag/type filters."
+  },
+  {
+    "file": "qml/templates/TemplateLibraryPanel.qml",
+    "line": 294,
+    "current": "Search templates…",
+    "proposedPrompt": "Search templates…",
+    "labelPolicy": "Already appropriate; do not add another label."
+  },
+  {
+    "file": "qml/libraries/CustomSlidesPanel.qml",
+    "line": 89,
+    "current": "Search presentations…",
+    "proposedPrompt": "Search presentations…",
+    "labelPolicy": "Already appropriate; do not add another label."
+  },
+  {
+    "file": "qml/fonts/FontPicker.qml",
+    "line": 158,
+    "current": "Search font families…",
+    "proposedPrompt": "Search fonts…",
+    "labelPolicy": "No separate search label; rename script filtering consistently."
+  },
+  {
+    "file": "qml/libraries/SongLibraryPanel.qml",
+    "line": 577,
+    "current": "placeholderText: \"Song title\"",
+    "proposedPrompt": "Song title",
+    "labelPolicy": "Keep title as a placeholder; do not duplicate the current title as an adjacent heading."
+  },
+  {
+    "file": "qml/libraries/SavePresentationDialog.qml",
+    "line": 56,
+    "current": "placeholderText: \"Presentation name\"",
+    "proposedPrompt": "Presentation name",
+    "labelPolicy": "The dialog establishes save context; no extra Name heading is needed."
+  },
+  {
+    "file": "qml/templates/SaveTemplateDialog.qml",
+    "line": 42,
+    "current": "placeholderText: \"Template name\"",
+    "proposedPrompt": "Template name",
+    "labelPolicy": "The dialog establishes template context; ensure an accessible name remains."
+  },
+  {
+    "file": "qml/workspaces/TextPresetDialog.qml",
+    "line": 189,
+    "current": "placeholderText: \"Style name\"",
+    "proposedPrompt": "Layer style name",
+    "labelPolicy": "No separate Name heading."
+  },
+  {
+    "file": "qml/workspaces/TextPresetDialog.qml",
+    "line": 239,
+    "current": "Accessible.name: \"Text layer to style\"",
+    "proposedPrompt": "Select a text layer…",
+    "labelPolicy": "Keep a small in-field Layer role; the selected layer name alone can be ambiguous."
+  },
+  {
+    "file": "qml/workspaces/TextPresetDialog.qml",
+    "line": 303,
+    "current": "Accessible.name: \"Layer font family\"",
+    "proposedPrompt": "Font family",
+    "labelPolicy": "Keep an in-field Font prefix after population; font size has its own Size/unit prefix."
+  },
+  {
+    "file": "qml/libraries/SongTagEditor.qml",
+    "line": 90,
+    "current": "placeholderText: \"Add a tag…\"",
+    "proposedPrompt": "Add a tag…",
+    "labelPolicy": "Already appropriate. Keep existing chips and remove an external Tags label only when the group remains clear."
+  },
+  {
+    "file": "qml/programs/ProgramItemSettings.qml",
+    "line": 229,
+    "current": "placeholderText: \"Add notes for the speaker…\"",
+    "proposedPrompt": "Speaker notes…",
+    "labelPolicy": "One notes heading or in-field prompt; remove duplicate audience-visibility prose, not the accessible role."
+  },
+  {
+    "file": "qml/outputs/OutputSpeakerControls.qml",
+    "line": 92,
+    "current": "placeholderText: \"Send a message to the speaker…\"",
+    "proposedPrompt": "Message to speaker…",
+    "labelPolicy": "Distinguish this actionable message from saved notes. Keep Send/Clear actions."
+  },
+  {
+    "file": "qml/libraries/BibleLibraryPanel.qml",
+    "line": 903,
+    "current": "text: \"Lines / slide\"",
+    "proposedPrompt": "—",
+    "labelPolicy": "This numeric value needs its unit. Move lines/slide into an in-field suffix instead of removing the unit."
+  },
+  {
+    "file": "qml/remote/RemotePanel.qml",
+    "line": 62,
+    "current": "model: panel.service.interfaces",
+    "proposedPrompt": "Select network interface…",
+    "labelPolicy": "Only before interface selection; keep selected interface/address and actual running state."
+  }
+]

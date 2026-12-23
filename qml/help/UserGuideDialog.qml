@@ -86,14 +86,8 @@ Dialog {
                     Layout.fillWidth: true
                     color: LibraryStyle.text
                     font.family: LibraryStyle.fontFamily
-                    font.pixelSize: 17
+                    font.pixelSize: LibraryStyle.typePanel
                     font.weight: Font.Medium
-                }
-
-                LibraryCaption {
-                    text: "Guides & walkthroughs"
-                    Layout.fillWidth: true
-                    font.pixelSize: 11
                 }
             }
 
@@ -139,13 +133,6 @@ Dialog {
                             guide.topicIndex = next;
                     }
                 }
-            }
-
-            Text {
-                text: "EXPLORE"
-                color: LibraryStyle.muted
-                font.pixelSize: 10
-                font.letterSpacing: 1
             }
 
             ScrollView {
@@ -195,7 +182,7 @@ Dialog {
                                 Text {
                                     text: entry.modelData.title
                                     font.family: LibraryStyle.fontFamily
-                                    font.pixelSize: 12
+                                    font.pixelSize: LibraryStyle.typeMetadata
                                     color: guide.topicIndex === entry.index ? LibraryStyle.text :
                                                                               LibraryStyle.muted
                                     Layout.fillWidth: true
@@ -223,11 +210,6 @@ Dialog {
                     name: "book-open"
                     tone: LibraryStyle.muted
                 }
-
-                LibraryCaption {
-                    text: "Always available offline"
-                    font.pixelSize: 11
-                }
             }
         }
 
@@ -245,7 +227,7 @@ Dialog {
             Text {
                 text: guide.topic.title
                 font.family: LibraryStyle.fontFamily
-                font.pixelSize: 23
+                font.pixelSize: LibraryStyle.typePage
                 font.weight: Font.Medium
                 color: LibraryStyle.text
                 Layout.fillWidth: true
@@ -278,7 +260,7 @@ Dialog {
                             Layout.fillWidth: true
                             color: LibraryStyle.text
                             font.family: LibraryStyle.fontFamily
-                            font.pixelSize: 13
+                            font.pixelSize: LibraryStyle.typeControl
                             font.weight: Font.Medium
                         }
 
@@ -287,7 +269,7 @@ Dialog {
                             text: guide.topic.steps.length + " steps · " + (guide.completed
                                                                             ? "Completed" :
                                                                               "Follow along in the app")
-                            font.pixelSize: 11
+                            font.pixelSize: LibraryStyle.typeMetadata
                         }
                     }
 
@@ -332,7 +314,7 @@ Dialog {
                         text: guide.readingHtml
                         wrapMode: TextEdit.Wrap
                         font.family: LibraryStyle.fontFamily
-                        font.pixelSize: 13
+                        font.pixelSize: LibraryStyle.typeControl
                         color: LibraryStyle.text
                         background: null
                         padding: 0

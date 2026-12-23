@@ -24,6 +24,7 @@ QuickAddController::QuickAddController(ContentLibrary *content, PresentationLibr
     , m_media(media)
     , m_outputs(outputs)
     , m_preferences(preferences) {
+    connect(m_outputs, &OutputManager::liveChanged, this, &QuickAddController::readingChanged);
     if (preferences) {
         m_draft = QSettings().value("QuickAdd/draft").toMap();
     }
@@ -138,27 +139,47 @@ bool QuickAddController::previewScripture(
     return true;
 }
 
-bool QuickAddController::presentScripture() {
-    if (m_scriptureKey.isEmpty()
+bool QuickAddController::presentScripture(int page, bool composition) {
+    if (page < 0 || page >= m_slides.size() || m_scriptureKey.isEmpty()
         || !m_outputs->addQuickSlides(m_slides, "Scripture reading", true, m_scriptureKey)) {
         m_status = "Select and preview a passage first.";
         emit changed();
         return false;
     }
-    m_presentedScriptureKey = m_scriptureKey;
+    if (composition) {
+        m_outputs->setCompositionEnabled(true);
+    }
+    if (page) {
+        m_outputs->advance(page);
+    }
+
     m_status = "Scripture is live and retained in the live deck.";
     emit changed();
     return true;
 }
 
+QVariantMap QuickAddController::readingLocation() const {
+    const auto slide = m_outputs->liveSlides().value(m_outputs->liveIndex()).toMap();
+    if (slide["scriptureKey"].toString().isEmpty()) {
+        return {};
+    }
+    const auto location = slide["sourceLocation"].toMap();
+    if (!location.isEmpty()) {
+        return location;
+    }
+    // Older recovery snapshots already carry the translation and exact reference.
+    const auto verses = m_content->searchVerses(
+        slide["sourceId"].toString(), slide["sourceReference"].toString());
+    return verses.isEmpty() ? QVariantMap {} : verses.first().toMap();
+}
+
 bool QuickAddController::advanceScripture(int delta) {
-    const int next = m_outputs->liveIndex() + delta;
+    const int current = m_outputs->liveIndex();
+    const int next = current + delta;
     const auto deck = m_outputs->liveSlides();
-    if ((delta != -1 && delta != 1) || next < 0 || next >= deck.size()
-        || m_presentedScriptureKey.isEmpty()
-        || deck[m_outputs->liveIndex()].toMap()["scriptureKey"].toString()
-            != m_presentedScriptureKey
-        || deck[next].toMap()["scriptureKey"].toString() != m_presentedScriptureKey) {
+    const auto key = deck.value(current).toMap()["scriptureKey"].toString();
+    if ((delta != -1 && delta != 1) || current < 0 || next < 0 || next >= deck.size()
+        || key.isEmpty() || deck[next].toMap()["scriptureKey"].toString() != key) {
         return false;
     }
     m_outputs->advance(delta);

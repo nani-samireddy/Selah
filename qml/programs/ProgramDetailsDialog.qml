@@ -60,7 +60,7 @@ Dialog {
             text: dialog.store.status
             color: LibraryStyle.muted
             font.family: LibraryStyle.fontFamily
-            font.pixelSize: 12
+            font.pixelSize: LibraryStyle.typeMetadata
             wrapMode: Text.Wrap
         }
 

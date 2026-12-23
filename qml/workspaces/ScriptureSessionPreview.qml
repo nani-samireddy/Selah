@@ -6,19 +6,39 @@ Rectangle {
 
     required property var controller
     property int page: 0
-    readonly property var slide: controller ? controller.slides[page] || ({}) : ({})
+    property var backgroundOverride: null
+    property var textAppearance: ({})
+    readonly property var draft: controller ? controller.slides[page] || ({}) : ({})
+    readonly property var slide: backgroundOverride ? Object.assign({}, draft, backgroundOverride, {
+                                                                        elements: (
+                                                                                      backgroundOverride.elements
+                                                                                      || []).concat((
+                                                                                                        draft.elements
+                                                                                                        || []).filter(
+                                                                                                        layer => layer.kind
+                                                                                                                 === "text"
+                                                                                                                 || layer.kind
+                                                                                                                 === "audio"
+                                                                                                                 || layer.compositionRole
+                                                                                                                 === "decoration"))
+                                                                    }) : draft
 
+    objectName: "scriptureDraftPreview"
     color: "#090909"
     clip: true
 
     SlideRenderer {
+        textAppearance: preview.textAppearance
         anchors.centerIn: parent
         scale: Math.min(preview.width / 1920, preview.height / 1080)
         elements: preview.slide.elements || []
         backgroundColor: preview.slide.background || "#000000"
         backgroundFill: preview.slide.backgroundFill || ({})
         ambientOpacity: preview.slide.ambientOpacity || 0
-        videoEnabled: false
+        videoEnabled: preview.visible && !!preview.controller && preview.controller.slides.length
+                      > 0
+
+        decodeAudio: false
         playing: false
         audible: false
     }

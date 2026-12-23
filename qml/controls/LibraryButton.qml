@@ -6,7 +6,7 @@ StudioButton {
     property bool selectionBackground: true
 
     labelFontFamily: LibraryStyle.fontFamily
-    labelFontSize: 13
+    labelFontSize: LibraryStyle.typeControl
     implicitHeight: LibraryStyle.controlHeight
 
     background: Rectangle {
